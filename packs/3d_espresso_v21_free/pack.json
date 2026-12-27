@@ -1,0 +1,14 @@
+{
+  "id": "3d_espresso_v21_free",
+  "title": "Vintage Chrome Espresso Machine v2.1 (2K PBR)",
+  "kind": "model_3d",
+  "version": "2.1.0",
+  "models": [
+    {
+      "name": "Vintage Espresso Machine v2.1",
+      "glb": "res://packs/3d_espresso_v21_free/SH_EspressoMachine_v2.glb",
+      "triangles": 15432,
+      "scale": 1.6
+    }
+  ]
+}

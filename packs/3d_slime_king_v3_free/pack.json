@@ -1,0 +1,14 @@
+{
+  "id": "3d_slime_king_v3_free",
+  "title": "Emerald Slime King v3.0 (Rigged · 5 Clips)",
+  "kind": "model_3d",
+  "version": "3.0.0",
+  "models": [
+    {
+      "name": "Emerald Slime King v3.0",
+      "glb": "res://packs/3d_slime_king_v3_free/SH_SlimeKing_v3.glb",
+      "triangles": 24784,
+      "scale": 1.0
+    }
+  ]
+}

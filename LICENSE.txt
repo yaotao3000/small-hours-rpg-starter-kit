@@ -1,0 +1,13 @@
+Small Hours RPG Starter Kit — Dual License
+
+1. Core Framework Code (core/godot4/*, core/unity6/*, hearth.gd, widgets.gd, embers.gd):
+   MIT License — Copyright (c) 2026 Small Hours.
+   Free to use, modify, merge, and ship in personal and commercial games.
+
+2. Included Free Starter Art & 3D Assets (ui_kit/*, icons_64x64/*, art/*, packs/*):
+   Small Hours Free Commercial Asset License — Copyright (c) 2026 Small Hours.
+   - Permitted: Unlimited personal and commercial games, videos, and interactive apps (attribution optional).
+   - Prohibited: Standalone redistribution, repackaging, or resale as an asset pack, template, or NFT.
+
+3. Bundled Fonts (fonts/*):
+   Licensed under their respective SIL Open Font License 1.1 notices included in fonts/.

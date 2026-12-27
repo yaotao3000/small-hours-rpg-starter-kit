@@ -1,0 +1,20 @@
+{
+  "id": "3d_dungeon_traps_v3_free",
+  "title": "Dungeon Traps Starter v3.0 (Chest + Spike Trap · 4 Clips)",
+  "kind": "model_3d",
+  "version": "3.0.0",
+  "models": [
+    {
+      "name": "Royal Treasure Chest v3.0",
+      "glb": "res://packs/3d_dungeon_traps_v3_free/SH_RoyalChest_v3.glb",
+      "triangles": 11900,
+      "scale": 1.0
+    },
+    {
+      "name": "Floor Spike Trap v3.0",
+      "glb": "res://packs/3d_dungeon_traps_v3_free/SH_FloorSpikeTrap_v3.glb",
+      "triangles": 10676,
+      "scale": 1.0
+    }
+  ]
+}

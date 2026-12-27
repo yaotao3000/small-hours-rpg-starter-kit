@@ -1,0 +1,14 @@
+{
+  "id": "3d_goblin_raider_v3_free",
+  "title": "Goblin Raider v3.0 (Rigged · 6 Clips)",
+  "kind": "model_3d",
+  "version": "3.0.0",
+  "models": [
+    {
+      "name": "Goblin Raider v3.0",
+      "glb": "res://packs/3d_goblin_raider_v3_free/SH_GoblinRaider_v3.glb",
+      "triangles": 24334,
+      "scale": 1.0
+    }
+  ]
+}

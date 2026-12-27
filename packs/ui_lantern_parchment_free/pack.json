@@ -1,0 +1,10 @@
+{
+  "id": "ui_lantern_parchment_free",
+  "title": "The Lantern Parchment — Cozy Fantasy RPG UI (Free Starter)",
+  "kind": "ui_2d",
+  "version": "1.0.0",
+  "specs_file": "res://packs/ui_lantern_parchment_free/UI_9Slice_Specs.txt",
+  "ui_dir": "res://ui_kit",
+  "icons_dir": "res://icons_64x64",
+  "scene": "res://hearth.tscn"
+}

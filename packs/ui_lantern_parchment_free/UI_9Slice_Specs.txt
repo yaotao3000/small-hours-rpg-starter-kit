@@ -1,0 +1,99 @@
+THE LANTERN PARCHMENT  •  SMALL HOURS
+9-SLICE REFERENCE  /  SOURCE PIXELS
+
+Values below are in LEFT, TOP, RIGHT, BOTTOM order. Measure inward from
+the full PNG bounds, including transparent pixels. Keep the original
+canvas. For a stretchable sprite, reserve at least left + right + 1 px
+in width and top + bottom + 1 px in height.
+
+GODOT 4
+• NinePatchRect — Assign Texture. Enter the four Patch Margin values by
+  name. Leave Draw Center enabled and use Stretch on both axes.
+• StyleBoxTexture — Assign Texture. Use Texture Margins for these values.
+  Set content padding separately. See widgets.gd for Button examples.
+• For fixed art use a TextureRect and preserve its aspect ratio.
+
+UNITY
+• Import as Sprite (2D and UI), Single, Full Rect. In Sprite Editor set
+  Border L, T, R and B by name. Apply, then use UI Image Type Sliced
+  with Fill Center. Use Simple for fixed art. Keep Max Size at least 2048
+  for the wide dialogue texture and preserve the source dimensions.
+• In C# spriteBorder uses Vector4(left, bottom, right, top).
+
+STRETCHABLE ART  /  STRETCH CENTER AND EDGES
+
+File in ui_kit/                  Size             Left    Top  Right  Bottom
+----------------------------------------------------------------------------
+parchment_window.png             480 x 352          44     44     44      44
+quest_tracker.png                472 x 346          44     44     44      44
+dialogue_box.png                 1320 x 246         44     44     44      44
+inventory_panel.png              448 x 482          44     44     44      44
+hud_panel.png                    552 x 220          44     44     44      44
+tooltip.png                      324 x 292          44     44     44      44
+walnut_header.png                448 x 76           32     32     32      32
+speaker_nameplate.png            336 x 58           35     14     35      14
+tab_active.png                   160 x 52           19     14     19      14
+tab_inactive.png                 160 x 52           19     14     19      14
+tab_bar.png                      352 x 60           19     14     19      14
+button_gold_normal.png           240 x 58           19     14     19      14
+button_gold_hover.png            240 x 58           19     14     19      14
+button_gold_pressed.png          240 x 58           19     14     19      14
+button_gold_disabled.png         240 x 58           19     14     19      14
+button_stone_normal.png          240 x 58           19     14     19      14
+button_stone_hover.png           240 x 58           19     14     19      14
+button_stone_pressed.png         240 x 58           19     14     19      14
+button_stone_disabled.png        240 x 58           19     14     19      14
+slot_normal.png                  88 x 88            22     22     22      22
+slot_hover.png                   88 x 88            22     22     22      22
+slot_selected.png                88 x 88            22     22     22      22
+slot_rarity_gold.png             88 x 88            22     22     22      22
+slot_rarity_arcane.png           88 x 88            22     22     22      22
+bar_empty.png                    310 x 30           16      7     16       7
+bar_hp_fill.png                  298 x 18           10      5     10       5
+bar_mp_fill.png                  298 x 18           10      5     10       5
+bar_xp_fill.png                  298 x 18           10      5     10       5
+slider_track.png                 240 x 18           10      6     10       6
+slider_fill.png                  168 x 8             4      3      4       3
+
+FIXED ART  /  LEAVE BORDER ZERO
+
+File in ui_kit/                  Size             Left    Top  Right  Bottom
+----------------------------------------------------------------------------
+portrait_frame.png               224 x 224           0      0      0       0
+leaf_divider.png                 228 x 36            0      0      0       0
+parchment_divider.png            224 x 40            0      0      0       0
+bar_hp_endcap.png                34 x 34             0      0      0       0
+mark_hp.png                      44 x 44             0      0      0       0
+bar_mp_endcap.png                34 x 34             0      0      0       0
+mark_mp.png                      44 x 44             0      0      0       0
+bar_xp_endcap.png                34 x 34             0      0      0       0
+mark_xp.png                      44 x 44             0      0      0       0
+checkbox_off.png                 40 x 40             0      0      0       0
+toggle_off.png                   84 x 44             0      0      0       0
+checkbox_on.png                  40 x 40             0      0      0       0
+toggle_on.png                    84 x 44             0      0      0       0
+slider_thumb.png                 40 x 40             0      0      0       0
+close.png                        48 x 48             0      0      0       0
+back.png                         48 x 48             0      0      0       0
+
+RECIPES
+
+Bars — Use bar_empty at 310 × 30. Inset the fill by 6 px on all sides
+for a 298 × 18 maximum. Anchor it left. Clip at very low values and
+hide at zero. Center the matching endcap over the right edge and place
+the matching mark at the left. The three colors share one empty frame.
+
+Portrait — Center a circular image of diameter 184 px under the 224 px
+frame. Scale the pair uniformly. The opening is transparent.
+
+Slots — A 64 × 64 icon fits inside an 88 × 88 slot with 12 px padding.
+All icons in icons_64x64/ use 0, 0, 0, 0. Keep them at native scale.
+
+Slider — Center the 8 px fill on the 18 px track with a 5 px inset.
+Position the thumb at the current fill end.
+
+Reference pages
+https://docs.godotengine.org/en/stable/classes/class_ninepatchrect.html
+https://docs.godotengine.org/en/stable/classes/class_styleboxtexture.html
+https://docs.unity3d.com/Manual/9SliceSprites.html
+https://docs.unity3d.com/ScriptReference/TextureImporter-spriteBorder.html
