@@ -1,3 +1,4 @@
+# Small Hours Universal Game Asset SDK v2.1.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
 class_name SmallHoursAudioDirector
 extends Node
 ## Two music voices and a bounded SFX pool. Optional audio may be absent.

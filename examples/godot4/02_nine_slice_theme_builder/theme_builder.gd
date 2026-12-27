@@ -12,7 +12,10 @@ var _samples: Array[Button] = []
 
 ## Keep the hub furniture outside the themed subtree so only the sample changes.
 func _ready() -> void:
-	heading("Nine-slice workshop","Resize the art and compare the preserved corners with the source cuts.")
+	var hint := "Resize the art and compare the preserved corners with the source cuts."
+	if engine.specs.size() == 1:
+		hint = "1/3 themes installed · Drop in Complete UI for Moonlit Arcane & Emerald Grove"
+	heading("Nine-slice workshop",hint)
 	var x := 1850-engine.specs.size()*242
 	for id in engine.specs:
 		chip(self,id.capitalize(),x,160,228,_switch.bind(id),true)

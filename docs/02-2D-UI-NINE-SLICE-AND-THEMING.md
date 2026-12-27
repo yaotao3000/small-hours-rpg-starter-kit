@@ -65,6 +65,8 @@ The root theme is inherited. A local style override remains active after a switc
 | moonlit_arcane | MoonlitArcane | Complete |
 | emerald_grove | EmeraldGrove | Complete |
 
+For Moonlit Arcane and Emerald Grove, see [Lantern & Parchment UI](https://yaotao3000.itch.io/lantern-parchment-fantasy-rpg-ui). The [Brand Hub](https://small-hours-assets.vercel.app/) has interactive previews.
+
 For Complete, copy just the JSON, ui_themes and optional icon folder into one directory. Keep the PNG paths exactly as shipped. The parser reads `version: 1`, then each object in `sprites`. The icon list belongs to the icon catalog. A minimal row has path, width, height, left, top, right, bottom and sliced. Zero cuts mark a fixed image. The runtime ignores missing optional parts. If a texture’s actual dimensions disagree with the row, `style` returns null.
 
 ## Unity authoring and hot switching

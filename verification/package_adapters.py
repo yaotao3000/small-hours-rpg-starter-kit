@@ -3,11 +3,12 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
+VERSION = "2.1.0"
 
 
 def build(engine):
-    """Include license and code only. Never collect art from a private expansion folder."""
-    files = [ROOT / "sdk/LICENSE"]
+    """Ship the guide, license and scripts without collecting assets from local packs."""
+    files = [ROOT / "sdk/LICENSE", ROOT / "sdk" / engine / "README.md"]
     if engine == "godot4":
         files.extend((ROOT / "sdk/godot4").glob("*.gd"))
         files.extend((ROOT / "sdk/godot4").glob("*.gd.uid"))
@@ -16,7 +17,7 @@ def build(engine):
         files.extend((ROOT / "examples/unity6").glob("*.cs"))
     else:
         raise ValueError(engine)
-    output = ROOT / f"downloads/small-hours-{engine}-v2.0.0.zip"
+    output = ROOT / f"downloads/small-hours-{engine}-v{VERSION}.zip"
     output.parent.mkdir(exist_ok=True)
     with ZipFile(output, "w") as archive:
         for source in sorted(files):

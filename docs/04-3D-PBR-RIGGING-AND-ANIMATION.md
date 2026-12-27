@@ -4,6 +4,8 @@
 
 The repository ships five GLBs with embedded maps. Godot imports them as PackedScenes. For a Unity 6.3 project using URP 17.3, start with the FBX and loose maps from your separate engine distribution or use a glTF importer compatible with that project. The C# Animator component expects an already imported rig and a RuntimeAnimatorController. The Unity adapter does not implement a GLB decoder.
 
+For rig tests try [4 Heroes & Bosses v3.0](https://yaotao3000.itch.io/animated-stylized-rpg-heroes-bosses-v2) or [Paladin & Lich v3.0](https://yaotao3000.itch.io/radiant-paladin-obsidian-lich-boss-v3). For props and scale see [8 Dungeon Traps & Relics v3.0](https://yaotao3000.itch.io/animated-dungeon-traps-relics-v3), the [32-Piece Tavern v2.1](https://yaotao3000.itch.io/cozy-fantasy-tavern-alchemy-diorama-v2), [Fab](https://www.fab.com/sellers/Small%20Hours) or [CGTrader](https://www.cgtrader.com/designers/jamesyao64).
+
 | Setting | Godot 4.7 Forward+ | Unity 6 URP 17.3 setup |
 | --- | --- | --- |
 | Geometry | GLB scene, root scale 1, tangents enabled | FBX Model, check units with a 1 m cube, import normals and calculate tangents if absent |
@@ -14,7 +16,7 @@ The repository ships five GLBs with embedded maps. Godot imports them as PackedS
 | Render pipeline | Studio world uses ACES and key, fill and rim lights | Assign a URP asset in Graphics and applicable Quality levels, choose Universal Render Pipeline/Lit |
 | Scale | Inspect at original scene scale before applying a display multiplier | Match scene meters. Avoid compensating for a scale error on each bone. |
 
-The five Godot import sidecars set embedded image handling to 3. Godot keeps lossless textures in the imported scene. Mode 1 extracts editable files. Mode 2 uses Basis Universal. Compare these choices in the [Godot GLTFState reference](https://docs.godotengine.org/en/4.7/classes/class_gltfstate.html). Retaining full-resolution maps costs memory. Profile a representative encounter with several instances before choosing a mobile budget.
+The five Godot import sidecars set embedded image handling to 3. Godot keeps lossless textures in the imported scene. Mode 1 extracts editable files. Mode 2 uses Basis Universal. Compare these choices in the [Godot GLTFState reference](https://docs.godotengine.org/en/stable/classes/class_gltfstate.html). Retaining full-resolution maps costs memory. Profile a representative encounter with several instances before choosing a mobile budget.
 
 ## ORM to MetallicSmoothness
 

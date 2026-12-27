@@ -1,10 +1,10 @@
 # Small Hours · Universal Game Asset SDK
 
-**v2.0.0**　·　**Godot 4.7+ Forward+**　·　**Unity 6 URP**　·　[MIT code](sdk/LICENSE)　·　[Commercial starter art terms](LICENSE.txt)
+**v2.1.0**　·　**Godot 4.7+ Forward+**　·　**Unity 6 URP**　·　[MIT code](sdk/LICENSE)　·　[Commercial starter art terms](LICENSE.txt)
 
 Build a tavern HUD, inspect every cut in a nine-slice skin, or put a rigged monster on a lit turntable. The Godot project opens directly in a live asset browser. The same pack format feeds Unity editor tools and runtime components.
 
-[Start in five minutes](docs/00-HANDBOOK-INDEX.md) · [Drop in a pack](docs/01-ARCHITECTURE-AND-DROP-IN-PACKS.md) · [API reference](docs/06-API-REFERENCE.md) · [中文速查](docs/00-HANDBOOK-INDEX.md)
+[Start in five minutes](docs/00-HANDBOOK-INDEX.md) · [Drop in a pack](docs/01-ARCHITECTURE-AND-DROP-IN-PACKS.md) · [API reference](docs/06-API-REFERENCE.md) · [中文速查](docs/00-HANDBOOK-INDEX.md) · [Live 360° Catalog](https://small-hours-assets.vercel.app/) · [itch.io Store](https://yaotao3000.itch.io/) · [Fab Store](https://www.fab.com/sellers/Small%20Hours)
 
 ![The live Small Hours icon library showing 32 painted icons, five rarity frames, a portrait and nine atlas cells](previews/sdk-hub-icon-browser.jpg)
 
@@ -15,7 +15,7 @@ git clone https://github.com/yaotao3000/small-hours-rpg-starter-kit.git
 cd small-hours-rpg-starter-kit
 ```
 
-**Godot**　Open [project.godot](project.godot), wait for imports and press **F5**. Use the tabs to change scenes. Open **Pack diagnostics** to see every discovered pack and its source count. The free checkout contains 46 UI textures, 32 icons, five GLBs and 15 model animations.
+**Godot**　Open [project.godot](project.godot), wait for imports and press **F5**. Use the tabs to change scenes. Open [Pack diagnostics](previews/sdk-pack-diagnostics.jpg) to see installed packs, source counts and optional links to related assets. The free checkout contains 46 UI textures, 32 icons, five GLBs and 15 model animations.
 
 **Unity**　Copy [the Unity SDK](sdk/unity6/) into Assets in a Unity 6 URP project with uGUI. Keep its Editor folder. Follow the [two import menus and Inspector setup](docs/00-HANDBOOK-INDEX.md) and add the [quickstart component](examples/unity6/SmallHours_QuickstartExample.cs). Supply your imported models and Animator Controller.
 
@@ -60,16 +60,28 @@ cd small-hours-rpg-starter-kit
 
 For a free-to-paid UI upgrade, extract the Complete JSON, ui_themes and optional icons into one new [packs](packs/) folder. Let Godot import and relaunch. Moonlit Arcane and Emerald Grove join Lantern Walnut without game code edits. Additional GLBs appear in the stage picker. Audio and paid products are optional and supplied separately.
 
-## Release v2.0.0 · Downloads and source
+## Compatible Drop-In Asset Packs & Bundles
+
+| SDK subsystem | Compatible packs | What to try |
+| --- | --- | --- |
+| UI Themes | [Free Cozy Fantasy RPG UI Starter](https://yaotao3000.itch.io/free-cozy-fantasy-rpg-ui-godot-unity) · [Lantern & Parchment Complete](https://yaotao3000.itch.io/lantern-parchment-fantasy-rpg-ui) | Compare all three skins in the nine-slice workshop. |
+| Icon Libraries | [256 Hand-Painted RPG Icons Mega Bundle](https://itch.io/s/237689/256-hand-painted-rpg-icons-mega-bundle-4-packs) · [itch.io icon library](https://yaotao3000.itch.io/) | Search by filename stem and test rarity frames. |
+| 3D Heroes & Bosses | [4 Heroes & Bosses v3.0](https://yaotao3000.itch.io/animated-stylized-rpg-heroes-bosses-v2) · [Paladin & Lich v3.0](https://yaotao3000.itch.io/radiant-paladin-obsidian-lich-boss-v3) · [14-Hero Bestiary](https://yaotao3000.itch.io/small-hours-14-hero-3d-craft-collection-v2) | [Preview free models in 360°](https://small-hours-assets.vercel.app/free) or try [Slime King v2.0 on Fab](https://www.fab.com/listings/2cbcff29-e66c-4617-a485-0e88a83f8d38). |
+| 3D Modular Tavern | [32-Piece Tavern & Alchemy Kit v2.1](https://yaotao3000.itch.io/cozy-fantasy-tavern-alchemy-diorama-v2) | Check scale on the stage before placing modules. |
+| 3D Dungeon Traps | [Dungeon Traps & Relics v3.0](https://yaotao3000.itch.io/animated-dungeon-traps-relics-v3) | Inspect 16 clips across eight props. |
+| Adaptive RPG Music | [Cozy Fantasy & RPG Game Music Vol. 1](https://yaotao3000.itch.io/cozy-fantasy-rpg-music-vol-1) | Assign exploration and encounter cues to the audio director. |
+| Complete RPG Bundle | [Fantasy RPG v3.0 Complete Studio Bundle](https://itch.io/s/249201/small-hours-fantasy-rpg-v30-complete-studio-bundle) | [Preview the catalog](https://small-hours-assets.vercel.app/) and install each pack in its own folder. |
+
+## Release v2.1.0 · Downloads and source
 
 | Distribution | Get it | Contents |
 | --- | --- | --- |
-| Full SDK | [GitHub releases](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases) · [project entry](project.godot) | Choose the v2.0.0 source ZIP when published, or use this checkout. |
-| Godot adapter | [Download Godot ZIP](downloads/small-hours-godot4-v2.0.0.zip) · [Source](sdk/godot4/) · [examples](examples/godot4/) | Nine runtime scripts including the trap helper. Keep the starter art paths for the examples. |
-| Unity adapter | [Download Unity ZIP](downloads/small-hours-unity6-v2.0.0.zip) · [Source](sdk/unity6/) · [example](examples/unity6/) | Two editor tools, seven runtime classes and one integration example. |
+| Full SDK | [Download the latest release](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/latest) · [project entry](project.godot) | For v2.1.0, select its source ZIP once published or use this checkout. |
+| Godot adapter | [Download Godot ZIP](downloads/small-hours-godot4-v2.1.0.zip) · [Source](sdk/godot4/) · [examples](examples/godot4/) | Nine runtime scripts including the trap helper. Keep the starter art paths for the examples. |
+| Unity adapter | [Download Unity ZIP](downloads/small-hours-unity6-v2.1.0.zip) · [Source](sdk/unity6/) · [example](examples/unity6/) | Two editor tools, seven runtime classes and one integration example. |
 | Individual free starter archives | [Original v1.0.0 distribution](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v1.0.0) | Separate source art and engine packages for the original starters. |
 
-The two adapter ZIPs contain code and its license. Extract the Godot ZIP at the project root or the Unity ZIP inside Assets. Use the full checkout for the bundled artwork and runnable Godot scenes.
+Both adapter ZIPs include code, an installation README and the MIT license. Extract the Godot ZIP at the project root or the Unity ZIP inside Assets. Use the full checkout for the bundled artwork and runnable Godot scenes.
 
 ## Engineering handbook
 
@@ -79,8 +91,10 @@ The two adapter ZIPs contain code and its license. Extract the Godot ZIP at the 
 | [01 · Architecture and packs](docs/01-ARCHITECTURE-AND-DROP-IN-PACKS.md) | [03 · Icons and sprites](docs/03-ICONS-SPRITES-AND-2D-ART-PIPELINE.md) | [06 · API and signals](docs/06-API-REFERENCE.md) |
 | [Original tavern scene](hearth.tscn) | [04 · PBR, rigs and traps](docs/04-3D-PBR-RIGGING-AND-ANIMATION.md) | [07 · Troubleshooting and FAQ](docs/07-TROUBLESHOOTING-AND-FAQ.md) |
 
-**Verification**　The [Godot suite](verification/run_sdk_tests.gd) runs the real main scene on Godot 4.7.1 Metal Forward+ and captures both images above. The [Python checker](verification/check_sdk.py) checks source structure, documented signatures, links and image dimensions. Unity changes have static coverage. Validate import and gameplay in your target Unity project.
+**Verification**　The [Godot suite](verification/run_sdk_tests.gd) runs the real main scene on Godot 4.7.1 Metal Forward+ and captures the icon browser, character stage and diagnostics drawer. The [Python checker](verification/check_sdk.py) checks source structure, documented signatures, links and image dimensions. Unity changes have static coverage. Validate import and gameplay in your target Unity project.
 
 **Rights and production**　The [MIT license](sdk/LICENSE) covers code. The [starter asset license](LICENSE.txt) permits commercial games and excludes standalone asset redistribution. Fonts include OFL notices. The 2D illustrations used AI generation with Pillow refinement. The Blender models used AI-assisted scripting and Cycles baking. The SDK code and documentation were developed with AI assistance.
 
-[Small Hours](https://small-hours-assets.vercel.app/) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [CGTrader](https://www.cgtrader.com/designers/jamesyao64)
+## Storefronts
+
+[Brand Hub · 360° previews](https://small-hours-assets.vercel.app/) · [itch.io · Bundles, 2D, 3D & audio](https://yaotao3000.itch.io/) · [Fab · Modular 3D & UI](https://www.fab.com/sellers/Small%20Hours) · [CGTrader · FBX & 3D](https://www.cgtrader.com/designers/jamesyao64)

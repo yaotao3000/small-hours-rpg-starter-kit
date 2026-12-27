@@ -1,6 +1,6 @@
 # 00 · Small Hours developer handbook
 
-**Version 2.0.0 · Godot 4.7+ · Unity 6 URP**
+**Version 2.1.0 · Godot 4.7+ · Unity 6 URP**
 Start with the engine you use. Both paths begin with the same artwork and file IDs. The Godot project opens at the repository root. The Unity distribution is a directory of scripts to add to your own URP project.
 
 ## Quick index · 快速索引
@@ -15,6 +15,12 @@ Start with the engine you use. Both paths begin with the same artwork and file I
 | [05 · Music and effects](05-AUDIO-ADAPTIVE-MUSIC-AND-SFX.md) | You want a combat transition without a volume dip | 等功率淡化、音效池、响度 |
 | [06 · API](06-API-REFERENCE.md) | You need a signature, signal or return value | 函数、信号、返回值和示例 |
 | [07 · Troubleshooting](07-TROUBLESHOOTING-AND-FAQ.md) | You hit an import problem or need the license boundary | 导入故障、商用授权和制作说明 |
+
+## Compatible Asset Packs & Storefronts / 配套扩展素材与商店
+
+Browse [360° previews in the Brand Hub](https://small-hours-assets.vercel.app/) or try the [free library](https://small-hours-assets.vercel.app/free). The [pack guide](01-ARCHITECTURE-AND-DROP-IN-PACKS.md) shows where to put each download.
+
+[itch.io · 2D, 3D & audio](https://yaotao3000.itch.io/) · [Fab · Modular 3D & UI](https://www.fab.com/sellers/Small%20Hours) · [CGTrader · FBX & 3D](https://www.cgtrader.com/designers/jamesyao64) · [Fantasy RPG v3.0 Complete Studio Bundle](https://itch.io/s/249201/small-hours-fantasy-rpg-v30-complete-studio-bundle)
 
 ## Five minutes in Godot
 
@@ -45,12 +51,13 @@ func _ready() -> void:
 
 ### Run the checks
 
-From the project root on a Mac with a graphical login and Metal support, use the commands below. Import before running scripts from a clean checkout. The live test writes the two README images in `previews/` and additional review images in Godot’s user data directory. Set SMALL_HOURS_REVIEW_DIR to direct the latter to a scratch volume.
+From the project root on a Mac with a graphical login and Metal support, use the commands below. Import before running scripts from a clean checkout. The live test writes the icon browser, stage and diagnostics images in `previews/` and additional review images in Godot’s user data directory. Set SMALL_HOURS_REVIEW_DIR to direct the latter to a scratch volume.
 
 ```sh
 GODOT=/Applications/Godot.app/Contents/MacOS/Godot
 "$GODOT" --headless --import --quit
 "$GODOT" --rendering-driver metal --script verification/run_sdk_tests.gd
+python verification/package_adapters.py
 python verification/check_sdk.py
 ```
 

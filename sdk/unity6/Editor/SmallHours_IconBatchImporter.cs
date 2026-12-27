@@ -1,3 +1,4 @@
+// Small Hours Universal Game Asset SDK v2.1.0 (MIT) — https://small-hours-assets.vercel.app/
 #if UNITY_EDITOR
 using System;
 using System.Collections.Generic;

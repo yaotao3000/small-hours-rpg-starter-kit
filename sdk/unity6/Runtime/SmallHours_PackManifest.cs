@@ -1,3 +1,4 @@
+// Small Hours Universal Game Asset SDK v2.1.0 (MIT) — https://small-hours-assets.vercel.app/
 using System;
 using System.IO;
 using UnityEngine;
@@ -21,6 +22,7 @@ namespace SmallHours.StarterKit
         }
 
         public string id, title, version, kind;
+        public string preview_url, store_url;
         public string specs_file, ui_dir, icons_dir, sprites_dir, audio_dir, scene;
         public Model[] models;
 

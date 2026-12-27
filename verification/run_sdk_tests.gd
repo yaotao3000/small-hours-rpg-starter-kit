@@ -202,10 +202,86 @@ func capture(file_name: String, publish := false) -> void:
 	var result := image.save_jpg(path,0.92)
 	check(result==OK and image.get_size()==Vector2i(1920,1080) and FileAccess.open(path,FileAccess.READ).get_length()<800000,"capture "+file_name)
 
+## Exercise hit testing with the browser replaced before the scene enters the tree.
+func storefront_tests(hub: Variant, opened: Array[String]) -> void:
+	var stores := {
+		"360° Catalog ↗":"https://small-hours-assets.vercel.app/",
+		"itch.io Packs ↗":"https://yaotao3000.itch.io/",
+		"Fab 3D ↗":"https://www.fab.com/sellers/Small%20Hours",
+		"CGTrader ↗":"https://www.cgtrader.com/designers/jamesyao64",
+	}
+	check(opened.is_empty(),"navigation and diagnostics launch nothing")
+	var actions := {}
+	for button in hub.drawer.find_children("*","Button",true,false):
+		if stores.has(button.text):
+			check(not actions.has(button.text),"unique action "+button.text)
+			actions[button.text] = button
+	var last := Rect2()
+	for label in stores:
+		var chip: Button = actions.get(label)
+		check(chip != null and chip.is_visible_in_tree() and not chip.disabled,"visible chip "+label)
+		if not chip:
+			continue
+		var rect := chip.get_global_rect()
+		var panel: Control = chip.get_parent()
+		var fits := panel.get_global_rect().encloses(rect) and root.get_visible_rect().encloses(rect)
+		fits = fits and rect.position.y > 960 and chip.get_minimum_size().x <= rect.size.x
+		if last.has_area():
+			fits = fits and last.end.x < rect.position.x and last.position.y == rect.position.y
+		for line in panel.get_children():
+			if line is Label:
+				fits = fits and not line.get_global_rect().intersects(rect)
+		check(fits,"clear bottom row "+label)
+		last = rect
+		opened.clear()
+		await click(rect.get_center())
+		check(opened == [stores[label]],"routed "+label+" "+stores[label])
+
+## Check optional metadata and activate each starter's link in its own row.
+func pack_link_tests(hub: Variant, opened: Array[String]) -> void:
+	check(hub._pack_url({})=="" and hub._pack_url({"store_url":"file:///tmp","preview_url":42})=="","ignore missing or untrusted destinations")
+	var preview := "https://small-hours-assets.vercel.app/free"
+	check(hub._pack_url({"preview_url":preview})==preview,"preview without store")
+	var scroll: ScrollContainer = hub.drawer.find_children("*","ScrollContainer",true,false)[0]
+	var rows := scroll.get_child(0)
+	var packs := SmallHoursPackRegistry.discover_all()
+	check(rows.get_child_count()==packs.size(),"one diagnostic row per pack")
+	if rows.get_child_count() > 5:
+		check(rows.get_child(4).get_global_rect().end.y <= scroll.get_global_rect().end.y and
+			rows.get_child(5).global_position.y >= scroll.get_global_rect().end.y,"scroll opens on five full rows")
+	var expected := {
+		"3d_dungeon_traps_v3_free":"8 props ↗", "3d_espresso_v21_free":"More 3D ↗",
+		"3d_goblin_raider_v3_free":"4 heroes ↗", "3d_slime_king_v3_free":"Free v2 on Fab ↗",
+		"ui_lantern_parchment_free":"Complete UI ↗",
+	}
+	for i in mini(rows.get_child_count(),packs.size()):
+		var pack := packs[i]
+		if not expected.has(pack.id):
+			continue
+		var row: Control = rows.get_child(i)
+		var links := row.find_children("*","Button",false,false)
+		check(links.size()==1 and links[0].text==expected[pack.id] and pack.get("preview_url")==preview,"pack action "+pack.id)
+		if links.is_empty():
+			continue
+		var link: Button = links[0]
+		var clear := row.get_global_rect().encloses(link.get_global_rect())
+		for line in row.find_children("*","Label",false,false):
+			clear = clear and not line.get_global_rect().intersects(link.get_global_rect())
+		check(clear,"clear action "+pack.id)
+		if pack.id == "3d_espresso_v21_free":
+			check(pack.get("store_url")=="https://yaotao3000.itch.io/small-hours-14-hero-3d-craft-collection-v2","Espresso links to related 3D")
+		scroll.ensure_control_visible(link)
+		await process_frame
+		opened.clear()
+		await click(link.get_global_rect().get_center())
+		check(opened == [pack.get("store_url")],"routed "+pack.id+" "+pack.get("store_url",""))
+
 ## Load the real main scene. Navigate through tab buttons and inspect visible results.
 func scenes() -> void:
 	var main: PackedScene = load(ProjectSettings.get_setting("application/run/main_scene"))
 	var hub: Variant = main.instantiate()
+	var opened: Array[String] = []
+	hub.open_url = func(url: String) -> void: opened.append(url)
 	root.add_child(hub)
 	await process_frame
 	check(hub.name=="MasterHub" and hub.exhibit.name=="IconBrowser","06 → 03 F5")
@@ -237,6 +313,9 @@ func scenes() -> void:
 	await capture("tavern")
 	await click(Vector2(730,52))
 	check(hub.exhibit.name=="ThemeBuilder","02 theme builder")
+	var hint := "1/3 themes installed · Drop in Complete UI for Moonlit Arcane & Emerald Grove"
+	var labels: Array = hub.exhibit.find_children("*","Label",true,false)
+	check(labels.any(func(line: Label) -> bool: return line.visible and line.text==hint) == (hub.exhibit.engine.specs.size()==1),"single-theme hint matches installation")
 	await click(Vector2(584,315))
 	check(hub.exhibit._key=="walnut_header" and hub.exhibit._table.get_child_count()>=46,"walnut preview and spec table")
 	var previous_size: Vector2 = hub.exhibit._preview.size
@@ -324,7 +403,11 @@ func scenes() -> void:
 	for label in hub.drawer.find_children("*","Label",true,false):
 		if "Available" in label.text:
 			check(label.global_position.x+label.size.x<=1920,"module status within canvas")
-	await capture("diagnostics")
+	await capture("sdk-pack-diagnostics",true)
+	await storefront_tests(hub,opened)
+	await pack_link_tests(hub,opened)
+	await click(Vector2(1760,174))
+	check(not hub.drawer.visible,"close diagnostics after links")
 	hub.free()
 	var legacy: Node = load("res://core/godot4/unified_launcher.tscn").instantiate()
 	root.add_child(legacy)

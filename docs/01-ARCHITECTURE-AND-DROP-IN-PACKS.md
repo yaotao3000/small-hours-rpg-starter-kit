@@ -40,7 +40,7 @@ Place a manifest beside the source files that it describes. This is a minimal po
 {
   "id": "training_dungeon",
   "title": "Training Dungeon",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "kind": "model_3d",
   "models": [
     {"name": "Gate", "glb": "models/Gate.glb", "scale": 1.0, "triangles": 8400}
@@ -54,6 +54,8 @@ Place a manifest beside the source files that it describes. This is a minimal po
 | title | string | Required, nonblank display title. Localize this separately if necessary. |
 | version | string | Required, nonblank. Prefer semantic versions. No automatic version comparison. |
 | kind | string | Required. Five names below. Legacy `ui_2d` normalizes to `ui_theme`. |
+| `preview_url` | string | Optional HTTPS link to a preview or free library. |
+| `store_url` | string | Optional HTTPS link to a listing or related collection. |
 | specs_file | path | Required for UI. Free TXT or Complete version 1 JSON. |
 | ui_dir | path | Optional PNG base for TXT. Default is `ui_kit` beside the spec. Complete rows carry their own relative paths. |
 | icons_dir | path | Required for icon sets. Optional on other manifests, including the free UI. |
@@ -65,6 +67,8 @@ Place a manifest beside the source files that it describes. This is a minimal po
 | models[].glb | path | Required, ends in .glb. Use an imported PackedScene in Godot. |
 | models[].scale | number | Optional positive factor, default 1.0. Write it explicitly. Unity treats a zero supplied by JsonUtility as missing. Godot rejects explicit zero. |
 | models[].triangles | integer | Optional nonnegative display statistic. The SDK does not recount imported LODs. |
+
+Both engines retain these URLs as metadata. The [Master Hub](../examples/godot4/06_master_sdk_hub/master_hub.gd) shows one link per row, preferring a recognized store URL and falling back to a recognized preview. Only destinations listed in `PACK_LINKS` can open, and only on activation. Omit both fields for a local pack. The Espresso row’s **More 3D ↗** leads to a separate character collection.
 
 A path is either a forward-slash path relative to the manifest or an explicit `res://` path. Avoid parent traversal, absolute filesystem names and foreign URI schemes. Godot resolves paths during discovery. Unity retains the string for the project’s import pipeline. In Unity, a TextAsset is sufficient for metadata. The player still needs serialized references, Addressables or another resolver for actual models and clips.
 
@@ -101,14 +105,14 @@ The scan starts at [packs](../packs/), skips hidden files, Finder resource forks
 
 ## Free → paid without edits to game code
 
-| Upgrade | Files to install under a new folder in packs/ | Confirm after editor import and relaunch |
-| --- | --- | --- |
-| Free UI → Complete | UI_9Slice_Specs_Complete.json, ui_themes/ and optionally icons_64x64/ | Three selectors, 97 rows per skin. Complete overrides matching free cuts. |
-| 32 → 128 → 600 icons | icons_64x64/ or icons/128x128/01_weapons/ | Search a new stem. Duplicated stems share one logical ID. |
-| Portrait or painted backdrop | portraits/ or backdrops/ with the same source names used by your loader | New sprites_2d record. Choose the desired file in your content mapping. |
-| Monster → additional heroes | GLBs inside a new folder | The stage picker gains entries with their own clip lists. |
-| Traps → modular dungeon | Separate GLBs or a model manifest listing every module | Inspect on stage, then instantiate modules on your world grid. |
-| Silent project → audio | music/ and effects/ in an audio pack | Diagnostics shows sources. Bind the tracks to your game’s cues. |
+| Upgrade | Files to install under a new folder in packs/ | Confirm after editor import and relaunch | Storefront / Preview |
+| --- | --- | --- | --- |
+| Free UI → Complete | UI_9Slice_Specs_Complete.json, ui_themes/ and optionally icons_64x64/ | Three selectors, 97 rows per skin. Complete overrides matching free cuts. | [Free UI](https://yaotao3000.itch.io/free-cozy-fantasy-rpg-ui-godot-unity) · [Lantern & Parchment](https://yaotao3000.itch.io/lantern-parchment-fantasy-rpg-ui) |
+| 32 → 128 → larger icon libraries | icons_64x64/ or icons/128x128/01_weapons/ | Search a new stem. Duplicated stems share one logical ID. | [256-Icon Mega Bundle](https://itch.io/s/237689/256-hand-painted-rpg-icons-mega-bundle-4-packs) |
+| Portrait or painted backdrop | portraits/ or backdrops/ with the same source names used by your loader | New sprites_2d record. Choose the desired file in your content mapping. | [2D catalog](https://yaotao3000.itch.io/) · [New Year 2027 2D & Indie Asset Sale](https://itch.io/s/249672/small-hours-new-year-2027-2d-indie-asset-sale-50-off) |
+| Monster → additional heroes | GLBs inside a new folder | The stage picker gains entries with their own clip lists. | [4 Heroes & Bosses](https://yaotao3000.itch.io/animated-stylized-rpg-heroes-bosses-v2) · [Paladin & Lich](https://yaotao3000.itch.io/radiant-paladin-obsidian-lich-boss-v3) · [Free 360° previews](https://small-hours-assets.vercel.app/free) |
+| Traps → modular environments | Separate GLBs or a model manifest listing every module | Inspect on stage, then instantiate modules on your world grid. | [8 Traps & Relics](https://yaotao3000.itch.io/animated-dungeon-traps-relics-v3) · [32-Piece Tavern](https://yaotao3000.itch.io/cozy-fantasy-tavern-alchemy-diorama-v2) |
+| Silent project → audio | music/ and effects/ in an audio pack | Diagnostics shows sources. Bind the tracks to your game’s cues. | [Cozy Fantasy & RPG Game Music Vol. 1](https://yaotao3000.itch.io/cozy-fantasy-rpg-music-vol-1) |
 
 These upgrades preserve integration code when IDs and gameplay contracts stay stable. An arbitrary folder cannot supply missing information such as a sheet’s cell size, an encounter’s combat cue or a lever’s target. Declare those choices in game data. For Unity, re-run the relevant import menu and assign the resulting asset in the Inspector if its folder changed.
 

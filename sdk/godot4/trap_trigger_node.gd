@@ -1,3 +1,4 @@
+# Small Hours Universal Game Asset SDK v2.1.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
 class_name TrapTriggerNode
 extends Node
 ## Attach one helper per stage. State is logical and remains useful on static props.

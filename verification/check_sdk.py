@@ -10,7 +10,17 @@ import re
 import struct
 from zipfile import ZipFile
 
+from package_adapters import VERSION
+
 ROOT = Path(__file__).resolve().parents[1]
+CATALOG = "https://small-hours-assets.vercel.app/"
+REPO = "https://github.com/yaotao3000/small-hours-rpg-starter-kit"
+STORES = {CATALOG, "https://yaotao3000.itch.io/", "https://www.fab.com/sellers/Small%20Hours",
+          "https://www.cgtrader.com/designers/jamesyao64"}
+BUNDLE = "https://itch.io/s/249201/small-hours-fantasy-rpg-v30-complete-studio-bundle"
+GUIDE_LINKS = STORES | {BUNDLE, CATALOG + "free", CATALOG + "unity-support", REPO,
+                       REPO + "/blob/main/docs/00-HANDBOOK-INDEX.md", "../LICENSE"}
+HEADER = f"Small Hours Universal Game Asset SDK v{VERSION} (MIT)"
 CHAPTERS = sorted((ROOT / "docs").glob("0[0-7]-*.md"))
 REFERENCE = (ROOT / "docs/06-API-REFERENCE.md").read_text()
 CS = sorted((ROOT / "sdk/unity6").rglob("*.cs")) + sorted((ROOT / "examples/unity6").rglob("*.cs"))
@@ -27,7 +37,10 @@ def require(condition, message):
 def check_cs(path):
     """Verify declarations, balanced source blocks, XML and coverage of the public API."""
     source = path.read_text()
-    require("0% AI" not in source, f"{path}: inaccurate disclosure")
+    target = CATALOG + ("unity-support" if path.stem == "SmallHours_Unity9SliceAutoSetup" else "")
+    require(source.startswith(f"// {HEADER} — {target}\n"), f"{path}: incorrect header")
+    require(not re.search(r"(?i)\b(?:itch\.io|cgtrader\.com|fab\.com)\b", source),
+            f"{path}: marketplace URL in C#")
     # Strip comments, strings and character literals before counting structural braces.
     code = re.sub(r'''//[^\n]*|/\*.*?\*/|@"(?:""|[^"])*"|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*' ''',
                   "", source, flags=re.S | re.X)
@@ -71,6 +84,8 @@ def check_cs(path):
 def check_gd(path):
     """Keep all SDK public signatures and signals synchronized with chapter 06."""
     source = path.read_text()
+    if path.parent == ROOT / "sdk/godot4":
+        require(source.startswith(f"# {HEADER} · Catalog & Docs: {CATALOG}\n"), f"{path}: incorrect header")
     require("## " in source, f"{path}: missing documentation")
     for i, line in enumerate(source.splitlines()):
         if re.match(r"^(?:static )?func |^signal ", line):
@@ -79,16 +94,30 @@ def check_gd(path):
             require(f"`{line.removesuffix(':')}`" in REFERENCE, f"missing GDScript API {line}")
 
 
+def markdown_links(body):
+    """Extract the inline link and image destinations used by the handbook and guides."""
+    body = re.sub(r"```.*?```", "", body, flags=re.S)
+    return re.findall(r"!?\[[^\]]*\]\(([^)]*)\)", body)
+
+
 def check_docs():
     """Check exact on-disk casing even on case-insensitive macOS volumes."""
     require([p.name[:2] for p in CHAPTERS] == [f"{i:02}" for i in range(8)], "missing or duplicate chapter")
     local, web = 0, set()
-    for path in [ROOT / "README.md", *CHAPTERS]:
-        body = re.sub(r"```.*?```", "", path.read_text(), flags=re.S)
-        for link in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", body):
+    docs = [ROOT / "README.md", *(ROOT / "docs").glob("*.md"), *(ROOT / "core").rglob("*.md"),
+            *(ROOT / "sdk").rglob("*.md")]
+    for path in docs:
+        body = path.read_text()
+        links = markdown_links(body)
+        if path == ROOT / "README.md":
+            require(f"v{VERSION}" in body and REPO + "/releases/latest" in links, "release and download link")
+        if path in (ROOT / "README.md", ROOT / "docs/00-HANDBOOK-INDEX.md"):
+            require((STORES | {BUNDLE}) <= set(links), f"{path}: missing storefront or bundle")
+        for link in links:
             url = urlsplit(link)
-            if url.scheme in ("http", "https"):
-                require(bool(url.netloc), f"bad URL {link}")
+            require(link and not re.search(r"\s|%(?![a-fA-F0-9]{2})", link), f"{path}: malformed link {link}")
+            if url.scheme or url.netloc:
+                require(url.scheme == "https" and url.hostname, f"{path}: bad URL {link}")
                 web.add(link)
                 continue
             local += 1
@@ -99,7 +128,36 @@ def check_docs():
                 for part in target.relative_to(ROOT).parts:
                     require(part in {x.name for x in here.iterdir()}, f"{path}: wrong case {link}")
                     here /= part
-    print(f"Handbook · {len(CHAPTERS)} chapters · {local} local references · {len(web)} distinct external URLs")
+    footer = (ROOT / "LICENSE.txt").read_text().splitlines()[-2:]
+    require(all(link in "\n".join(footer) for link in STORES), "missing studio license footer")
+    for path in [*docs, *GD, *CS, ROOT / "LICENSE.txt", ROOT / "sdk/LICENSE", *ROOT.glob("packs/*/pack.json")]:
+        require(not re.search(r"(?i)(?<!\d)0\s*%\s*AI\b", path.read_text()), f"{path}: inaccurate disclosure")
+    print(f"Handbook · {len(CHAPTERS)} chapters · {len(docs)} Markdown files · {local} local references · {len(web)} distinct external URLs")
+
+
+def check_adapter(engine):
+    """Check the extracted guide's destinations as well as exact archive membership and bytes."""
+    guide = f"sdk/{engine}/README.md"
+    archive = ROOT / f"downloads/small-hours-{engine}-v{VERSION}.zip"
+    require(list(archive.parent.glob(f"small-hours-{engine}-v*.zip")) == [archive],
+            f"{engine}: missing or stale archive")
+    if not archive.is_file():
+        return
+    sources = CS if engine == "unity6" else [p for p in (ROOT / "sdk/godot4").iterdir()
+                                            if p.name.endswith((".gd", ".gd.uid"))]
+    expected = {"sdk/LICENSE", guide, *(p.relative_to(ROOT).as_posix() for p in sources)}
+    with ZipFile(archive) as bundle:
+        names = bundle.namelist()
+        require(sorted(names) == sorted(expected), f"{engine}: wrong archive contents or duplicate paths")
+        for name in expected.intersection(names):
+            require((ROOT / name).is_file() and bundle.read(name) == (ROOT / name).read_bytes(),
+                    f"missing or stale download source {name}")
+        if guide in names:
+            body = bundle.read(guide).decode("utf-8")
+            links = set(markdown_links(body))
+            require(f"v{VERSION}" in body, f"{guide}: wrong release")
+            require(links == GUIDE_LINKS, f"{guide}: unexpected or missing targets {links ^ GUIDE_LINKS}")
+            print(f"{archive.name} · {len(names)} entries · {len(links)} README targets")
 
 
 def check_jpeg(path):
@@ -126,16 +184,8 @@ if __name__ == "__main__":
         check_gd(file)
     check_docs()
     for engine in ("godot4", "unity6"):
-        with ZipFile(ROOT / f"downloads/small-hours-{engine}-v2.0.0.zip") as bundle:
-            expected = {"sdk/LICENSE"}
-            expected.update(p.relative_to(ROOT).as_posix() for p in (ROOT / "sdk" / engine).rglob("*")
-                            if p.is_file() and p.suffix in (".cs", ".gd", ".uid"))
-            if engine == "unity6":
-                expected.update(p.relative_to(ROOT).as_posix() for p in CS)
-            require(set(bundle.namelist()) == expected, f"{engine}: code-only file list")
-            for name in expected:
-                require(bundle.read(name) == (ROOT / name).read_bytes(), f"stale download {name}")
-    for image in ("sdk-hub-icon-browser.jpg", "sdk-3d-stage-live.jpg"):
+        check_adapter(engine)
+    for image in ("sdk-hub-icon-browser.jpg", "sdk-3d-stage-live.jpg", "sdk-pack-diagnostics.jpg"):
         check_jpeg(ROOT / "previews" / image)
     if problems:
         raise SystemExit("\n".join(problems))

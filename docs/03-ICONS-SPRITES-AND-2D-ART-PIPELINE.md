@@ -4,6 +4,8 @@
 
 Use the filename stem as a content ID. Keep `hp_vial` in inventory data and choose the native resolution at the point of use. The starter exposes 32 painted icons. The Complete collection has 128 logical IDs including the overlapping starter set. A 600-icon bundle benefits from category folders and paging. The public repo includes only the free collection.
 
+When combining the [256-Icon Mega Bundle](https://itch.io/s/237689/256-hand-painted-rpg-icons-mega-bundle-4-packs) with sets from the [itch.io icon library](https://yaotao3000.itch.io/), check for duplicate stems before import.
+
 ```text
 packs/armory/icons/
     64x64/01_weapons/copper_axe.png

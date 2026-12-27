@@ -11,3 +11,6 @@ Small Hours RPG Starter Kit — Dual License
 
 3. Bundled Fonts (fonts/*):
    Licensed under their respective SIL Open Font License 1.1 notices included in fonts/.
+
+Small Hours · Catalog & 360° previews — https://small-hours-assets.vercel.app/
+Storefronts — https://yaotao3000.itch.io/ · https://www.fab.com/sellers/Small%20Hours · https://www.cgtrader.com/designers/jamesyao64

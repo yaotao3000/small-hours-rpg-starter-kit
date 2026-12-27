@@ -2,7 +2,9 @@
 
 ## The audio contract
 
-The free distribution contains no music or sound effects. Supply licensed audio. The directors accept imported streams or clips and ignore a null request. This lets the same gameplay event work during silent prototyping and after a sound designer assigns assets. Keep the director alive across scene changes if you want a transition to survive loading.
+The free distribution contains no music or sound effects. For a two-cue test, assign two licensed tracks from [Cozy Fantasy & RPG Game Music Vol. 1](https://yaotao3000.itch.io/cozy-fantasy-rpg-music-vol-1) or your own library.
+
+The directors accept imported streams or clips and ignore a null request. This lets the same gameplay event work during silent prototyping and after a sound designer assigns assets. Keep the director alive across scene changes if you want a transition to survive loading.
 
 ```text
         exploration cue                       encounter cue

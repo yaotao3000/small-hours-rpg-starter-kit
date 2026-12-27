@@ -184,7 +184,7 @@ All types below use `SmallHours.StarterKit`. Copy both [Runtime](../sdk/unity6/R
 | SmallHours_Unity9SliceAutoSetup · `public static void Apply()` | Validate one Complete spec, import sprites and rebuild its database. |
 | SmallHours_Unity9SliceAutoSetup · `public static void ApplyFree()` | Read the 46-row TXT beside ui_kit and create the same database format. |
 | SmallHours_IconBatchImporter · `public static void Build()` | Recursively scan the selected Assets subfolder, configure eligible PNGs and rebuild the catalog. |
-| SmallHours_PackManifest · `public static SmallHours_PackManifest Parse(string json)` | Validate the shared fields or throw InvalidDataException. Model exposes name, glb, triangles and scale. |
+| SmallHours_PackManifest · `public static SmallHours_PackManifest Parse(string json)` | Validate the shared fields or throw InvalidDataException. The manifest retains optional `preview_url` and `store_url` strings. Model exposes name, glb, triangles and scale. |
 
 ```csharp
 using UnityEngine;
