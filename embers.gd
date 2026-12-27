@@ -1,12 +1,15 @@
 extends Node2D
+## Draw a deterministic six-second cycle of sparks over the fireplace.
 
 # A short cycle of cinders over the hearth. No particle resources required.
 var clock := 0.0
 
+## Advance by delta seconds and bound the clock to avoid floating-point drift.
 func _process(delta: float) -> void:
 	clock = fmod(clock+delta,6.0)
 	queue_redraw()
 
+## Stagger lifetimes with a golden-angle offset. A sine envelope fades both ends.
 func _draw() -> void:
 	for i in 32:
 		var seed_angle := i*2.397

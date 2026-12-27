@@ -1,0 +1,1 @@
+Copy [the v2 Unity adapter](../../sdk/unity6/) into Assets. Replace the v1 scripts before import to avoid duplicate class definitions. The original Animator component namespace and indexed playback methods are preserved.

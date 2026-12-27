@@ -3,8 +3,8 @@ config_version=5
 
 [application]
 
-config/name="Small Hours RPG Starter Kit"
-run/main_scene="res://core/godot4/unified_launcher.tscn"
+config/name="Small Hours Universal Game Asset SDK"
+run/main_scene="res://examples/godot4/06_master_sdk_hub/master_hub.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icons_64x64/lantern.png"
 

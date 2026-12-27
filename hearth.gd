@@ -1,4 +1,5 @@
 extends "res://widgets.gd"
+## Playable tavern. The legacy screen layout delegates stack and quest transitions to the SDK.
 
 const ITEMS := preload("res://items.gd").BAG
 const RARITY := {"Common":"f3d5ab","Fine":"83e4ae","Rare":"8ecbff","Arcane":"d8a3ff","Legendary":"ffca55"}
@@ -13,6 +14,8 @@ var checked := [true, false, false]
 var accepted := false
 var selected := 4
 var equipped := -1
+var bag := SmallHoursInventoryModel.new()
+var story := SmallHoursDialogueQuest.new(bag)
 var counts: Array[int] = []
 var bars: Array[Control] = []
 var numbers: Array[Label] = []
@@ -42,17 +45,37 @@ var toast: Label
 var toast_tween: Tween
 var shopping := false
 
+## Seed the visible bag, construct controls, then emit the opening line once labels exist.
 func _ready() -> void:
 	$Tavern.add_child(preload("res://embers.gd").new())
-	for entry in ITEMS: counts.append(entry[7])
+	# Keep the legacy display order while using ID-based stacks for purchases and rewards.
+	bag.change_gold(coins)
+	for entry in ITEMS:
+		var definition := {}
+		if entry[5] == "Equip":
+			definition.slot = "ring" if entry[0] == "ring" else ("shield" if entry[0] == "shield" else "weapon")
+			definition[entry[3].get_slice(" ",1).to_lower()] = entry[6]
+		elif entry[5] != "Inspect":
+			if "HP" in entry[3]: definition.hp = entry[6]
+			if "MP" in entry[3]: definition.mp = entry[6]
+		bag.add_item(entry[0],entry[7],definition)
+		counts.append(entry[7])
+	story.load_graph("res://examples/godot4/01_cozy_rpg_hud_and_inventory/inn.json")
 	build_hud()
 	build_bag()
 	build_inspector()
 	build_journal()
 	build_dialogue()
+	story.dialogue_line_shown.connect(_line)
+	story.start()
 	toast = words(self,"",692,662,690,62,32,CREAM,TITLE,true,9)
 	update_all(false)
 
+## Render the spoken line. V1 keeps its shop and journal buttons in fixed positions.
+func _line(_id: String, text: String, _choices: PackedStringArray) -> void:
+	speech.text = text
+
+## Build three clipped meters. The clipping parent preserves the rounded end of a short fill.
 func build_hud() -> void:
 	var p := $Hero
 	box(p,"hud_panel",0,0,p.size.x,p.size.y)
@@ -80,6 +103,7 @@ func build_hud() -> void:
 	button(p,"+ Heal",314,163,101,40,change.bind(20,10,0),false,17)
 	button(p,"+ XP",419,163,103,40,change.bind(0,0,80),true,17)
 
+## Create a four-column grid with one keyboard and pointer target per item.
 func build_bag() -> void:
 	var p := $Inventory
 	box(p,"inventory_panel",0,0,p.size.x,p.size.y)
@@ -92,12 +116,14 @@ func build_bag() -> void:
 		var x := 36 + (i%4)*96
 		var y := 92 + floori(i/4.0)*94
 		var target := hit(p,x,y,88,88,select.bind(i))
+		target.tooltip_text = ITEMS[i][1] + "  ·  " + ITEMS[i][3]
 		target.mouse_entered.connect(hover.bind(i))
 		target.mouse_exited.connect(leave.bind(i))
 		slot_frames.append(pic(target,"slot_normal",0,0,88,88))
 		slot_icons.append(icon(target,ITEMS[i][0],12,12,64))
 		slot_counts.append(words(target,"",52,55,32,28,19,"fff4cc",UI,true,6))
 
+## Allocate the item detail labels once. Selection updates their text in place.
 func build_inspector() -> void:
 	var p := $Inspector
 	box(p,"tooltip",0,0,p.size.x,p.size.y)
@@ -109,6 +135,7 @@ func build_inspector() -> void:
 	flavor = words(p,"",23,151,278,63,21,"efd9bf",BODY,true)
 	use_button = button(p,"Drink",44,224,236,52,use_item,true,24)
 
+## Bind each row index explicitly so toggling a checkbox updates only that objective.
 func build_journal() -> void:
 	var p := $Journal
 	box(p,"quest_tracker",0,0,p.size.x,p.size.y)
@@ -124,6 +151,7 @@ func build_journal() -> void:
 		objectives.append(words(target,"",62,39,345,30,20,"663820",BODY))
 		if i<2: rule(p,45,y+77,382,"bb8247")
 
+## Place the innkeeper and shared buttons. Trading reuses the same three hit targets.
 func build_dialogue() -> void:
 	var p := $Dialogue
 	box(p,"dialogue_box",0,0,p.size.x,p.size.y)
@@ -137,6 +165,7 @@ func build_dialogue() -> void:
 	accept = button(p,"Accept Quest",637,151,354,62,accept_quest,true,25,"scroll")
 	rest = button(p,"Rest at Hearth",1014,151,344,62,rest_or_back,false,25,"campfire")
 
+## Apply signed health, mana and experience deltas, then convert excess XP to a new level.
 func change(health: int, mana: int, experience: int) -> void:
 	# One active equipment slot. Guard absorbs damage, magic protects MP,
 	# and attack raises the XP gained in training.
@@ -155,6 +184,7 @@ func change(health: int, mana: int, experience: int) -> void:
 		notify("Level up!   ·   Level %d" % level)
 	update_all()
 
+## Refresh numbers and bars. Disable animate for the initial paint to avoid an empty first frame.
 func update_all(animate := true) -> void:
 	rank_label.text = "Lv. %d" % level
 	coin_label.text = str(coins)
@@ -175,13 +205,16 @@ func update_all(animate := true) -> void:
 	inspect()
 	refresh_quests()
 
+## Remember the pointer index i, with -1 meaning the pointer is outside the grid.
 func hover(i: int) -> void:
 	over = i
 	refresh_slots()
 
+## Clear i only if it is still hovered. Adjacent targets can receive events in the same frame.
 func leave(i: int) -> void:
 	if over == i: hover(-1)
 
+## Paint selection above hover and rarity. A zero-count item remains visible for restocking.
 func refresh_slots() -> void:
 	class_label.text = "Woodland Ranger" if equipped < 0 else ITEMS[equipped][3]
 	for i in ITEMS.size():
@@ -195,11 +228,13 @@ func refresh_slots() -> void:
 		slot_counts[i].text = str(counts[i]) if ITEMS[i][7]>1 or counts[i]==0 else ""
 		if equipped==i: slot_counts[i].text = "E"
 
+## Change the active row to i and refresh both slot and inspector views.
 func select(i: int) -> void:
 	selected = i
 	refresh_slots()
 	inspect()
 
+## Read the selected definition, show its action and prevent spending an empty stack.
 func inspect() -> void:
 	var item: Array = ITEMS[selected]
 	item_icon.texture = texture("icons_64x64/" + item[0])
@@ -212,30 +247,37 @@ func inspect() -> void:
 	if counts[selected]==0: use_button.text = "Used up"
 	use_button.disabled = counts[selected]==0
 
+## Apply the selected action. Report actual recovered HP and MP after caps.
 func use_item() -> void:
 	var item: Array = ITEMS[selected]
 	if counts[selected] == 0: return
 	if item[5] == "Equip":
+		# This screen exposes one active perk. The model also supports six simultaneous slots.
+		if equipped >= 0:
+			bag.unequip(bag.definitions[ITEMS[equipped][0]].slot)
 		equipped = -1 if equipped==selected else selected
+		if equipped >= 0:
+			bag.equip(item[0])
 		notify(("Equipped  ·  " if equipped>=0 else "Removed  ·  ") + item[1])
 	elif item[5] == "Inspect":
 		notify(item[1] + "  ·  " + item[3])
 	else:
 		var old_hp := hp
 		var old_mp := mp
-		var heal: int = item[6] if item[0] in ["hp_vial","elixir","bread","apple"] else 0
-		var mana: int = item[6] if item[0] in ["mp_vial","elixir","herb"] else 0
-		if (heal==0 or hp==100) and (mana==0 or mp==80):
+		bag.hp = hp
+		bag.mp = mp
+		if not bag.use_item(item[0]):
 			notify("Already full")
 			return
-		counts[selected] -= 1
-		change(heal,mana,0)
+		counts[selected] = bag.counts[item[0]]
+		change(bag.hp-hp,bag.mp-mp,0)
 		var result := "+%d HP" % (hp-old_hp) if hp>old_hp else ""
 		if mp>old_mp: result += "  +%d MP" % (mp-old_mp)
 		notify(result)
 	refresh_slots()
 	inspect()
 
+## Rebuild journal text from acceptance and completion bits without recreating nodes.
 func refresh_quests() -> void:
 	var titles := ["A Warm Welcome", "The Last Lantern" if accepted else "A Letter for Rowan", "Gather Sweetleaf"]
 	var tasks := ["Find the Lantern Inn", "Light the mill keeper’s lamp" if accepted else "Speak with Bram", "Pick herbs along the river"]
@@ -246,14 +288,24 @@ func refresh_quests() -> void:
 		quests[i].add_theme_color_override("font_color",Color("275137" if checked[i] else INK))
 		objectives[i].text = "Completed" if checked[i] else tasks[i]
 
+## Toggle journal index i. The story graph gates the one-time mill reward.
 func toggle_quest(i: int) -> void:
 	checked[i] = not checked[i]
+	if i == 1 and accepted and checked[i] and story.current == "mill":
+		# Completing this entry twice must never duplicate the reward.
+		story.choose(0)
+		coins = bag.gold
+		counts[4] = bag.counts.hp_vial
+		coin_label.text = str(coins)
+		refresh_slots()
+		inspect()
 	refresh_quests()
 	notify(("Completed  ·  " if checked[i] else "Tracking  ·  ") + quests[i].text)
 	checks[i].pivot_offset = Vector2(20,20)
 	checks[i].scale = Vector2(1.32,1.32)
 	create_tween().tween_property(checks[i],"scale",Vector2.ONE,0.26).set_trans(Tween.TRANS_BACK)
 
+## Enter trading mode, or buy a ruby potion if already browsing.
 func browse() -> void:
 	if shopping:
 		purchase(4,12)
@@ -267,16 +319,20 @@ func browse() -> void:
 	rest.text = "Back"
 	rest.icon = texture("back")
 
+## Spend price gold on item index i only when the current balance can cover it.
 func purchase(i: int, price: int) -> void:
 	if price > coins:
 		speech.text = "Keep those last coins for the road, friend. No charge for a seat by the fire."
 		return
-	coins -= price
-	counts[i] += 1
+	bag.change_gold(-price)
+	bag.add_item(ITEMS[i][0])
+	coins = bag.gold
+	counts[i] = bag.counts[ITEMS[i][0]]
 	coin_label.text = str(coins)
 	select(i)
 	speech.text = "One %s for the road. Keep it tucked safely in your satchel!" % ITEMS[i][1]
 
+## Accept the letter, request a reminder or buy mana depending on the visible choice.
 func accept_quest() -> void:
 	if shopping:
 		purchase(5,10)
@@ -288,9 +344,11 @@ func accept_quest() -> void:
 		refresh_quests()
 		accept.text = "Ask About Mill"
 		rest.text = "Rest at Hearth"
-		speech.text = "Bless you, Rowan! Take the lantern to the mill before the last bell rings."
+		story.start()
+		story.choose(0)
 		notify("New quest  ·  The Last Lantern")
 
+## Close the shop without healing, or restore both vitals at the hearth.
 func rest_or_back() -> void:
 	if shopping:
 		shopping = false
@@ -303,9 +361,14 @@ func rest_or_back() -> void:
 		speech.text = "Safe travels, Rowan. The mill is just beyond the bridge." if accepted else GREETING
 	else:
 		change(100,80,0)
-		speech.text = "There now. A bowl of stew and a little sleep can put the spring back in your step."
+		if not accepted:
+			story.start()
+			story.choose(1)
+		else:
+			speech.text = "The path will still be there tomorrow. Rest awhile."
 		notify("Fully rested  ·  HP & MP restored")
 
+## Show note above the dialogue. Cancel an older tween so it cannot hide the new message.
 func notify(note: String) -> void:
 	if toast_tween: toast_tween.kill()
 	toast.text = note

@@ -1,0 +1,23 @@
+{
+  "start": "hearth",
+  "nodes": {
+    "hearth": {
+      "text": "Come in, Rowan! There’s stew on the fire and a letter for you by the hearth.",
+      "choices": [
+        {"label":"Accept Quest","next":"mill","accept":"lantern","set":"has_letter"},
+        {"label":"Rest at Hearth","next":"rest"},
+        {"label":"Ask About Mill","next":"mill","requires":"has_letter"}
+      ]
+    },
+    "rest": {
+      "text":"There now. A bowl of stew and a little sleep can put the spring back in your step.",
+      "choices":[{"label":"Return","next":"hearth"}]
+    },
+    "mill": {
+      "text":"Bless you, Rowan! Take the lantern to the mill before the last bell rings.",
+      "choices":[{"label":"Light the lamp","complete":"lantern","requires":"has_letter","next":"thanks"}]
+    },
+    "thanks": {"text":"The mill keeper sends his thanks. You’ve earned a place by this fire."}
+  },
+  "quests":{"lantern":{"gold":24,"items":{"hp_vial":1}}}
+}

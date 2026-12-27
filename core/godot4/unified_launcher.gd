@@ -12,12 +12,14 @@ var _clip_box: VBoxContainer
 var _status_label: Label
 var _models: Array[Dictionary] = []
 
+## Scan the legacy pack list before creating its model buttons.
 func _ready() -> void:
 	set_anchors_preset(PRESET_FULL_RECT)
 	_models = SmallHoursPackRegistry.discover_models()
 	_build_layout()
 	_show_mode(0)
 
+## Mount both original scenes. Shared 3D setup now lives in the SDK stage.
 func _build_layout() -> void:
 	_ui_container = Control.new()
 	_ui_container.set_anchors_preset(PRESET_FULL_RECT)
@@ -90,12 +92,14 @@ func _build_layout() -> void:
 	btn_3d.pressed.connect(func() -> void: _show_mode(1))
 	topbar.add_child(btn_3d)
 
+## Display mode zero for the tavern, or one for the original model picker.
 func _show_mode(mode: int) -> void:
 	_ui_container.visible = (mode == 0)
 	_stage_container.visible = (mode == 1)
 	if mode == 1 and _models.size() > 0 and _stage != null:
 		_select_model(0)
 
+## Load model idx and repopulate its clip buttons from the actual imported scene.
 func _select_model(idx: int) -> void:
 	var m := _models[idx]
 	var clips := _stage.load_model(String(m.get("glb", "")), float(m.get("scale", 1.0)))

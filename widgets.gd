@@ -1,4 +1,5 @@
 extends Control
+## Canvas helpers for the original 1920 × 1080 tavern and SDK examples.
 
 const TITLE := preload("res://fonts/Almendra-Bold.ttf")
 const BODY := preload("res://fonts/Alice-Regular.ttf")
@@ -9,16 +10,19 @@ const INK := "40201b"
 const SHADOW := "241017"
 const PATH := "res://ui_kit/"
 
+## Resolve a UI stem or project-relative extensionless key to its imported PNG texture.
 func texture(key: String) -> Texture2D:
 	var path := PATH + key if "/" not in key else "res://" + key
 	return load(path + ".png") as Texture2D
 
+## Parent node and assign its x, y, width and height. Decorative controls pass clicks through.
 func place(parent: Node, node: Control, x: float, y: float, w: float, h: float) -> void:
 	parent.add_child(node)
 	node.position = Vector2(x,y)
 	node.size = Vector2(w,h)
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+## Return an image rectangle at x/y sized w by h. An empty key reserves space for later assignment.
 func pic(parent: Node, key: String, x: float, y: float, w: float, h: float) -> TextureRect:
 	var node := TextureRect.new()
 	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -26,9 +30,12 @@ func pic(parent: Node, key: String, x: float, y: float, w: float, h: float) -> T
 	place(parent, node, x,y,w,h)
 	return node
 
+## Return a square, s-pixel starter icon by filename stem.
 func icon(parent: Node, key: String, x: float, y: float, s: float) -> TextureRect:
 	return pic(parent, "icons_64x64/" + key, x,y,s,s)
 
+## Return a stretchable panel at x/y. mx and my are symmetric source cuts, independent of size.
+## An optional shadow uses the same slices so corners align at every width.
 func box(parent: Node, key: String, x: float, y: float, w: float, h: float, mx := 44, my := 44, shadow := true) -> NinePatchRect:
 	if shadow:
 		var under := box(parent,key,x+1,y+6,w,h,mx,my,false)
@@ -42,6 +49,8 @@ func box(parent: Node, key: String, x: float, y: float, w: float, h: float, mx :
 	place(parent,node,x,y,w,h)
 	return node
 
+## Return a vertically centered label for value. Geometry uses design pixels.
+## sz, tint, font, centered and stroke control the type treatment.
 func words(parent: Node, value: String, x: float, y: float, w: float, h: float, sz: int, tint := CREAM, font: Font = BODY, centered := false, stroke := 0) -> Label:
 	var node := Label.new()
 	node.text = value
@@ -56,6 +65,8 @@ func words(parent: Node, value: String, x: float, y: float, w: float, h: float, 
 	place(parent,node,x,y,w,h)
 	return node
 
+## Return a transparent button over the given rectangle and connect action to pressed.
+## Keep the focus ring visible for keyboard users.
 func hit(parent: Node, x: float, y: float, w: float, h: float, action: Callable) -> Button:
 	var node := Button.new()
 	for state in ["normal","pressed","hover","disabled","hover_pressed"]:
@@ -73,6 +84,8 @@ func hit(parent: Node, x: float, y: float, w: float, h: float, action: Callable)
 	node.pressed.connect(action)
 	return node
 
+## Return a framed hit target with a gold or stone treatment. Reserve room for an optional emblem.
+## sz controls the caption size, while w and h control the outer frame.
 func button(parent: Node, value: String, x: float, y: float, w: float, h: float, action: Callable, gilded := false, sz := 22, emblem := "") -> Button:
 	var node := hit(parent,x,y,w,h,action)
 	var kind := "gold" if gilded else "stone"
@@ -97,11 +110,13 @@ func button(parent: Node, value: String, x: float, y: float, w: float, h: float,
 	node.text = value
 	return node
 
+## Place character who inside an s-pixel square. Scale the rim and face together.
 func portrait(parent: Node, who: String, x: float, y: float, s: float) -> void:
 	var pad := roundf(s * 0.09)
 	pic(parent,"art/"+who,x+pad,y+pad,s-2*pad,s-2*pad)
 	pic(parent,"portrait_frame",x,y,s,s)
 
+## Draw a one-pixel separator at x/y with width w and an HTML color.
 func rule(parent: Node, x: float, y: float, w: float, color: String) -> void:
 	var node := ColorRect.new()
 	node.color = Color(color)

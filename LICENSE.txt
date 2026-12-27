@@ -1,6 +1,6 @@
 Small Hours RPG Starter Kit — Dual License
 
-1. Core Framework Code (core/godot4/*, core/unity6/*, hearth.gd, widgets.gd, embers.gd):
+1. SDK, framework, documentation and example code (sdk/, core/, examples/, verification/, root scripts and scene logic) — see sdk/LICENSE.
    MIT License — Copyright (c) 2026 Small Hours.
    Free to use, modify, merge, and ship in personal and commercial games.
 

@@ -1,35 +1,86 @@
-# Small Hours RPG Starter Kit (Godot 4.7+ & Unity 6 URP)
+# Small Hours · Universal Game Asset SDK
 
-**One unified open-source RPG starter codebase + plug-and-play free commercial 2D UI & 3D PBR starters.**  
-Clone **one** repo, press **F5** in Godot 4.7+, and swap in any Small Hours free or paid pack under `packs/` with **zero glue code**.
+**v2.0.0**　·　**Godot 4.7+ Forward+**　·　**Unity 6 URP**　·　[MIT code](sdk/LICENSE)　·　[Commercial starter art terms](LICENSE.txt)
 
-![Cozy RPG UI Live Demo](previews/cozy-rpg-ui-demo.gif)
+Build a tavern HUD, inspect every cut in a nine-slice skin, or put a rigged monster on a lit turntable. The Godot project opens directly in a live asset browser. The same pack format feeds Unity editor tools and runtime components.
 
-## Direct Standalone Free Starter Downloads (No Sign-Up)
-Grab the full repo via `git clone`, or download individual dual-engine commercial starter ZIPs (including FBX, loose 2K PBR PNGs & Unity 6 `.unitypackage`s) from **[Release v1.0.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v1.0.0)**:
+[Start in five minutes](docs/00-HANDBOOK-INDEX.md) · [Drop in a pack](docs/01-ARCHITECTURE-AND-DROP-IN-PACKS.md) · [API reference](docs/06-API-REFERENCE.md) · [中文速查](docs/00-HANDBOOK-INDEX.md)
 
-| Drop-In Pack | Engine Support | Contents |
+![The live Small Hours icon library showing 32 painted icons, five rarity frames, a portrait and nine atlas cells](previews/sdk-hub-icon-browser.jpg)
+
+## Run the kit
+
+```sh
+git clone https://github.com/yaotao3000/small-hours-rpg-starter-kit.git
+cd small-hours-rpg-starter-kit
+```
+
+**Godot**　Open [project.godot](project.godot), wait for imports and press **F5**. Use the tabs to change scenes. Open **Pack diagnostics** to see every discovered pack and its source count. The free checkout contains 46 UI textures, 32 icons, five GLBs and 15 model animations.
+
+**Unity**　Copy [the Unity SDK](sdk/unity6/) into Assets in a Unity 6 URP project with uGUI. Keep its Editor folder. Follow the [two import menus and Inspector setup](docs/00-HANDBOOK-INDEX.md) and add the [quickstart component](examples/unity6/SmallHours_QuickstartExample.cs). Supply your imported models and Animator Controller.
+
+## Six live Godot examples
+
+| Open with F6 | Try this |
+| --- | --- |
+| [01 · Lantern Inn](examples/godot4/01_cozy_rpg_hud_and_inventory/tavern.tscn) | Drink a vial, trade with Bram, accept the letter and collect the quest reward. |
+| [02 · Nine-slice workshop](examples/godot4/02_nine_slice_theme_builder/theme_builder.tscn) | Resize a tooltip, compare four button states and inspect source margins. |
+| [03 · Icon library](examples/godot4/03_icon_browser_and_rarity_slots/icon_browser.tscn) | Search by stem, compare walnut and parchment, then inspect a sliced portrait. |
+| [04 · Character stage](examples/godot4/04_3d_character_and_boss_stage/stage.tscn) | Orbit Goblin Raider, trigger a slime hop, switch lighting and inspect wireframe. |
+| [05 · Trap vault](examples/godot4/05_3d_interactive_trap_vault/vault.tscn) | Press C for the chest, S for spikes and T for both. Inspect the espresso machine independently. |
+| [06 · Master hub](examples/godot4/06_master_sdk_hub/master_hub.tscn) | Jump between examples and inspect installed packs, source totals and module availability. |
+
+![Goblin Raider running on the Small Hours three-point studio stage with six live animation controls](previews/sdk-3d-stage-live.jpg)
+
+## What runs where
+
+| Capability | Godot 4.7+ | Unity 6 URP |
 | --- | --- | --- |
-| **The Lantern Parchment UI (Free)** | Godot 4.7 + Unity 6 | 46 modular UI PNGs, 32 painted 64×64 RPG icons, exact 9-slice specs, playable tavern HUD/Inventory/Dialogue/Quest demo |
-| **Goblin Raider v3.0 (Free)** | Godot 4.7 + Unity 6 URP | 24,334 smooth tris, Unity Humanoid rig, 6 animations, 2K PBR |
-| **Emerald Slime King v3.0 (Free)** | Godot 4.7 + Unity 6 URP | 24,784 smooth tris, 10 bones, 5 animations, 2K PBR |
-| **Dungeon Traps Starter v3.0 (Free)** | Godot 4.7 + Unity 6 URP | Royal Treasure Chest + 9-Spike Floor Trap (4 animations, 2K PBR) |
-| **Vintage Espresso Machine v2.1 (Free)** | Godot 4.7 + Unity 6 URP | 15,432 tris, café-accurate stacked cups, 2K PBR |
+| Pack metadata | Manifest validation and recursive raw-folder scan | Serializable pack.json reader |
+| UI themes | TXT and Complete JSON, cached styles and inherited Theme | Two editor import paths, database and uGUI sprite swaps |
+| Icons | PNG/SVG, resolution fallback, search and rarity frames | PNG batch import and indexed Sprite catalog |
+| Sheets and portraits | Grid slicing, sprite animation, masks and parallax | Use Sprite Editor and uGUI with the [art guide](docs/03-ICONS-SPRITES-AND-2D-ART-PIPELINE.md) |
+| RPG state | Stackable items, six slots, signals, JSON saves and branching quests | Inventory, equipment, UnityEvents and JSON saves |
+| 3D | Automatic bounds, ACES, semantic clips and trap states | Animator states, aliases and Trigger routing |
+| Audio | Dual decks, pooled SFX and bus routing | Dual AudioSources, pooled SFX and mixer groups |
 
-## One Reusable Architecture (Zero Code Fragmentation)
-- **`core/godot4/` (MIT)**: Shared `SmallHoursPackRegistry`, `SmallHoursThemeBuilder` (9-slice), `SmallHoursStage3D` (orbit/zoom + auto animation discovery), and `unified_launcher.tscn` switching live between 2D RPG UI and the 3D Asset Stage.
-- **`core/unity6/` (MIT)**: Verified Unity 6000.3.30f1 `SmallHours_Unity9SliceAutoSetup.cs` (1-click Sprite border configurator) and `SmallHours_AnimStageController.cs`.
-- **`packs/`**: Uniform `pack.json` drop-in convention — see [`docs/DROP-IN-PACK-SPEC.md`](docs/DROP-IN-PACK-SPEC.md).
+```text
+  Free starter           Expansion folder           Your own art
+        \                       |                       /
+         +----------- pack.json or raw scan -----------+
+                              |
+           +------------------+------------------+
+           |                                     |
+   Godot registry + adapters          Unity import tools + metadata
+           |                                     |
+  2D controls / 3D / audio              uGUI / Animator / audio
+           |                                     |
+   Six runnable scenes                  Quickstart component
+```
 
-### 3D v3.0 Sculpt & Normal-Bake Previews
-| Royal Chest v3.0 | Goblin Raider v3.0 | Emerald Slime King v3.0 |
+For a free-to-paid UI upgrade, extract the Complete JSON, ui_themes and optional icons into one new [packs](packs/) folder. Let Godot import and relaunch. Moonlit Arcane and Emerald Grove join Lantern Walnut without game code edits. Additional GLBs appear in the stage picker. Audio and paid products are optional and supplied separately.
+
+## Release v2.0.0 · Downloads and source
+
+| Distribution | Get it | Contents |
 | --- | --- | --- |
-| ![Chest v3](previews/chest-v3-glowup.jpg) | ![Goblin v3](previews/goblin-v3-glowup.jpg) | ![Slime v3](previews/slime-v3-glowup.jpg) |
+| Full SDK | [GitHub releases](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases) · [project entry](project.godot) | Choose the v2.0.0 source ZIP when published, or use this checkout. |
+| Godot adapter | [Download Godot ZIP](downloads/small-hours-godot4-v2.0.0.zip) · [Source](sdk/godot4/) · [examples](examples/godot4/) | Nine runtime scripts including the trap helper. Keep the starter art paths for the examples. |
+| Unity adapter | [Download Unity ZIP](downloads/small-hours-unity6-v2.0.0.zip) · [Source](sdk/unity6/) · [example](examples/unity6/) | Two editor tools, seven runtime classes and one integration example. |
+| Individual free starter archives | [Original v1.0.0 distribution](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v1.0.0) | Separate source art and engine packages for the original starters. |
 
-## Transparency & Licenses
-- **Code**: MIT License (`core/godot4/`, `core/unity6/`).
-- **Free Starter Assets**: Royalty-free for personal and commercial games (standalone asset-pack redistribution excluded).
-- **AI & Craft Disclosure**: 2D tavern backdrop, portraits & icon illustrations were generated with AI image generation and refined in Python/Pillow; 3D models were built in Blender 4.5.9 using AI-assisted Python sculpting/rigging scripts with genuine Cycles high-to-low 2K PBR baking; all Godot 4.7 GDScript & Unity 6 C# framework code was authored in code and verified with zero errors.
+The two adapter ZIPs contain code and its license. Extract the Godot ZIP at the project root or the Unity ZIP inside Assets. Use the full checkout for the bundled artwork and runnable Godot scenes.
 
----
-*Built by **[Small Hours](https://small-hours-assets.vercel.app/)** · Storefronts: [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [CGTrader](https://www.cgtrader.com/designers/jamesyao64)*
+## Engineering handbook
+
+| Get started | Build the presentation | Integrate and ship |
+| --- | --- | --- |
+| [00 · Quickstart / 中文](docs/00-HANDBOOK-INDEX.md) | [02 · 97 slice references](docs/02-2D-UI-NINE-SLICE-AND-THEMING.md) | [05 · Music and effects](docs/05-AUDIO-ADAPTIVE-MUSIC-AND-SFX.md) |
+| [01 · Architecture and packs](docs/01-ARCHITECTURE-AND-DROP-IN-PACKS.md) | [03 · Icons and sprites](docs/03-ICONS-SPRITES-AND-2D-ART-PIPELINE.md) | [06 · API and signals](docs/06-API-REFERENCE.md) |
+| [Original tavern scene](hearth.tscn) | [04 · PBR, rigs and traps](docs/04-3D-PBR-RIGGING-AND-ANIMATION.md) | [07 · Troubleshooting and FAQ](docs/07-TROUBLESHOOTING-AND-FAQ.md) |
+
+**Verification**　The [Godot suite](verification/run_sdk_tests.gd) runs the real main scene on Godot 4.7.1 Metal Forward+ and captures both images above. The [Python checker](verification/check_sdk.py) checks source structure, documented signatures, links and image dimensions. Unity changes have static coverage. Validate import and gameplay in your target Unity project.
+
+**Rights and production**　The [MIT license](sdk/LICENSE) covers code. The [starter asset license](LICENSE.txt) permits commercial games and excludes standalone asset redistribution. Fonts include OFL notices. The 2D illustrations used AI generation with Pillow refinement. The Blender models used AI-assisted scripting and Cycles baking. The SDK code and documentation were developed with AI assistance.
+
+[Small Hours](https://small-hours-assets.vercel.app/) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [CGTrader](https://www.cgtrader.com/designers/jamesyao64)

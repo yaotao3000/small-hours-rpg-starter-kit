@@ -1,4 +1,5 @@
 extends RefCounted
+## Starter item definitions in display order. IDs are stable across art upgrades.
 
 # Icon stem, name, rarity, stat text, story, action, potency, count.
 const BAG := [
