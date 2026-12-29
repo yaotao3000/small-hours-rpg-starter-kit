@@ -1,10 +1,41 @@
 # Small Hours · Universal Game Asset SDK
 
-**v2.1.0**　·　**Godot 4.7+ Forward+**　·　**Unity 6 URP**　·　[MIT code](sdk/LICENSE)　·　[Commercial starter art terms](LICENSE.txt)
+[**v2.2.0**](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v2.2.0)　·　**Godot 4.7+ Forward+**　·　**Unity 6 URP**　·　[MIT code](sdk/LICENSE)　·　[Commercial starter art terms](LICENSE.txt)
+
+<p align="center">
+<a href="https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a"><img src="docs/media/fab-viking-fjordhold.jpg" width="25%" alt="Fjordhold longship at the timber village quay"></a><a href="https://www.fab.com/listings/33502365-75a7-4f1f-8b3a-1e7fad064286"><img src="docs/media/fab-aegean-santorini.jpg" width="25%" alt="Whitewashed Aegean villas above a blue harbor"></a><a href="https://www.fab.com/listings/c7e5e674-4763-48a1-a288-e5e5eee78a2b"><img src="docs/media/fab-xibalba-temple.jpg" width="25%" alt="Xibalba step pyramid in the jungle"></a><a href="https://www.cgtrader.com/3d-print-models/miniatures/architectural/shoguns-pagoda-and-torii-shrine-24-samurai-oni-32mm-stls"><img src="docs/media/cgtrader-tabletop-stl.jpg" width="25%" alt="Samurai and oni tabletop miniature render"></a>
+</p>
 
 Build a tavern HUD, inspect every cut in a nine-slice skin, or put a rigged monster on a lit turntable. The Godot project opens directly in a live asset browser. The same pack format feeds Unity editor tools and runtime components.
 
 [Start in five minutes](docs/00-HANDBOOK-INDEX.md) · [Drop in a pack](docs/01-ARCHITECTURE-AND-DROP-IN-PACKS.md) · [API reference](docs/06-API-REFERENCE.md) · [中文速查](docs/00-HANDBOOK-INDEX.md) · [Live 360° Catalog](https://small-hours-assets.vercel.app/) · [itch.io Store](https://yaotao3000.itch.io/) · [Fab Store](https://www.fab.com/sellers/Small%20Hours)
+
+## Level 1 Free Starters → Commercial Storefronts
+
+Start with a small scene or a test print. The banner shows the complete sets.
+The three Fab starters and the printable models are separate downloads.
+
+| [Fab · 21+ live listings](https://www.fab.com/sellers/Small%20Hours) | Free download | Full environment |
+| --- | --- | --- |
+| Fjordhold · Nordic Viking Village | [Free 12-Asset Starter](https://www.fab.com/listings/bb0f8a5e-dc4f-436f-ae4e-ea66a802ce4f) | [Complete 132-Asset Kit](https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a) |
+| Aegean Cliffside Villa & Harbor | [Free 12-Asset Starter](https://www.fab.com/listings/d206a08d-8864-47ee-b35a-248da798faff) | [Complete 132-Asset Kit](https://www.fab.com/listings/33502365-75a7-4f1f-8b3a-1e7fad064286) |
+| Xibalba · Overgrown Jungle Temple | [Free 12-Asset Starter](https://www.fab.com/listings/762a1053-b755-4a40-a031-fe8e23b0150b) | [Complete 132-Asset Kit](https://www.fab.com/listings/c7e5e674-4763-48a1-a288-e5e5eee78a2b) |
+
+| Storefront | Explore the collection | Try it free |
+| --- | --- | --- |
+| [Small Hours on CGTrader](https://www.cgtrader.com/jamesyao64) | 45 live listings · 10 tabletop series · 240 watertight STLs, including 28–32 mm figures and 75 mm busts | [10 free test-print packs](docs/TABLETOP-PRINTS.md) |
+| [Small Hours on itch.io](https://yaotao3000.itch.io/) | 76 public releases, including 2D RPG art and PSX 3D kits for Godot and Unity | [Cozy Fantasy RPG UI](https://yaotao3000.itch.io/free-cozy-fantasy-rpg-ui-godot-unity) |
+| [Small Hours Brand Hub](https://small-hours-assets.vercel.app/) | Rotate 3D models and compare finishes in the browser | [Free library](https://small-hours-assets.vercel.app/free) |
+
+## 3D pipeline tools
+
+| Editor | First task |
+| --- | --- |
+| [Unreal Engine 5](tools/3d-pipeline/ue5_orm_material_validator.py) | Select textures and meshes. Check linear ORM masks, normal settings and reference dimensions before applying any fixes. |
+| [Blender 4.x / 5.x](tools/3d-pipeline/blender_dual_mood_swapper.py) | Select objects and run the script to switch Dry/Wet or Day/Night map pairs. Run again to reverse. |
+| [Godot 4.7+](tools/3d-pipeline/godot4_lod_and_mood_switcher.gd) | Switch two PBR materials and configure native distance LOD and far culling. |
+
+[Setup and conventions](tools/3d-pipeline/) · [Download the Godot add-on](downloads/small-hours-godot-addon-v2.2.0.zip) · [Try the RPG item counter](addons/small_hours_sdk/) · [Asset Library submission fields](docs/GODOT_ASSET_LIBRARY_SUBMISSION.md)
 
 ![The live Small Hours icon library showing 32 painted icons, five rarity frames, a portrait and nine atlas cells](previews/sdk-hub-icon-browser.jpg)
 
@@ -72,13 +103,14 @@ For a free-to-paid UI upgrade, extract the Complete JSON, ui_themes and optional
 | Adaptive RPG Music | [Cozy Fantasy & RPG Game Music Vol. 1](https://yaotao3000.itch.io/cozy-fantasy-rpg-music-vol-1) | Assign exploration and encounter cues to the audio director. |
 | Complete RPG Bundle | [Fantasy RPG v3.0 Complete Studio Bundle](https://itch.io/s/249201/small-hours-fantasy-rpg-v30-complete-studio-bundle) | [Preview the catalog](https://small-hours-assets.vercel.app/) and install each pack in its own folder. |
 
-## Release v2.1.0 · Downloads and source
+## Release v2.2.0 · Downloads and source
 
 | Distribution | Get it | Contents |
 | --- | --- | --- |
-| Full SDK | [Download the latest release](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/latest) · [project entry](project.godot) | For v2.1.0, select its source ZIP once published or use this checkout. |
-| Godot adapter | [Download Godot ZIP](downloads/small-hours-godot4-v2.1.0.zip) · [Source](sdk/godot4/) · [examples](examples/godot4/) | Nine runtime scripts including the trap helper. Keep the starter art paths for the examples. |
-| Unity adapter | [Download Unity ZIP](downloads/small-hours-unity6-v2.1.0.zip) · [Source](sdk/unity6/) · [example](examples/unity6/) | Two editor tools, seven runtime classes and one integration example. |
+| Full SDK | [Download the latest release](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/latest) · [project entry](project.godot) | Select Source code (zip) for all six examples, starter art and tools. |
+| Godot add-on | [Installable ZIP](downloads/small-hours-godot-addon-v2.2.0.zip) · [Source and guide](addons/small_hours_sdk/) | Two nodes for PBR finishes, distance LOD and inventory counts. Enable Small Hours SDK under Project Settings → Plugins. |
+| Godot adapter | [Download Godot ZIP](downloads/small-hours-godot4-v2.2.0.zip) · [Source](sdk/godot4/) · [examples](examples/godot4/) | Nine runtime scripts including the trap helper. Keep the starter art paths for the examples. |
+| Unity adapter | [Download Unity ZIP](downloads/small-hours-unity6-v2.2.0.zip) · [Source](sdk/unity6/) · [example](examples/unity6/) | Two editor tools, seven runtime classes and one integration example. |
 | Individual free starter archives | [Original v1.0.0 distribution](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v1.0.0) | Separate source art and engine packages for the original starters. |
 
 Both adapter ZIPs include code, an installation README and the MIT license. Extract the Godot ZIP at the project root or the Unity ZIP inside Assets. Use the full checkout for the bundled artwork and runnable Godot scenes.

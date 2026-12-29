@@ -1,4 +1,4 @@
-# Small Hours · Unity 6 adapter · v2.1.0
+# Small Hours · Unity 6 adapter · v2.2.0
 
 Seven runtime scripts, two editor tools and a quickstart component.
 The code-only ZIP contains no artwork, audio or Unity project.

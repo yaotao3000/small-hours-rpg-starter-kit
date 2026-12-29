@@ -1,4 +1,4 @@
-# Small Hours Universal Game Asset SDK v2.1.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
+# Small Hours Universal Game Asset SDK v2.2.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
 class_name SmallHoursPackRegistry
 extends RefCounted
 ## Stateless, sorted discovery. Metadata stays cheap even for a library of 2K models.

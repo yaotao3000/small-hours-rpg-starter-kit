@@ -3,6 +3,8 @@
 This offline check complements the Godot integration test. It cannot replace
 a Unity compilation or a platform build. No project virtual environment needed.
 """
+import ast
+from configparser import ConfigParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 from xml.etree import ElementTree
@@ -13,6 +15,8 @@ from zipfile import ZipFile
 from package_adapters import VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
+ADDON = ROOT / "addons/small_hours_sdk"
+TOOLS = ROOT / "tools/3d-pipeline"
 CATALOG = "https://small-hours-assets.vercel.app/"
 REPO = "https://github.com/yaotao3000/small-hours-rpg-starter-kit"
 STORES = {CATALOG, "https://yaotao3000.itch.io/", "https://www.fab.com/sellers/Small%20Hours",
@@ -90,7 +94,7 @@ def check_gd(path):
     for i, line in enumerate(source.splitlines()):
         if re.match(r"^(?:static )?func |^signal ", line):
             require(i and source.splitlines()[i - 1].startswith("##"), f"{path}:{i+1}: missing docstring")
-        if "sdk/godot4" in path.as_posix() and re.match(r"^(?:static )?func [a-z]|^signal ", line):
+        if path.parent in (ROOT / "sdk/godot4", ADDON) and re.match(r"^(?:static )?func [a-z]|^signal ", line):
             require(f"`{line.removesuffix(':')}`" in REFERENCE, f"missing GDScript API {line}")
 
 
@@ -105,10 +109,10 @@ def check_docs():
     require([p.name[:2] for p in CHAPTERS] == [f"{i:02}" for i in range(8)], "missing or duplicate chapter")
     local, web = 0, set()
     docs = [ROOT / "README.md", *(ROOT / "docs").glob("*.md"), *(ROOT / "core").rglob("*.md"),
-            *(ROOT / "sdk").rglob("*.md")]
+            *(ROOT / "sdk").rglob("*.md"), TOOLS / "README.md", ADDON / "README.md", ROOT / "LICENSE.md"]
     for path in docs:
         body = path.read_text()
-        links = markdown_links(body)
+        links = markdown_links(body) + re.findall(r'(?:href|src)="([^"]+)"', body)
         if path == ROOT / "README.md":
             require(f"v{VERSION}" in body and REPO + "/releases/latest" in links, "release and download link")
         if path in (ROOT / "README.md", ROOT / "docs/00-HANDBOOK-INDEX.md"):
@@ -160,16 +164,44 @@ def check_adapter(engine):
             print(f"{archive.name} · {len(names)} entries · {len(links)} README targets")
 
 
-def check_jpeg(path):
+def check_pipeline():
+    """Keep the stand-alone copy, the installable archive and the editor metadata in sync."""
+    config = ConfigParser()
+    config.read(ADDON / "plugin.cfg")
+    require(config.get("plugin", "version") == f'"{VERSION}"', "add-on version")
+    require(config.get("plugin", "script") == '"plugin.gd"', "add-on entry point")
+    script = "godot4_lod_and_mood_switcher.gd"
+    require((TOOLS / script).read_bytes() == (ADDON / script).read_bytes(), "switcher copies differ")
+    for directory in (TOOLS, ADDON):
+        require((directory / "LICENSE").read_bytes() == (ROOT / "sdk/LICENSE").read_bytes(),
+                f"license mismatch in {directory}")
+    for path in TOOLS.glob("*.py"):
+        ast.parse(path.read_text(), filename=str(path))
+    names = ["plugin.cfg", "README.md", "LICENSE", "plugin.gd", "rpg_adapter.gd", script]
+    names += [name + ".uid" for name in names if name.endswith(".gd")]
+    expected = [(ADDON / name).relative_to(ROOT).as_posix() for name in names]
+    archive = ROOT / f"downloads/small-hours-godot-addon-v{VERSION}.zip"
+    with ZipFile(archive) as bundle:
+        require(sorted(bundle.namelist()) == sorted(expected), "add-on file list")
+        for name in expected:
+            require(bundle.read(name) == (ROOT / name).read_bytes(), f"stale {name}")
+    print(f"{archive.name} · {len(expected)} entries")
+    for stem in ("fab-viking-fjordhold", "fab-aegean-santorini", "fab-xibalba-temple",
+                 "cgtrader-tabletop-stl"):
+        check_jpeg(ROOT / "docs/media" / (stem + ".jpg"), showcase=True)
+
+
+def check_jpeg(path, showcase=False):
     """Read a JPEG SOF header without decoding or altering the screenshot."""
     data = path.read_bytes()
-    require(len(data) < 800_000 and data[:2] == b"\xff\xd8", f"{path}: JPEG size or magic")
+    require(len(data) < (350_000 if showcase else 800_000) and data[:2] == b"\xff\xd8", f"{path}: JPEG size or magic")
     pos = 2
     while pos + 9 < len(data) and data[pos] == 255:
         marker, size = struct.unpack_from(">BH", data, pos + 1)
         if marker in (192, 193, 194):
             height, width = struct.unpack_from(">HH", data, pos + 5)
-            require((width, height) == (1920, 1080), f"{path}: wrong dimensions")
+            valid = width >= 1280 and width * 9 == height * 16 if showcase else (width, height) == (1920, 1080)
+            require(valid, f"{path}: wrong dimensions")
             print(f"{path.name} · {width}×{height} · {len(data)} bytes")
             return
         pos += 2 + size
@@ -183,6 +215,7 @@ if __name__ == "__main__":
     for file in GD:
         check_gd(file)
     check_docs()
+    check_pipeline()
     for engine in ("godot4", "unity6"):
         check_adapter(engine)
     for image in ("sdk-hub-icon-browser.jpg", "sdk-3d-stage-live.jpg", "sdk-pack-diagnostics.jpg"):

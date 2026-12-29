@@ -1,6 +1,6 @@
 Small Hours RPG Starter Kit — Dual License
 
-1. SDK, framework, documentation and example code (sdk/, core/, examples/, verification/, root scripts and scene logic) — see sdk/LICENSE.
+1. SDK, framework, documentation and example code (sdk/, addons/, tools/, core/, examples/, verification/, root scripts and scene logic) — see sdk/LICENSE.
    MIT License — Copyright (c) 2026 Small Hours.
    Free to use, modify, merge, and ship in personal and commercial games.
 
@@ -9,7 +9,10 @@ Small Hours RPG Starter Kit — Dual License
    - Permitted: Unlimited personal and commercial games, videos, and interactive apps (attribution optional).
    - Prohibited: Standalone redistribution, repackaging, or resale as an asset pack, template, or NFT.
 
-3. Bundled Fonts (fonts/*):
+3. Showcase renders, screenshots and studio logo (docs/media/, previews/):
+   Copyright (c) 2026 Small Hours. All rights reserved. These are presentation images.
+
+4. Bundled Fonts (fonts/*):
    Licensed under their respective SIL Open Font License 1.1 notices included in fonts/.
 
 Small Hours · Catalog & 360° previews — https://small-hours-assets.vercel.app/

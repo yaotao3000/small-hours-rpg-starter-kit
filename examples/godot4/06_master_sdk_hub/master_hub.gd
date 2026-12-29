@@ -35,7 +35,7 @@ func _ready() -> void:
 	card(self,-10,-14,1940,122,"0c1b1d","8a6941")
 	icon(self,"lantern",51,17,72)
 	words(self,"Small Hours",132,10,282,56,42,GOLD,TITLE)
-	caption(self,"ASSET  SDK    /    2.1.0",135,59,270,MUTED,17)
+	caption(self,"ASSET  SDK    /    2.2.0",135,59,270,MUTED,17)
 	var names := ["Tavern","UI themes","Icon library","3D stage","Trap vault"]
 	for i in names.size():
 		var tab := chip(self,names[i],427+224*i,26,208,launch.bind(i))

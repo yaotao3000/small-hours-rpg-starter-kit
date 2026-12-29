@@ -173,6 +173,19 @@ Delivery order is choice_selected, any quest transition, then dialogue_line_show
 
 The inventory save contains schema, counts, equipment, definitions, hp, mp, xp and gold. It deliberately excludes dialogue position, journal state and game-specific levels. Persist those separately in the game’s save coordinator. To restore a journal, load its definition first, restore validated flags and quests, then start at the entry line. If you restore only a wallet and reload a fresh story, repeatable rewards are possible across play sessions. Use one writer per save path and retain a backup when migrating schemas.
 
+### [Small Hours add-on](../addons/small_hours_sdk/) · Optional nodes
+
+The add-on works on its own. Enabling the plugin registers two editor node types.
+Scripts can also be attached to a Node and a Label directly.
+
+| Node | Declaration | Behavior |
+| --- | --- | --- |
+| SmallHoursLODAndMood | `func configure_ranges() -> bool` | Set the distance boundary and far cut on dedicated instances. Invalid distances or a missing detail mesh return false. |
+| SmallHoursLODAndMood | `func toggle_mood() -> void` | Switch both material overrides. A null material restores the underlying surfaces. |
+| SmallHoursItemCount | `func bind_inventory(model: RefCounted) -> bool` | Follow add, use and restore signals. Pass null to disconnect. |
+| SmallHoursItemCount | `func set_count(quantity: int) -> void` | Display a count without editing game state. |
+| SmallHoursItemCount | `func refresh() -> void` | Read the current stack after changing item_id or caption. |
+
 ## Unity 6
 
 All types below use `SmallHours.StarterKit`. Copy both [Runtime](../sdk/unity6/Runtime/) and [Editor](../sdk/unity6/Editor/) with the folder boundary intact. Unity serializes data fields and Inspector references. Methods with a Void return can be wired to compatible UnityEvents. Use wrapper methods for signatures with multiple parameters.

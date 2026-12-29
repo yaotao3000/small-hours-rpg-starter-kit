@@ -1,4 +1,4 @@
-# Small Hours Universal Game Asset SDK v2.1.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
+# Small Hours Universal Game Asset SDK v2.2.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
 class_name SmallHoursDialogueQuest
 extends RefCounted
 ## A graph consists of named lines, choices and optional quests. Connect signals

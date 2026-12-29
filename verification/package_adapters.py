@@ -1,9 +1,9 @@
-"""Rebuild the two code-only downloads from a reviewed source tree."""
+"""Rebuild the code-only downloads from a reviewed source tree."""
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 
 
 def build(engine):
@@ -12,6 +12,11 @@ def build(engine):
     if engine == "godot4":
         files.extend((ROOT / "sdk/godot4").glob("*.gd"))
         files.extend((ROOT / "sdk/godot4").glob("*.gd.uid"))
+    elif engine == "godot-addon":
+        addon = ROOT / "addons/small_hours_sdk"
+        files = [addon / name for name in ("plugin.cfg", "README.md", "LICENSE")]
+        for script in ("plugin", "rpg_adapter", "godot4_lod_and_mood_switcher"):
+            files.extend(addon / (script + suffix) for suffix in (".gd", ".gd.uid"))
     elif engine == "unity6":
         files.extend((ROOT / "sdk/unity6").rglob("*.cs"))
         files.extend((ROOT / "examples/unity6").glob("*.cs"))
@@ -30,5 +35,5 @@ def build(engine):
 
 
 if __name__ == "__main__":
-    for target in ("godot4", "unity6"):
+    for target in ("godot4", "unity6", "godot-addon"):
         build(target)

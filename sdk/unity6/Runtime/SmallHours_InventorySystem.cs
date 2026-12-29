@@ -1,4 +1,4 @@
-// Small Hours Universal Game Asset SDK v2.1.0 (MIT) — https://small-hours-assets.vercel.app/
+// Small Hours Universal Game Asset SDK v2.2.0 (MIT) — https://small-hours-assets.vercel.app/
 using System;
 using System.Collections.Generic;
 using System.IO;

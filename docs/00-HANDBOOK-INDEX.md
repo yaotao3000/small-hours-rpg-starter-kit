@@ -1,6 +1,6 @@
 # 00 · Small Hours developer handbook
 
-**Version 2.1.0 · Godot 4.7+ · Unity 6 URP**
+**Version 2.2.0 · Godot 4.7+ · Unity 6 URP**
 Start with the engine you use. Both paths begin with the same artwork and file IDs. The Godot project opens at the repository root. The Unity distribution is a directory of scripts to add to your own URP project.
 
 ## Quick index · 快速索引
