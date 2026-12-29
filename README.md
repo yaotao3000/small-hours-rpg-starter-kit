@@ -21,6 +21,14 @@ Open [project.godot](project.godot) in **Godot 4.7+ Forward+**. Once the first i
 | Press F6 in the scene. Compare 64,256 triangles at LOD0 with 6,192 at LOD2 on the first bay. | Attach `ZeroGCAllocationProbe` to an empty GameObject and press Play. Inspect 217 sales, 217 rejections and 1,083 gold alongside thread allocations. | Select a mesh in Object Mode and run the script. Check open edges, winding, bed contact and signed volume. A folder works too. |
 | [Godot add-on](addons/small_hours_sdk/) | [Unity adapter](sdk/unity6/) | [Batch instructions](tools/3d-pipeline/) |
 
+## Free Browser Dev Tools (Zero Install, 100% Local)
+
+Your files stay on your device.
+
+- [PBR ORM / ARM / Unity Mask Map Channel Packer](https://small-hours-assets.vercel.app/tools/orm-channel-packer) — Pack texture channels into a lossless PNG for Unreal Engine 5, Godot 4 or Unity 6.
+- [28mm / 32mm Tabletop Scale & Grid Calculator](https://small-hours-assets.vercel.app/tools/tabletop-scale-calculator) — Get the scale percentage for your resin or FDM slicer and count tiles and walls for Kill Team or other wargaming tables.
+- [Pixel Sprite Sheet Slicer & Live Animator](https://small-hours-assets.vercel.app/tools/sprite-sheet-animator) — Slice a PNG sheet, preview a loop and export Godot 4 SpriteFrames (`.tres`) or JSON.
+
 ## Code → Free Level-1 Starter → Complete 125–144 Asset Kit
 
 The harbor includes five designs from the Fjordhold starter. Each Fab environment below offers **12 free designs** and **132 in the complete kit**. The other environments are separate downloads.
