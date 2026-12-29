@@ -27,6 +27,26 @@ The three Fab starters and the printable models are separate downloads.
 | [Small Hours on itch.io](https://yaotao3000.itch.io/) | 76 public releases, including 2D RPG art and PSX 3D kits for Godot and Unity | [Cozy Fantasy RPG UI](https://yaotao3000.itch.io/free-cozy-fantasy-rpg-ui-godot-unity) |
 | [Small Hours Brand Hub](https://small-hours-assets.vercel.app/) | Rotate 3D models and compare finishes in the browser | [Free library](https://small-hours-assets.vercel.app/free) |
 
+## Engineering Guides & Live 3D Showcases
+
+Rotate a starter model in your browser and switch between two finishes.
+
+| Live 3D showcase | Model and finishes | ArtStation breakdown |
+| --- | --- | --- |
+| [Fjordhold Viking Village](https://small-hours-assets.vercel.app/fjordhold) | Drakkar longship in autumn and winter | [Longship LODs and colliders](https://www.artstation.com/artwork/EYbgE2) |
+| [Aegean Cliffside Villa](https://small-hours-assets.vercel.app/aegean) | Shuttered window in whitewash and weathered ochre | [Villa modules and wireframes](https://www.artstation.com/artwork/kwZozn) |
+| [Xibalba Jungle Temple](https://small-hours-assets.vercel.app/xibalba) | Jade altar in daylight and torchlight | [Temple lighting and colliders](https://www.artstation.com/artwork/V8G4D4) |
+
+**Engineering guides on DEV.to**
+
+- [Godot 4 and Blender · Keep autumn and winter materials in sync across three LODs](https://dev.to/yaotao3000/how-we-built-dual-season-modular-3d-environments-autumn-winter-with-2k-orm-textures-3-lods--280a)
+- [Unity 6 URP · How we measured 0 B of managed allocations over 1,302 shop simulation steps](https://dev.to/yaotao3000/zero-gc-gameplay-loops-in-unity-6-urp-how-we-measured-0-b-over-1302-cozy-shop-simulation-steps-3n03)
+- [Blender · Check 240 tabletop STLs for watertight meshes and plan a 28 mm test print](https://dev.to/yaotao3000/engineering-240-watertight-tabletop-stls-in-blender-manifold-checks-support-free-limits-and-a-28-2mid)
+
+See the [Sands of the Pharaoh breakdown on ArtStation](https://www.artstation.com/artwork/Aov5EW) for one of the [10 tabletop sets on CGTrader](https://www.cgtrader.com/designers/jamesyao64).
+
+**Godot Asset Library** · Submission `#25666` is pending review. [Download the v2.2.0 add-on from GitHub](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/download/v2.2.0/small-hours-godot-addon-v2.2.0.zip).
+
 ## 3D pipeline tools
 
 | Editor | First task |
