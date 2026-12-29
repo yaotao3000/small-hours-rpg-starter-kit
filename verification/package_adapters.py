@@ -3,7 +3,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 
 
 def build(engine):
@@ -19,7 +19,15 @@ def build(engine):
             files.extend(addon / (script + suffix) for suffix in (".gd", ".gd.uid"))
     elif engine == "unity6":
         files.extend((ROOT / "sdk/unity6").rglob("*.cs"))
-        files.extend((ROOT / "examples/unity6").glob("*.cs"))
+        files.append(ROOT / "examples/unity6/SmallHours_QuickstartExample.cs")
+        shop = ROOT / "examples/unity6/ZeroGCShopLoop"
+        files.extend(shop / name for name in ("README.md", "DisplayShelfStocking.cs",
+                                              "PooledOrderQueue.cs", "ZeroGCAllocationProbe.cs"))
+    elif engine == "3d-pipeline-tools":
+        pipeline = ROOT / "tools/3d-pipeline"
+        files = [pipeline / name for name in ("LICENSE", "README.md", "blender_dual_mood_swapper.py",
+                                              "blender_stl_watertight_checker.py",
+                                              "ue5_orm_material_validator.py", "godot4_lod_and_mood_switcher.gd")]
     else:
         raise ValueError(engine)
     output = ROOT / f"downloads/small-hours-{engine}-v{VERSION}.zip"
@@ -35,5 +43,5 @@ def build(engine):
 
 
 if __name__ == "__main__":
-    for target in ("godot4", "unity6", "godot-addon"):
+    for target in ("godot4", "unity6", "godot-addon", "3d-pipeline-tools"):
         build(target)

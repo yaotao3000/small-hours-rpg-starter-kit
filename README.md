@@ -1,25 +1,43 @@
-# Small Hours · Universal Game Asset SDK
+# Small Hours SDK · [v2.3.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v2.3.0)
 
-[**v2.2.0**](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v2.2.0)　·　**Godot 4.7+ Forward+**　·　**Unity 6 URP**　·　[MIT code](sdk/LICENSE)　·　[Commercial starter art terms](LICENSE.txt)
+**Clone → Press F5 → See Live Dual-Mood 3D & Modular Grid Snap in 10 Seconds**
+
+[![Godot 4.7.2 Metal capture of the Fjordhold longship changing from autumn to winter as two 4 m pier bays snap into place](previews/sdk-3d-mood-swap-live.gif)](examples/godot4/07_3d_dual_season_modular_showcase/)
+
+```sh
+git clone https://github.com/yaotao3000/small-hours-rpg-starter-kit.git
+cd small-hours-rpg-starter-kit
+```
+
+Open [project.godot](project.godot) in **Godot 4.7+ Forward+**. Once the first import finishes, press **F5** and click **07 · Fjordhold 3D**. The ten-second tour starts here. Press **M** to turn the red sail blue, then **G** to extend the pier by 4 m. **L** compares three real mesh levels. **C** puts you on the pier with WASD and arrow keys.
+
+[Autumn · 1080p](previews/sdk-3d-autumn.jpg) · [Winter · 1080p](previews/sdk-3d-winter.jpg) · [Browse the ship in 3D](https://small-hours-assets.vercel.app/fjordhold) · [Free Fjordhold starter](https://www.fab.com/listings/bb0f8a5e-dc4f-436f-ae4e-ea66a802ce4f) · [Complete kit](https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a)
+
+## Instant 3D Showcase & Zero-GC Code Edition
+
+| Godot 4.7+ | Unity 6 URP | Blender 4.x |
+| --- | --- | --- |
+| [Run the harbor](examples/godot4/07_3d_dual_season_modular_showcase/showcase.tscn) | [Run the shop](examples/unity6/ZeroGCShopLoop/) | [Run the STL checker](tools/3d-pipeline/blender_stl_watertight_checker.py) |
+| Press F6 in the scene. Compare 64,256 triangles at LOD0 with 6,192 at LOD2 on the first bay. | Attach `ZeroGCAllocationProbe` to an empty GameObject and press Play. Inspect 217 sales, 217 rejections and 1,083 gold alongside thread allocations. | Select a mesh in Object Mode and run the script. Check open edges, winding, bed contact and signed volume. A folder works too. |
+| [Godot add-on](addons/small_hours_sdk/) | [Unity adapter](sdk/unity6/) | [Batch instructions](tools/3d-pipeline/) |
+
+## Code → Free Level-1 Starter → Complete 125–144 Asset Kit
+
+The harbor includes five designs from the Fjordhold starter. Each Fab environment below offers **12 free designs** and **132 in the complete kit**. The other environments are separate downloads.
+
+| Code and live preview | Free Level-1 starter on Fab | Complete kit on Fab |
+| --- | --- | --- |
+| [07 · Fjordhold code](examples/godot4/07_3d_dual_season_modular_showcase/showcase.gd) · [Longship viewer](https://small-hours-assets.vercel.app/fjordhold) | [Fjordhold · 12 designs](https://www.fab.com/listings/bb0f8a5e-dc4f-436f-ae4e-ea66a802ce4f) | [Nordic Viking Village · 132](https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a) |
+| [Blender mood swap](tools/3d-pipeline/blender_dual_mood_swapper.py) · [Aegean viewer](https://small-hours-assets.vercel.app/aegean) | [Aegean · 12 designs](https://www.fab.com/listings/d206a08d-8864-47ee-b35a-248da798faff) | [Cliffside Villa & Harbor · 132](https://www.fab.com/listings/33502365-75a7-4f1f-8b3a-1e7fad064286) |
+| [Distance LOD](addons/small_hours_sdk/) · [Xibalba viewer](https://small-hours-assets.vercel.app/xibalba) | [Xibalba · 12 designs](https://www.fab.com/listings/762a1053-b755-4a40-a031-fe8e23b0150b) | [Overgrown Jungle Temple · 132](https://www.fab.com/listings/c7e5e674-4763-48a1-a288-e5e5eee78a2b) |
+
+[Brand Hub](https://small-hours-assets.vercel.app/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [CGTrader tabletop sets](https://www.cgtrader.com/jamesyao64) · [DEV.to engineering notes](https://dev.to/yaotao3000/how-we-built-dual-season-modular-3d-environments-autumn-winter-with-2k-orm-textures-3-lods--280a) · [ArtStation longship breakdown](https://www.artstation.com/artwork/EYbgE2)
 
 <p align="center">
 <a href="https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a"><img src="docs/media/fab-viking-fjordhold.jpg" width="25%" alt="Fjordhold longship at the timber village quay"></a><a href="https://www.fab.com/listings/33502365-75a7-4f1f-8b3a-1e7fad064286"><img src="docs/media/fab-aegean-santorini.jpg" width="25%" alt="Whitewashed Aegean villas above a blue harbor"></a><a href="https://www.fab.com/listings/c7e5e674-4763-48a1-a288-e5e5eee78a2b"><img src="docs/media/fab-xibalba-temple.jpg" width="25%" alt="Xibalba step pyramid in the jungle"></a><a href="https://www.cgtrader.com/3d-print-models/miniatures/architectural/shoguns-pagoda-and-torii-shrine-24-samurai-oni-32mm-stls"><img src="docs/media/cgtrader-tabletop-stl.jpg" width="25%" alt="Samurai and oni tabletop miniature render"></a>
 </p>
 
-Build a tavern HUD, inspect every cut in a nine-slice skin, or put a rigged monster on a lit turntable. The Godot project opens directly in a live asset browser. The same pack format feeds Unity editor tools and runtime components.
-
 [Start in five minutes](docs/00-HANDBOOK-INDEX.md) · [Drop in a pack](docs/01-ARCHITECTURE-AND-DROP-IN-PACKS.md) · [API reference](docs/06-API-REFERENCE.md) · [中文速查](docs/00-HANDBOOK-INDEX.md) · [Live 360° Catalog](https://small-hours-assets.vercel.app/) · [itch.io Store](https://yaotao3000.itch.io/) · [Fab Store](https://www.fab.com/sellers/Small%20Hours)
-
-## Level 1 Free Starters → Commercial Storefronts
-
-Start with a small scene or a test print. The banner shows the complete sets.
-The three Fab starters and the printable models are separate downloads.
-
-| [Fab · 21+ live listings](https://www.fab.com/sellers/Small%20Hours) | Free download | Full environment |
-| --- | --- | --- |
-| Fjordhold · Nordic Viking Village | [Free 12-Asset Starter](https://www.fab.com/listings/bb0f8a5e-dc4f-436f-ae4e-ea66a802ce4f) | [Complete 132-Asset Kit](https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a) |
-| Aegean Cliffside Villa & Harbor | [Free 12-Asset Starter](https://www.fab.com/listings/d206a08d-8864-47ee-b35a-248da798faff) | [Complete 132-Asset Kit](https://www.fab.com/listings/33502365-75a7-4f1f-8b3a-1e7fad064286) |
-| Xibalba · Overgrown Jungle Temple | [Free 12-Asset Starter](https://www.fab.com/listings/762a1053-b755-4a40-a031-fe8e23b0150b) | [Complete 132-Asset Kit](https://www.fab.com/listings/c7e5e674-4763-48a1-a288-e5e5eee78a2b) |
 
 | Storefront | Explore the collection | Try it free |
 | --- | --- | --- |
@@ -45,32 +63,28 @@ Rotate a starter model in your browser and switch between two finishes.
 
 See the [Sands of the Pharaoh breakdown on ArtStation](https://www.artstation.com/artwork/Aov5EW) for one of the [10 tabletop sets on CGTrader](https://www.cgtrader.com/designers/jamesyao64).
 
-**Godot Asset Library** · Submission `#25666` is pending review. [Download the v2.2.0 add-on from GitHub](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/download/v2.2.0/small-hours-godot-addon-v2.2.0.zip).
+**Godot Asset Library** · [v2.2.0 submission record](docs/GODOT_ASSET_LIBRARY_SUBMISSION.md) · `#25666` was submitted for review separately. [Download the v2.3.0 add-on from GitHub](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/download/v2.3.0/small-hours-godot-addon-v2.3.0.zip).
 
 ## 3D pipeline tools
 
 | Editor | First task |
 | --- | --- |
 | [Unreal Engine 5](tools/3d-pipeline/ue5_orm_material_validator.py) | Select textures and meshes. Check linear ORM masks, normal settings and reference dimensions before applying any fixes. |
+| [Blender 4.x](tools/3d-pipeline/blender_stl_watertight_checker.py) | Check an active mesh or a folder of STL files. Try the [free Sunken Crypt terrain](https://www.cgtrader.com/free-3d-print-models/miniatures/architectural/free-sample-4-modular-dungeon-terrain-pieces-28mm-stl) from the [32-piece set](https://www.cgtrader.com/3d-print-models/miniatures/architectural/the-sunken-crypt-32-modular-dungeon-terrain-and-prop-stls-28mm). |
 | [Blender 4.x / 5.x](tools/3d-pipeline/blender_dual_mood_swapper.py) | Select objects and run the script to switch Dry/Wet or Day/Night map pairs. Run again to reverse. |
 | [Godot 4.7+](tools/3d-pipeline/godot4_lod_and_mood_switcher.gd) | Switch two PBR materials and configure native distance LOD and far culling. |
 
-[Setup and conventions](tools/3d-pipeline/) · [Download the Godot add-on](downloads/small-hours-godot-addon-v2.2.0.zip) · [Try the RPG item counter](addons/small_hours_sdk/) · [Asset Library submission fields](docs/GODOT_ASSET_LIBRARY_SUBMISSION.md)
+[Setup and conventions](tools/3d-pipeline/) · [Download the Godot add-on](downloads/small-hours-godot-addon-v2.3.0.zip) · [Try the RPG item counter](addons/small_hours_sdk/) · [Asset Library submission fields](docs/GODOT_ASSET_LIBRARY_SUBMISSION.md)
 
 ![The live Small Hours icon library showing 32 painted icons, five rarity frames, a portrait and nine atlas cells](previews/sdk-hub-icon-browser.jpg)
 
-## Run the kit
+## Use your own packs
 
-```sh
-git clone https://github.com/yaotao3000/small-hours-rpg-starter-kit.git
-cd small-hours-rpg-starter-kit
-```
-
-**Godot**　Open [project.godot](project.godot), wait for imports and press **F5**. Use the tabs to change scenes. Open [Pack diagnostics](previews/sdk-pack-diagnostics.jpg) to see installed packs, source counts and optional links to related assets. The free checkout contains 46 UI textures, 32 icons, five GLBs and 15 model animations.
+**Godot**　Open [project.godot](project.godot), wait for imports and press **F5**. Use the tabs to change scenes. Open [Pack diagnostics](previews/sdk-pack-diagnostics.jpg) to see installed packs, source counts and optional links to related assets. The original starter packs contain 46 UI textures, 32 icons, five GLBs and 15 model animations.
 
 **Unity**　Copy [the Unity SDK](sdk/unity6/) into Assets in a Unity 6 URP project with uGUI. Keep its Editor folder. Follow the [two import menus and Inspector setup](docs/00-HANDBOOK-INDEX.md) and add the [quickstart component](examples/unity6/SmallHours_QuickstartExample.cs). Supply your imported models and Animator Controller.
 
-## Six live Godot examples
+## Seven live Godot examples
 
 | Open with F6 | Try this |
 | --- | --- |
@@ -80,6 +94,7 @@ cd small-hours-rpg-starter-kit
 | [04 · Character stage](examples/godot4/04_3d_character_and_boss_stage/stage.tscn) | Orbit Goblin Raider, trigger a slime hop, switch lighting and inspect wireframe. |
 | [05 · Trap vault](examples/godot4/05_3d_interactive_trap_vault/vault.tscn) | Press C for the chest, S for spikes and T for both. Inspect the espresso machine independently. |
 | [06 · Master hub](examples/godot4/06_master_sdk_hub/master_hub.tscn) | Jump between examples and inspect installed packs, source totals and module availability. |
+| [07 · Fjordhold 3D](examples/godot4/07_3d_dual_season_modular_showcase/showcase.tscn) | Swap autumn and winter PBR surfaces, snap a 4 m pier bay, cycle distance LOD and walk the dock. |
 
 ![Goblin Raider running on the Small Hours three-point studio stage with six live animation controls](previews/sdk-3d-stage-live.jpg)
 
@@ -106,7 +121,7 @@ cd small-hours-rpg-starter-kit
            |                                     |
   2D controls / 3D / audio              uGUI / Animator / audio
            |                                     |
-   Six runnable scenes                  Quickstart component
+   Seven runnable scenes               Quickstart + shop loop
 ```
 
 For a free-to-paid UI upgrade, extract the Complete JSON, ui_themes and optional icons into one new [packs](packs/) folder. Let Godot import and relaunch. Moonlit Arcane and Emerald Grove join Lantern Walnut without game code edits. Additional GLBs appear in the stage picker. Audio and paid products are optional and supplied separately.
@@ -123,14 +138,15 @@ For a free-to-paid UI upgrade, extract the Complete JSON, ui_themes and optional
 | Adaptive RPG Music | [Cozy Fantasy & RPG Game Music Vol. 1](https://yaotao3000.itch.io/cozy-fantasy-rpg-music-vol-1) | Assign exploration and encounter cues to the audio director. |
 | Complete RPG Bundle | [Fantasy RPG v3.0 Complete Studio Bundle](https://itch.io/s/249201/small-hours-fantasy-rpg-v30-complete-studio-bundle) | [Preview the catalog](https://small-hours-assets.vercel.app/) and install each pack in its own folder. |
 
-## Release v2.2.0 · Downloads and source
+## Release v2.3.0 · Downloads and source
 
 | Distribution | Get it | Contents |
 | --- | --- | --- |
-| Full SDK | [Download the latest release](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/latest) · [project entry](project.godot) | Select Source code (zip) for all six examples, starter art and tools. |
-| Godot add-on | [Installable ZIP](downloads/small-hours-godot-addon-v2.2.0.zip) · [Source and guide](addons/small_hours_sdk/) | Two nodes for PBR finishes, distance LOD and inventory counts. Enable Small Hours SDK under Project Settings → Plugins. |
-| Godot adapter | [Download Godot ZIP](downloads/small-hours-godot4-v2.2.0.zip) · [Source](sdk/godot4/) · [examples](examples/godot4/) | Nine runtime scripts including the trap helper. Keep the starter art paths for the examples. |
-| Unity adapter | [Download Unity ZIP](downloads/small-hours-unity6-v2.2.0.zip) · [Source](sdk/unity6/) · [example](examples/unity6/) | Two editor tools, seven runtime classes and one integration example. |
+| Full SDK | [Download the latest release](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/latest) · [project entry](project.godot) | Select Source code (zip) for all seven examples, starter art and tools. |
+| Godot add-on | [Installable ZIP](downloads/small-hours-godot-addon-v2.3.0.zip) · [Source and guide](addons/small_hours_sdk/) | Two nodes for PBR finishes, distance LOD and inventory counts. Enable Small Hours SDK under Project Settings → Plugins. |
+| Godot adapter | [Download Godot ZIP](downloads/small-hours-godot4-v2.3.0.zip) · [Source](sdk/godot4/) · [examples](examples/godot4/) | Nine runtime scripts including the trap helper. Keep the starter art paths for the examples. |
+| Unity adapter | [Download Unity ZIP](downloads/small-hours-unity6-v2.3.0.zip) · [Source](sdk/unity6/) · [example](examples/unity6/) | Two editor tools, seven runtime classes and both examples, including the shop probe. |
+| 3D pipeline | [Download tools ZIP](downloads/small-hours-3d-pipeline-tools-v2.3.0.zip) · [Source](tools/3d-pipeline/) | Two Blender scripts, the UE5 ORM validator and the standalone Godot switcher. |
 | Individual free starter archives | [Original v1.0.0 distribution](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v1.0.0) | Separate source art and engine packages for the original starters. |
 
 Both adapter ZIPs include code, an installation README and the MIT license. Extract the Godot ZIP at the project root or the Unity ZIP inside Assets. Use the full checkout for the bundled artwork and runnable Godot scenes.
@@ -143,7 +159,24 @@ Both adapter ZIPs include code, an installation README and the MIT license. Extr
 | [01 · Architecture and packs](docs/01-ARCHITECTURE-AND-DROP-IN-PACKS.md) | [03 · Icons and sprites](docs/03-ICONS-SPRITES-AND-2D-ART-PIPELINE.md) | [06 · API and signals](docs/06-API-REFERENCE.md) |
 | [Original tavern scene](hearth.tscn) | [04 · PBR, rigs and traps](docs/04-3D-PBR-RIGGING-AND-ANIMATION.md) | [07 · Troubleshooting and FAQ](docs/07-TROUBLESHOOTING-AND-FAQ.md) |
 
-**Verification**　The [Godot suite](verification/run_sdk_tests.gd) runs the real main scene on Godot 4.7.1 Metal Forward+ and captures the icon browser, character stage and diagnostics drawer. The [Python checker](verification/check_sdk.py) checks source structure, documented signatures, links and image dimensions. Unity changes have static coverage. Validate import and gameplay in your target Unity project.
+## Verify the examples
+
+Run these commands from the project root with Godot 4.7+ and Python 3.11 on your path.
+
+```sh
+godot --headless --audio-driver Dummy --import
+godot --headless --audio-driver Dummy --script res://verification/test_addon.gd
+godot --headless --audio-driver Dummy --script res://verification/test_example_07_3d_showcase.gd
+python3 -m unittest discover -s verification -p 'test_*.py'
+python3 verification/check_sdk.py
+```
+
+On Apple Silicon with Godot 4.7.2, the [full SDK suite](verification/run_sdk_tests.gd) uses Metal Forward+ and refreshes three preview images. For [Example 07](verification/test_example_07_3d_showcase.gd), running with a renderer also compares pixels across the finish swap and bay extension. The Unity probe includes its own sales assertions. Verify allocation behavior in your target player.
+
+```sh
+godot --embedded --debug --audio-driver Dummy --rendering-driver metal --script res://verification/test_example_07_3d_showcase.gd
+godot --embedded --debug --audio-driver Dummy --rendering-driver metal --script res://verification/run_sdk_tests.gd
+```
 
 **Rights and production**　The [MIT license](sdk/LICENSE) covers code. The [starter asset license](LICENSE.txt) permits commercial games and excludes standalone asset redistribution. Fonts include OFL notices. The 2D illustrations used AI generation with Pillow refinement. The Blender models used AI-assisted scripting and Cycles baking. The SDK code and documentation were developed with AI assistance.
 

@@ -5,7 +5,8 @@ const SCENES := [
 	preload("res://examples/godot4/02_nine_slice_theme_builder/theme_builder.tscn"),
 	preload("res://examples/godot4/03_icon_browser_and_rarity_slots/icon_browser.tscn"),
 	preload("res://examples/godot4/04_3d_character_and_boss_stage/stage.tscn"),
-	preload("res://examples/godot4/05_3d_interactive_trap_vault/vault.tscn")]
+	preload("res://examples/godot4/05_3d_interactive_trap_vault/vault.tscn"),
+	preload("res://examples/godot4/07_3d_dual_season_modular_showcase/showcase.tscn")]
 const STOREFRONTS := {
 	"360° Catalog ↗": "https://small-hours-assets.vercel.app/",
 	"itch.io Packs ↗": "https://yaotao3000.itch.io/",
@@ -35,10 +36,12 @@ func _ready() -> void:
 	card(self,-10,-14,1940,122,"0c1b1d","8a6941")
 	icon(self,"lantern",51,17,72)
 	words(self,"Small Hours",132,10,282,56,42,GOLD,TITLE)
-	caption(self,"ASSET  SDK    /    2.2.0",135,59,270,MUTED,17)
-	var names := ["Tavern","UI themes","Icon library","3D stage","Trap vault"]
+	caption(self,"ASSET  SDK    /    2.3.0",135,59,270,MUTED,17)
+	var names := ["Tavern","UI themes","Icon library","3D stage","Trap vault","07 · Fjordhold 3D"]
+	# Keep the existing launch indices stable. Group the new tab with the 3D tools.
+	var positions := [370,568,766,1162,1360,964]
 	for i in names.size():
-		var tab := chip(self,names[i],427+224*i,26,208,launch.bind(i))
+		var tab := chip(self,names[i],positions[i],26,188,launch.bind(i))
 		_tabs.append(tab)
 	chip(self,"Pack diagnostics",1582,26,267,_diagnostics,true)
 	place(self,drawer,0,108,1920,972)

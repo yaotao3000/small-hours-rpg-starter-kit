@@ -1,6 +1,6 @@
-# Small Hours · Unity 6 adapter · v2.2.0
+# Small Hours · Unity 6 adapter · v2.3.0
 
-Seven runtime scripts, two editor tools and a quickstart component.
+Seven runtime scripts, two editor tools and two examples.
 The code-only ZIP contains no artwork, audio or Unity project.
 
 ## Install in three steps
@@ -14,6 +14,12 @@ The code-only ZIP contains no artwork, audio or Unity project.
    uGUI Text to **Status** and connect a uGUI Button’s **On Click**
    to **Drink**. On a fresh save, enter Play mode and click once.
    HP should rise from 62 to 92 without an art pack.
+
+## Try the shop simulation
+
+Add `ZeroGCAllocationProbe` from `examples/unity6/ZeroGCShopLoop/` to a new
+empty GameObject and press Play. The Console should report 217 sales, 217
+rejections and 1,083 gold. The included example README explains the counters.
 
 ## Add a pack
 

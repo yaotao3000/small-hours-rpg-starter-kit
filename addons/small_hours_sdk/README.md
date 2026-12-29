@@ -13,11 +13,18 @@ bounds and assign **Proxy Mesh**. Keep both visible. Assign **Primary** and
 
 Call `$SmallHoursLODAndMood.toggle_mood()` or set `use_alternate` directly.
 Each finish overrides every surface. An empty finish clears the override.
-The component owns the two instances' material overrides and visibility ranges.
+The component owns the instances’ material overrides and visibility ranges.
 Use dedicated mesh instances. Call `configure_ranges()` after changing distances.
 A zero cull distance disables the far cut. A nonzero cut must exceed the switch
 distance when both meshes are present. Invalid ranges return false without edits.
 Godot uses distance to each bounding box center, so differing centers can cause gaps.
+
+For three levels assign **Far Mesh** and choose **Far At** between **Switch At**
+and the far cut (if enabled). For multi-material ArrayMeshes, leave **Primary**
+and **Alternate** empty. Fill **Primary Surfaces** and **Alternate Surfaces**
+with the authored surface names as keys. The same names can occur in any order
+at each level. A missing key clears that surface override. Whole-mesh materials
+take precedence. See [Fjordhold](https://github.com/yaotao3000/small-hours-rpg-starter-kit/tree/v2.3.0/examples/godot4/07_3d_dual_season_modular_showcase/) for a working example.
 
 ## Show an inventory stack
 
@@ -32,7 +39,7 @@ func _ready() -> void:
 ```
 
 For automatic updates, set **Item Id** and **Caption**. With the optional
-[Godot SDK adapter](https://github.com/yaotao3000/small-hours-rpg-starter-kit/tree/v2.2.0/sdk/godot4)
+[Godot SDK adapter](https://github.com/yaotao3000/small-hours-rpg-starter-kit/tree/v2.3.0/sdk/godot4)
 installed, replace the line in `_ready()` with the following.
 
 ```gdscript

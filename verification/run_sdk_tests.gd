@@ -166,7 +166,7 @@ func audio_tests() -> void:
 	audio.play_sfx(null)
 	check(not audio.is_processing(),"optional audio")
 	for i in 11:
-		check(is_equal_approx(audio.gains(i/10.0).length_squared(),1.0),"constant power "+str(i))
+		check(is_equal_approx(SmallHoursAudioDirector.gains(i/10.0).length_squared(),1.0),"constant power "+str(i))
 	var silence := AudioStreamWAV.new()
 	var samples := PackedByteArray()
 	samples.resize(44100)

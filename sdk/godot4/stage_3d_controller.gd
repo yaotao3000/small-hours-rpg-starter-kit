@@ -1,4 +1,4 @@
-# Small Hours Universal Game Asset SDK v2.2.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
+# Small Hours Universal Game Asset SDK v2.3.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
 class_name SmallHoursStage3D
 extends Node3D
 ## Isolated showroom. Add to a SubViewport with its own World3D before load_model.

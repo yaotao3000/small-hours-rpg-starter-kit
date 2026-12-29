@@ -1,6 +1,6 @@
 # 00 · Small Hours developer handbook
 
-**Version 2.2.0 · Godot 4.7+ · Unity 6 URP**
+**Version 2.3.0 · Godot 4.7+ · Unity 6 URP**
 Start with the engine you use. Both paths begin with the same artwork and file IDs. The Godot project opens at the repository root. The Unity distribution is a directory of scripts to add to your own URP project.
 
 ## Quick index · 快速索引
@@ -24,11 +24,12 @@ Browse [360° previews in the Brand Hub](https://small-hours-assets.vercel.app/)
 
 ## Five minutes in Godot
 
-1. Open [project.godot](../project.godot) in Godot 4.7.1 with Forward+. Wait for the first GLB and texture import. The editor builds a global class list during this pass.
+1. Open [project.godot](../project.godot) in Godot 4.7+ with Forward+. Wait for the first GLB and texture import. The editor builds a global class list during this pass.
 2. Press **F5**. The icon library shows 32 IDs. Enter `gold coin`, select the pouch and toggle the background. Clear the field to restore the page.
 3. Open **UI themes**, drag Width and Height in opposite directions, then switch to Tooltip. Its corner cuts should stay at 44 source pixels. Open **Pack diagnostics**. A clean starter shows four model packs and one UI pack.
 4. Open **Tavern**. Drink the selected ruby vial and watch HP rise from 62 to 92. Accept Bram’s letter, then click the middle journal row. Gold rises from 128 to 152 and an HP vial returns to the bag. Rechecking the objective cannot pay twice.
 5. Open **3D stage**, play Cleaver Slash and switch to the slime. In **Trap vault** press T twice to fire and reset. The espresso machine is static and has its own camera.
+6. Click [07 · Fjordhold 3D](../examples/godot4/07_3d_dual_season_modular_showcase/). Press M to swap finishes, G to extend the pier, L to change distance and C to walk.
 
 Each tab creates a new example. Leaving a tab discards that example’s session. To retain game state in your own project, keep the inventory in an autoload or scene owner that outlives the view. For a standalone run, open a numbered scene in [examples/godot4](../examples/godot4/) and press **F6**. The [original tavern](../hearth.tscn) is also available at full design resolution.
 
@@ -73,6 +74,6 @@ The Metal assertion intentionally fails on another driver. To run the examples o
 
 A rig, music and effects are optional. To enable the training button, set up the Animator paths in [chapter 04](04-3D-PBR-RIGGING-AND-ANIMATION.md). The quickstart uses Unity’s JSON save format. The two engines share pack manifests, while saves remain engine-specific.
 
-**中文上手**　用 Godot 4.7.1 打开仓库根目录的项目，等待资源导入结束，再按 F5。初始页面有 32 个图标。点击右上角查看五个免费资源包。把扩展包解压到 `packs/` 的独立子目录，等待导入后重新运行。Unity 用户只需复制对应脚本和自己的素材，保留 Editor 子目录，再执行上面的两个菜单命令。付费内容不随本仓库分发。
+**中文上手**　用 Godot 4.7+ 打开仓库根目录的项目，等待资源导入结束，再按 F5。初始页面有 32 个图标。点 **07 · Fjordhold 3D**，按 M 换季、G 拼接码头、L 切换距离、C 步行查看。点击右上角查看五个免费资源包。把扩展包解压到 `packs/` 的独立子目录，等待导入后重新运行。Unity 用户只需复制对应脚本和自己的素材，保留 Editor 子目录，再执行上面的两个菜单命令。付费内容不随本仓库分发。
 
 [Back to overview](../README.md) · [Next chapter](01-ARCHITECTURE-AND-DROP-IN-PACKS.md)

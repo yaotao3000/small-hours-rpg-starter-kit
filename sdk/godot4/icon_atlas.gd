@@ -1,4 +1,4 @@
-# Small Hours Universal Game Asset SDK v2.2.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
+# Small Hours Universal Game Asset SDK v2.3.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
 class_name SmallHoursIconAtlas
 extends RefCounted
 ## Logical icon catalog. Only requested textures reach the GPU.

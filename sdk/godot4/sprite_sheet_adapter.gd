@@ -1,4 +1,4 @@
-# Small Hours Universal Game Asset SDK v2.2.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
+# Small Hours Universal Game Asset SDK v2.3.0 (MIT) · Catalog & Docs: https://small-hours-assets.vercel.app/
 class_name SmallHoursSpriteAdapter
 extends RefCounted
 ## Non-destructive 2D helpers. Atlas regions share one texture and its import settings.

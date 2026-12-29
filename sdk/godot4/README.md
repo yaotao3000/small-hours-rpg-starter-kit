@@ -1,4 +1,4 @@
-# Small Hours · Godot 4 adapter · v2.2.0
+# Small Hours · Godot 4 adapter · v2.3.0
 
 Nine GDScript modules for Godot 4.7+ Forward+.
 The code-only ZIP includes script UIDs. Artwork and scenes ship separately.

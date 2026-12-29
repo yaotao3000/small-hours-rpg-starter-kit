@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://core/godot4/unified_launcher.gd" id="1"]
 
+[ext_resource type="PackedScene" path="res://examples/godot4/07_3d_dual_season_modular_showcase/showcase.tscn" id="2"]
+
 [node name="SmallHoursUnifiedSandbox" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -10,3 +12,4 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+showcase = ExtResource("2")

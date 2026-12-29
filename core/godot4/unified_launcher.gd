@@ -4,6 +4,8 @@ extends Control
 
 const HEARTH_SCENE := preload("res://hearth.tscn")
 
+@export var showcase: PackedScene
+var _showcase: Control
 var _ui_container: Control
 var _stage_container: SubViewportContainer
 var _stage: SmallHoursStage3D
@@ -92,10 +94,21 @@ func _build_layout() -> void:
 	btn_3d.pressed.connect(func() -> void: _show_mode(1))
 	topbar.add_child(btn_3d)
 
-## Display mode zero for the tavern, or one for the original model picker.
+	var harbor := Button.new()
+	harbor.text = "07 · Fjordhold 3D"
+	harbor.pressed.connect(_show_mode.bind(2))
+	topbar.add_child(harbor)
+
+## Mount the harbor only while visible so hidden cameras cannot handle shortcuts.
 func _show_mode(mode: int) -> void:
 	_ui_container.visible = (mode == 0)
 	_stage_container.visible = (mode == 1)
+	if is_instance_valid(_showcase):
+		_showcase.free()
+	if mode == 2:
+		_showcase = showcase.instantiate()
+		add_child(_showcase)
+		move_child(_showcase, -2)
 	if mode == 1 and _models.size() > 0 and _stage != null:
 		_select_model(0)
 

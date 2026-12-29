@@ -59,17 +59,43 @@ It keeps color space and alpha mode, skips packed and linked images, and only
 visits top-level Image Texture nodes. It leaves lighting, shader links, texture
 files and the saved blend file untouched. Save dirty images before running.
 
+## Blender 4.x · Check a tabletop STL
+
+In Object Mode select one mesh. In Scripting open
+[blender_stl_watertight_checker.py](blender_stl_watertight_checker.py) and click
+**Run Script**. Read the system console. The check uses evaluated geometry
+in world space. One coordinate unit represents one millimetre.
+
+For a batch, set `FOLDER` at the top of the script or pass a directory after
+`--`. This example runs from the repository root.
+
+```sh
+blender --background --factory-startup -noaudio --python-exit-code 1 \
+  --python tools/3d-pipeline/blender_stl_watertight_checker.py -- /path/to/stls
+```
+
+The script reads binary and ASCII STL triangles directly into temporary BMeshes,
+joining identical coordinates only. It leaves the scene untouched. **Open** counts
+boundary edges, already included in **Bad E**. **Bad V** counts non-manifold vertices.
+**Wind** counts inconsistent manifold edge pairs. **Flat** counts zero-area faces.
+**Inv/Tot** reports nonpositive shells out of all connected shells. This deliberately
+flags inward cavity shells for review. Minimum Z must be within ±0.001 mm of the bed.
+Check signed volume in mm³ against a known part. PASS covers these digital checks only.
+Inspect scale, self-intersections, contact area and supports separately in your slicer.
+
+[Engineering guide](https://dev.to/yaotao3000/engineering-240-watertight-tabletop-stls-in-blender-manifold-checks-support-free-limits-and-a-28-2mid) · [Four free terrain STLs](https://www.cgtrader.com/free-3d-print-models/miniatures/architectural/free-sample-4-modular-dungeon-terrain-pieces-28mm-stl) · [Small Hours catalog](https://small-hours-assets.vercel.app/)
+
 ## Godot 4.7+ · Switch and cull
 
 Attach [godot4_lod_and_mood_switcher.gd](godot4_lod_and_mood_switcher.gd)
 to a Node outside this repository's ignored tools folder, or install the
-[add-on](../../addons/small_hours_sdk/). Assign a detailed mesh, an optional
-proxy and two materials. Call `toggle_mood()` to swap references. The renderer
+[add-on](https://github.com/yaotao3000/small-hours-rpg-starter-kit/tree/v2.3.0/addons/small_hours_sdk/). Assign a detailed mesh, an optional
+proxy, an optional far mesh and two materials or named surface maps. Call `toggle_mood()` to swap references. The renderer
 handles distance ranges, with no GDScript frame loop or per-frame allocation.
 
 ## Verification
 
-Run `python3 verification/test_pipeline.py` in the repository root for offline
+Run `python3 -m unittest discover -s verification -p 'test_*.py'` in the repository root for offline
 tests using stand-ins for the two Python host APIs. Run the Godot test after
 import with `godot --headless --audio-driver Dummy --script res://verification/test_addon.gd`.
 Verify imports and shading in your target editors before production use.

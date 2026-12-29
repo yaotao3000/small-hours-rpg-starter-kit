@@ -1,15 +1,22 @@
 extends Node
-## Pair two independently authored MeshInstance3D siblings at the same transform.
+## Pair up to three independently authored MeshInstance3D siblings at the same transform.
 ## Godot evaluates their visibility ranges per camera. No script runs per frame.
 
 @export var detail: MeshInstance3D
 @export var proxy_mesh: MeshInstance3D
+## Optional third mesh. The second boundary must lie strictly between switch_at and the far cut.
+@export var far_mesh: MeshInstance3D
+@export_range(0.1, 10000.0, 0.1, "or_greater", "suffix:m") var far_at := 70.0
 @export_range(0.1, 10000.0, 0.1, "or_greater", "suffix:m") var switch_at := 35.0
 ## Zero keeps the last LOD visible indefinitely.
 @export_range(0.0, 10000.0, 0.1, "or_greater", "suffix:m") var cull_at := 120.0
 ## An unset finish restores the mesh's own surface materials.
 @export var primary: Material
 @export var alternate: Material
+## For multi-material ArrayMeshes, map the original surface names to shared resources.
+## Unlike surface indices, names survive reordering and removal in simpler LODs.
+@export var primary_surfaces: Dictionary[String, Material] = {}
+@export var alternate_surfaces: Dictionary[String, Material] = {}
 @export var use_alternate := false:
 	set(value):
 		use_alternate = value
@@ -30,8 +37,16 @@ func configure_ranges() -> bool:
 	if is_instance_valid(proxy_mesh):
 		if not is_finite(switch_at) or switch_at <= 0.0 or (cull_at > 0.0 and cull_at <= switch_at):
 			return false
-		_set_range(proxy_mesh, switch_at, cull_at)
+		if is_instance_valid(far_mesh):
+			if far_mesh == detail or far_mesh == proxy_mesh or not is_finite(far_at):
+				return false
+			if far_at <= switch_at or (cull_at > 0.0 and cull_at <= far_at):
+				return false
+			_set_range(far_mesh, far_at, cull_at)
+		_set_range(proxy_mesh, switch_at, far_at if is_instance_valid(far_mesh) else cull_at)
 		_set_range(detail, 0.0, switch_at)
+	elif is_instance_valid(far_mesh):
+		return false
 	else:
 		_set_range(detail, 0.0, cull_at)
 	return true
@@ -51,7 +66,12 @@ func toggle_mood() -> void:
 ## A material override covers all surfaces of the instance. Assign null to clear it.
 func _apply_finish() -> void:
 	var finish: Material = alternate if use_alternate else primary
-	if is_instance_valid(detail):
-		detail.material_override = finish
-	if is_instance_valid(proxy_mesh):
-		proxy_mesh.material_override = finish
+	var slots := alternate_surfaces if use_alternate else primary_surfaces
+	for target: MeshInstance3D in [detail, proxy_mesh, far_mesh]:
+		if not is_instance_valid(target):
+			continue
+		var mesh := target.mesh as ArrayMesh
+		target.material_override = finish
+		if mesh and (not primary_surfaces.is_empty() or not alternate_surfaces.is_empty()):
+			for index in mesh.get_surface_count():
+				target.set_surface_override_material(index, slots.get(mesh.surface_get_name(index)))

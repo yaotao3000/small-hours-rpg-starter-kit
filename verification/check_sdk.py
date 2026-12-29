@@ -109,7 +109,8 @@ def check_docs():
     require([p.name[:2] for p in CHAPTERS] == [f"{i:02}" for i in range(8)], "missing or duplicate chapter")
     local, web = 0, set()
     docs = [ROOT / "README.md", *(ROOT / "docs").glob("*.md"), *(ROOT / "core").rglob("*.md"),
-            *(ROOT / "sdk").rglob("*.md"), TOOLS / "README.md", ADDON / "README.md", ROOT / "LICENSE.md"]
+            *(ROOT / "sdk").rglob("*.md"), *(ROOT / "examples").rglob("*.md"),
+            TOOLS / "README.md", ADDON / "README.md", ROOT / "LICENSE.md"]
     for path in docs:
         body = path.read_text()
         links = markdown_links(body) + re.findall(r'(?:href|src)="([^"]+)"', body)
@@ -150,6 +151,8 @@ def check_adapter(engine):
     sources = CS if engine == "unity6" else [p for p in (ROOT / "sdk/godot4").iterdir()
                                             if p.name.endswith((".gd", ".gd.uid"))]
     expected = {"sdk/LICENSE", guide, *(p.relative_to(ROOT).as_posix() for p in sources)}
+    if engine == "unity6":
+        expected.add("examples/unity6/ZeroGCShopLoop/README.md")
     with ZipFile(archive) as bundle:
         names = bundle.namelist()
         require(sorted(names) == sorted(expected), f"{engine}: wrong archive contents or duplicate paths")
@@ -186,6 +189,15 @@ def check_pipeline():
         for name in expected:
             require(bundle.read(name) == (ROOT / name).read_bytes(), f"stale {name}")
     print(f"{archive.name} · {len(expected)} entries")
+    pipeline_zip = ROOT / f"downloads/small-hours-3d-pipeline-tools-v{VERSION}.zip"
+    expected = [f"tools/3d-pipeline/{name}" for name in
+                ("README.md", "LICENSE", "blender_dual_mood_swapper.py", "blender_stl_watertight_checker.py",
+                 "ue5_orm_material_validator.py", script)]
+    with ZipFile(pipeline_zip) as bundle:
+        require(sorted(bundle.namelist()) == sorted(expected), "pipeline ZIP membership")
+        for name in expected:
+            require(bundle.read(name) == (ROOT / name).read_bytes(), f"stale {name}")
+    print(f"{pipeline_zip.name} · {len(expected)} entries")
     for stem in ("fab-viking-fjordhold", "fab-aegean-santorini", "fab-xibalba-temple",
                  "cgtrader-tabletop-stl"):
         check_jpeg(ROOT / "docs/media" / (stem + ".jpg"), showcase=True)
@@ -208,14 +220,38 @@ def check_jpeg(path, showcase=False):
     problems.append(f"{path}: missing JPEG frame")
 
 
+def check_harbor():
+    """Budget the demo, its previews and all four ZIPs together in decimal bytes."""
+    folder = ROOT / "examples/godot4/07_3d_dual_season_modular_showcase"
+    assets = list(folder.glob("meshes/*.res")) + list(folder.glob("textures/*.webp"))
+    for asset in ("DrakkarLongship", "StaveWallBay", "MeadBarrel", "IronBrazier", "VikingShieldRound"):
+        for level in range(3):
+            require(folder / f"meshes/{asset}_LOD{level}.res" in assets, f"missing {asset} level {level}")
+    gif = ROOT / "previews/sdk-3d-mood-swap-live.gif"
+    data = gif.read_bytes()
+    require(data.startswith(b"GIF89a") and b"NETSCAPE2.0" in data and len(data) < 2_000_000,
+            "expected a looping GIF under 2 MB")
+    archives = list((ROOT / "downloads").glob("*.zip"))
+    require(len(archives) == 4 and all(p.name.endswith(f"-v{VERSION}.zip") for p in archives),
+            "expected four current release downloads")
+    files = assets + archives + [gif]
+    for name in ("sdk-3d-autumn.jpg", "sdk-3d-winter.jpg"):
+        files.append(ROOT / "previews" / name)
+        check_jpeg(files[-1])
+    total = sum(p.stat().st_size for p in files)
+    require(total < 5_000_000, f"demo budget exceeded · {total} bytes")
+    print(f"Example 07 + preview media + archives · {total} bytes")
+
+
 if __name__ == "__main__":
-    require(len(CS) == 10, "expected nine Unity SDK files and one example")
+    require(len(CS) == 13, "expected nine Unity SDK files and four example scripts")
     for file in CS:
         check_cs(file)
     for file in GD:
         check_gd(file)
     check_docs()
     check_pipeline()
+    check_harbor()
     for engine in ("godot4", "unity6"):
         check_adapter(engine)
     for image in ("sdk-hub-icon-browser.jpg", "sdk-3d-stage-live.jpg", "sdk-pack-diagnostics.jpg"):

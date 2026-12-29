@@ -180,8 +180,8 @@ Scripts can also be attached to a Node and a Label directly.
 
 | Node | Declaration | Behavior |
 | --- | --- | --- |
-| SmallHoursLODAndMood | `func configure_ranges() -> bool` | Set the distance boundary and far cut on dedicated instances. Invalid distances or a missing detail mesh return false. |
-| SmallHoursLODAndMood | `func toggle_mood() -> void` | Switch both material overrides. A null material restores the underlying surfaces. |
+| SmallHoursLODAndMood | `func configure_ranges() -> bool` | Configure detail, optional proxy and optional far mesh with ordered distance boundaries. Invalid distances or a missing detail mesh return false. |
+| SmallHoursLODAndMood | `func toggle_mood() -> void` | Swap whole-mesh finishes or named ArrayMesh surface maps on all configured levels. |
 | SmallHoursItemCount | `func bind_inventory(model: RefCounted) -> bool` | Follow add, use and restore signals. Pass null to disconnect. |
 | SmallHoursItemCount | `func set_count(quantity: int) -> void` | Display a count without editing game state. |
 | SmallHoursItemCount | `func refresh() -> void` | Read the current stack after changing item_id or caption. |
@@ -277,3 +277,14 @@ Public Item fields are id, slot, hp, mp, xp, attack, guard and magic. Slot value
 See the [Unity example source](../examples/unity6/SmallHours_QuickstartExample.cs) for serialized bindings and event subscription lifetimes.
 
 [Contents](00-HANDBOOK-INDEX.md) · [Next chapter](07-TROUBLESHOOTING-AND-FAQ.md)
+
+
+### [ZeroGCShopLoop](../examples/unity6/ZeroGCShopLoop/) · Shop simulation
+
+| Class | Declaration | Behavior |
+| --- | --- | --- |
+| DisplayShelfStocking | `public int Nearest(Vector3 hit)` | Project a world hit into local XY, skip missing anchors, return the first closest slot or −1. |
+| PooledOrderQueue | `public bool TryEnqueue(Ticket ticket)` | Refuse overflow without dropping the oldest order. |
+| PooledOrderQueue | `public bool TryPeek(out Ticket ticket)` | Read the next order without changing the ring. |
+| PooledOrderQueue | `public bool TryDequeue(out Ticket ticket)` | Remove the oldest order or return false if empty. |
+| ZeroGCAllocationProbe | `public void RunProbe()` | Warm up, test the thread counter and run 1,302 steps. |
