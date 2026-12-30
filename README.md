@@ -70,7 +70,7 @@ The harbor includes five designs from the Fjordhold starter. Each Fab environmen
 
 | Storefront | Explore the collection | Try it free |
 | --- | --- | --- |
-| [Small Hours on CGTrader](https://www.cgtrader.com/jamesyao64) | 69+ live listings · 22+ tabletop worlds · 570+ watertight STLs, including 28–32 mm wargaming terrain & miniatures | [Free 3-STL test-print packs](docs/TABLETOP-PRINTS.md) |
+| [Small Hours on CGTrader](https://www.cgtrader.com/jamesyao64) | 77 live listings · 26 tabletop worlds · 688 watertight STLs, including 28–32 mm wargaming terrain & miniatures | [Free 3-STL test-print packs](docs/TABLETOP-PRINTS.md) |
 | [Small Hours on itch.io](https://yaotao3000.itch.io/) | 82 public releases, including 2D RPG art, Cozy Farming & PSX 3D kits for Godot and Unity | [Lighthouse Point 1996](https://yaotao3000.itch.io/lighthouse-point-1996-free-starter) · [Hearth & Crypt 2D](https://yaotao3000.itch.io/hearth-and-crypt-free-starter) · [Cozy RPG UI](https://yaotao3000.itch.io/free-cozy-fantasy-rpg-ui-godot-unity) |
 | [Small Hours Brand Hub](https://small-hours-assets.vercel.app/) | Rotate 3D models and compare finishes in the browser | [Free library](https://small-hours-assets.vercel.app/free) |
 
