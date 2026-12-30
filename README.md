@@ -1,4 +1,4 @@
-# Small Hours SDK · [v2.3.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v2.3.0)
+# Small Hours SDK · [v2.4.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v2.4.0)
 
 **Clone → Press F5 → See Live Dual-Mood 3D & Modular Grid Snap in 10 Seconds**
 
@@ -12,6 +12,17 @@ cd small-hours-rpg-starter-kit
 Open [project.godot](project.godot) in **Godot 4.7+ Forward+**. Once the first import finishes, press **F5** and click **07 · Fjordhold 3D**. The ten-second tour starts here. Press **M** to turn the red sail blue, then **G** to extend the pier by 4 m. **L** compares three real mesh levels. **C** puts you on the pier with WASD and arrow keys.
 
 [Autumn · 1080p](previews/sdk-3d-autumn.jpg) · [Winter · 1080p](previews/sdk-3d-winter.jpg) · [Browse the ship in 3D](https://small-hours-assets.vercel.app/fjordhold) · [Free Fjordhold starter](https://www.fab.com/listings/bb0f8a5e-dc4f-436f-ae4e-ea66a802ce4f) · [Complete kit](https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a)
+
+## New in v2.4.0 · Free MIT PSX 1996 Retro Shader (Godot 4 & Unity 6 URP)
+
+Drop-in opaque 3D retro shader with three independent toggles (**`V`** Vertex Snap · **`A`** Affine UV Warping · **`D`** 4×4 Bayer Dither), verified in Godot 4.7.1 Metal Forward+ and Unity 6 URP (`0` errors/warnings, MIT licensed).
+
+| Modern PBR (all off) | PSX 1996 (all on) |
+| --- | --- |
+| [![Modern PBR lighthouse and perspective-correct pier](examples/psx1996/comparison/before.png)](examples/psx1996/README.md) | [![PSX 1996 snapped lighthouse with affine pier markings and Bayer dither](examples/psx1996/comparison/after.png)](examples/psx1996/README.md) |
+
+- [Read the full PSX 1996 guide & shader code](examples/psx1996/README.md) · [Godot 4 `.gdshader`](examples/psx1996/godot4/psx1996_retro.gdshader) · [Unity 6 URP `.shader`](examples/psx1996/unity6/SmallHours_PSX1996_URP.shader) · [Direct ZIP download](downloads/SmallHours_PSX1996_MIT_Shader_v2.4.0.zip)
+- Pair with our free PSX & 2D starters on itch.io: [Lighthouse Point 1996 Free Starter](https://yaotao3000.itch.io/lighthouse-point-1996-free-starter) · [Hearth & Crypt 2D Free Starter](https://yaotao3000.itch.io/hearth-and-crypt-free-starter) · [ARCADE '89 Free Starter](https://yaotao3000.itch.io/)
 
 ## Instant 3D Showcase & Zero-GC Code Edition
 
@@ -52,8 +63,8 @@ The harbor includes five designs from the Fjordhold starter. Each Fab environmen
 
 | Storefront | Explore the collection | Try it free |
 | --- | --- | --- |
-| [Small Hours on CGTrader](https://www.cgtrader.com/jamesyao64) | 45 live listings · 10 tabletop series · 240 watertight STLs, including 28–32 mm figures and 75 mm busts | [10 free test-print packs](docs/TABLETOP-PRINTS.md) |
-| [Small Hours on itch.io](https://yaotao3000.itch.io/) | 76 public releases, including 2D RPG art and PSX 3D kits for Godot and Unity | [Cozy Fantasy RPG UI](https://yaotao3000.itch.io/free-cozy-fantasy-rpg-ui-godot-unity) |
+| [Small Hours on CGTrader](https://www.cgtrader.com/jamesyao64) | 69+ live listings · 22+ tabletop worlds · 570+ watertight STLs, including 28–32 mm wargaming terrain & miniatures | [Free 3-STL test-print packs](docs/TABLETOP-PRINTS.md) |
+| [Small Hours on itch.io](https://yaotao3000.itch.io/) | 82 public releases, including 2D RPG art, Cozy Farming & PSX 3D kits for Godot and Unity | [Lighthouse Point 1996](https://yaotao3000.itch.io/lighthouse-point-1996-free-starter) · [Hearth & Crypt 2D](https://yaotao3000.itch.io/hearth-and-crypt-free-starter) · [Cozy RPG UI](https://yaotao3000.itch.io/free-cozy-fantasy-rpg-ui-godot-unity) |
 | [Small Hours Brand Hub](https://small-hours-assets.vercel.app/) | Rotate 3D models and compare finishes in the browser | [Free library](https://small-hours-assets.vercel.app/free) |
 
 ## Engineering Guides & Live 3D Showcases
