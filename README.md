@@ -1,4 +1,4 @@
-# Small Hours SDK · [v2.4.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v2.4.0)
+# Small Hours SDK · [v2.4.1](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v2.4.1)
 
 **Clone → Press F5 → See Live Dual-Mood 3D & Modular Grid Snap in 10 Seconds**
 
@@ -12,6 +12,13 @@ cd small-hours-rpg-starter-kit
 Open [project.godot](project.godot) in **Godot 4.7+ Forward+**. Once the first import finishes, press **F5** and click **07 · Fjordhold 3D**. The ten-second tour starts here. Press **M** to turn the red sail blue, then **G** to extend the pier by 4 m. **L** compares three real mesh levels. **C** puts you on the pier with WASD and arrow keys.
 
 [Autumn · 1080p](previews/sdk-3d-autumn.jpg) · [Winter · 1080p](previews/sdk-3d-winter.jpg) · [Browse the ship in 3D](https://small-hours-assets.vercel.app/fjordhold) · [Free Fjordhold starter](https://www.fab.com/listings/bb0f8a5e-dc4f-436f-ae4e-ea66a802ce4f) · [Complete kit](https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a)
+
+## New in v2.4.1 · Free MIT 2D Wind Foliage & Pixel Water Shaders (Godot 4 & Unity 6 URP)
+
+Zero-dependency 2D shaders to bring static pixel trees, grass, and ponds to life (`examples/cozy_2d_shaders/`, MIT licensed, verified in Godot 4.7.1 & Unity 6 URP):
+- **Godot 4**: [`cozy_2d_wind_foliage.gdshader`](examples/cozy_2d_shaders/godot4/cozy_2d_wind_foliage.gdshader) · [`cozy_2d_pixel_water.gdshader`](examples/cozy_2d_shaders/godot4/cozy_2d_pixel_water.gdshader) · [`pond_preview.tscn`](examples/cozy_2d_shaders/godot4/pond_preview.tscn)
+- **Unity 6 URP**: [`Cozy2DWindFoliage.shader`](examples/cozy_2d_shaders/unity6_urp/Cozy2DWindFoliage.shader) · [`Cozy2DPixelWater.shader`](examples/cozy_2d_shaders/unity6_urp/Cozy2DPixelWater.shader)
+- [Read the full 2D Shader guide](examples/cozy_2d_shaders/README.md) · [Direct ZIP download](downloads/SmallHours_Cozy2D_MIT_Shaders_v2.4.1.zip) · [2D Cozy Pixel Packs on itch.io](https://yaotao3000.itch.io/)
 
 ## New in v2.4.0 · Free MIT PSX 1996 Retro Shader (Godot 4 & Unity 6 URP)
 
