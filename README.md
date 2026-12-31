@@ -1,19 +1,21 @@
-# Small Hours SDK · [v3.0.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.0.0)
+# Small Hours SDK · [v3.1.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.1.0)
 
-**Clone → Open Any Sample → Run 5 Playable Unity 6 URP & Godot 4.7 Demos in 30 Seconds (MIT)**
+**Clone → Open Any Sample → Run 8 Playable Unity 6 URP & Godot 4.7 Demos in 30 Seconds (MIT)**
 
 ![Retro lighthouse at sunset. Small Hours RPG Starter Kit for Unity 6 URP and Godot 4.7](docs/assets/v3_showcase_banner.png)
 
-## New in v3.0.0 · Five Playable Dual-Engine MIT Samples (Unity 6 URP + Godot 4.7)
+## New in v3.1.0 · Eight Playable Dual-Engine MIT Samples (Unity 6 URP + Godot 4.7)
 
-Watch the lighthouse rotate, switch off the dither and compare the edges of the roof with vertex snap on and off. The [five independent samples](samples/) include editable source, original pixel art and ready-to-play scenes for **both Unity 6 URP (`6000.3.30f1`) and Godot 4.7.1**. No third-party plug-ins, paid assets or setup scripts are required.
+Sell a honey loaf to Pip, land a Sakura Trout, knock an Ember Imp across the courtyard, or toggle PSX 1996 vertex snap on the rotating lighthouse. All [eight independent samples](samples/) include editable source, original pixel art and ready-to-play scenes for **both Unity 6 URP (`6000.3.30f1`) and Godot 4.7.1**. No third-party plug-ins, paid assets or setup scripts are required.
 
 ```sh
 # Godot 4.7.1 — run immediately (no editor import wait)
-godot --path samples/01_retro_1996_shader_starter/godot
+godot --path samples/06_shopkeeper_haggling_starter/godot
 
-# Unity 6 URP — open standalone project & choose Tools -> Small Hours -> Play Retro 1996
+# Unity 6 URP — open standalone project & choose Tools -> Small Hours -> Play ...
 ```
+
+![Pip buys a honey loaf, a fishing line settles into the green zone, and a knight lines up a Shield Bash](docs/assets/v31_3samples_grid.png)
 
 ![The retro lighthouse, Pip’s dialogue, a foil moon card, a lakeside weather clock and painted roads](docs/assets/v3_5samples_grid.png)
 
@@ -21,9 +23,12 @@ godot --path samples/01_retro_1996_shader_starter/godot
 | --- | --- | --- |
 | [01 · Retro 1996](samples/01_retro_1996_shader_starter/) | Screen-space vertex snap and 4×4 Bayer dither on a rotating lighthouse | [Retro 1996 & Cozy Shader Pro Suite](https://yaotao3000.itch.io/retro-1996-cozy-shader-pro-suite) · 25 shader presets in two interactive galleries. |
 | [02 · Cozy HUD & parchment dialogue](samples/02_cozy_ui_toolkit_starter/) | Three hearts, a gold counter and a three-page conversation with Pip | [Cozy RPG & Shop UI System](https://yaotao3000.itch.io/cozy-rpg-shop-ui-system) · 6 connected screens × 4 live themes (Unity 6 UI Toolkit + Godot 4). |
-| [03 · Holographic card foil](samples/03_card_foil_tilt_shader_starter/) | A 3D card, a damped spring and an angle-sensitive rainbow sheen | [Roguelike Deckbuilder Framework](https://yaotao3000.itch.io/) · 24 cards, 10 relics, branching spire map & merchant shop. |
+| [03 · Holographic card foil](samples/03_card_foil_tilt_shader_starter/) | A 3D card, a damped spring and an angle-sensitive rainbow sheen | [Roguelike Deckbuilder Framework](https://yaotao3000.itch.io/roguelike-deckbuilder-framework) · 24 cards, 10 relics, branching spire map & merchant shop. |
 | [04 · Day, night & weather](samples/04_day_night_weather_clock_starter/) | A 24-hour valley lighting cycle, window lights, rain and petals | [Cozy Farming & Weather Core](https://yaotao3000.itch.io/) · 12 crops, 4 seasons, crafting & morning profit ledger. |
 | [05 · Bitmask road autotiler](samples/05_bitmask_road_autotiler_starter/) | A paintable road map with all 16 cardinal connections | [Isometric Cozy Town Builder](https://yaotao3000.itch.io/) · 16 buildings, canals, bridges, adjacency bonuses & undo/redo. |
+| [06 · Shopkeeper haggling](samples/06_shopkeeper_haggling_starter/) | Live −10% to +25% bakery counter slider, 3 reactive cat expressions & Gold payout | [Cozy Shopkeeper AI & Haggling Suite](https://yaotao3000.itch.io/) · Multi-customer queues, shelf restock, daily ledgers & full shop sim. |
+| [07 · Fishing tension reel](samples/07_fishing_tension_reel_starter/) | Timed `!` strike, damped spring tension bar & Sakura Trout catch card | [Cozy Fishing & Aquarium Suite](https://yaotao3000.itch.io/) · 20 species, lures, seasons, encyclopedia & live glass aquarium. |
+| [08 · Tactical grid knockback](samples/08_tactical_grid_knockback_starter/) | A* 4-step range on a 5×5 courtyard, Shield Bash `-6 HP / BUMP +1` & 1-click Undo | [Cozy Tactics Grid RPG Suite](https://yaotao3000.itch.io/) · Squad initiative, elemental tiles, telegraphed enemy AI & undo stack. |
 
 [itch.io](https://yaotao3000.itch.io/) · [Superhive (Blender 4.5 GeoNodes)](https://superhivemarket.com/creators/small-hours) · [CGTrader (3D Environments & Free Hero Props)](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord Community](https://discord.gg/qF94qQgMEW)
 
@@ -99,8 +104,9 @@ The harbor includes five designs from the Fjordhold starter. Each Fab environmen
 
 | Storefront | Explore the collection | Try it free |
 | --- | --- | --- |
-| [Small Hours on CGTrader](https://www.cgtrader.com/jamesyao64) | 77 live listings · 26 tabletop worlds · 688 watertight STLs, including 28–32 mm wargaming terrain & miniatures | [Free 3-STL test-print packs](docs/TABLETOP-PRINTS.md) |
-| [Small Hours on itch.io](https://yaotao3000.itch.io/) | 82 public releases, including 2D RPG art, Cozy Farming & PSX 3D kits for Godot and Unity | [Lighthouse Point 1996](https://yaotao3000.itch.io/lighthouse-point-1996-free-starter) · [Hearth & Crypt 2D](https://yaotao3000.itch.io/hearth-and-crypt-free-starter) · [Cozy RPG UI](https://yaotao3000.itch.io/free-cozy-fantasy-rpg-ui-godot-unity) |
+| [Small Hours on CGTrader](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) | 89 live listings · 6 Digital 3D Cozy Shop Interiors (2K PBR + LOD0–2) + 26 tabletop worlds | [Free Hero 3D Props & Starters](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) |
+| [Small Hours on itch.io](https://yaotao3000.itch.io/) | 85 public releases · Dual-engine Unity 6 & Godot 4 frameworks, 2D RPG kits & PSX 3D packs | [Retro 1996 Shaders](https://yaotao3000.itch.io/retro-1996-cozy-shader-pro-suite) · [Cozy RPG UI](https://yaotao3000.itch.io/cozy-rpg-shop-ui-system) · [Deckbuilder Kit](https://yaotao3000.itch.io/roguelike-deckbuilder-framework) |
+| [Small Hours on Superhive](https://superhivemarket.com/creators/small-hours) | Blender 4.5 Geometry Nodes procedural building & environment generators | [Blender 4.5 Creator Storefront](https://superhivemarket.com/creators/small-hours) |
 | [Small Hours Brand Hub](https://small-hours-assets.vercel.app/) | Rotate 3D models and compare finishes in the browser | [Free library](https://small-hours-assets.vercel.app/free) |
 
 ## Engineering Guides & Live 3D Showcases

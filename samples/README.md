@@ -1,6 +1,6 @@
 # Small Hours · Play a sample
 
-Open a sample folder and choose `godot/project.godot` or the `unity/` directory. Each project stands alone. The `.gdignore` file keeps the repository’s main Godot project from indexing the sample projects.
+Open any sample’s `godot/project.godot` or its `unity/` folder. Each project stands alone. Keep `.gdignore` here so the repository’s main Godot project skips the nested projects.
 
 | Sample | Try this first | Unity menu under Tools → Small Hours |
 | --- | --- | --- |
@@ -9,5 +9,8 @@ Open a sample folder and choose `godot/project.godot` or the `unity/` directory.
 | [03 · Holographic card foil](03_card_foil_tilt_shader_starter/) | Move and click | Play Card Foil |
 | [04 · Day, night & weather](04_day_night_weather_clock_starter/) | Click, Space and arrows | Play Weather Clock |
 | [05 · Bitmask road autotiler](05_bitmask_road_autotiler_starter/) | Drag and R | Play Road Autotiler |
+| [06 · Shopkeeper haggling](06_shopkeeper_haggling_starter/) | Drag and Space | Play Shopkeeper Haggling |
+| [07 · Fishing tension reel](07_fishing_tension_reel_starter/) | Click, then hold and release | Play Fishing Tension Reel |
+| [08 · Tactical grid knockback](08_tactical_grid_knockback_starter/) | Space twice and U | Play Tactical Grid Knockback |
 
-[Quickstart and screenshots](../GITHUB_V3_README_SECTION.md) · [MIT license](LICENSE) · [Discord](https://discord.gg/qF94qQgMEW)
+[Main README](../README.md) · [MIT license](LICENSE) · [Discord](https://discord.gg/qF94qQgMEW)
