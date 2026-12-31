@@ -1,6 +1,6 @@
 # Small Hours · Play a sample
 
-Open any sample’s `godot/project.godot` or its `unity/` folder. Each project stands alone. Keep `.gdignore` here so the repository’s main Godot project skips the nested projects.
+Open any sample’s `godot/project.godot` or its `unity/` folder. Each project stands alone (**10 samples · 20 dual-engine projects**). Keep `.gdignore` here so the repository’s main Godot project skips the nested projects.
 
 | Sample | Try this first | Unity menu under Tools → Small Hours |
 | --- | --- | --- |
@@ -12,5 +12,7 @@ Open any sample’s `godot/project.godot` or its `unity/` folder. Each project s
 | [06 · Shopkeeper haggling](06_shopkeeper_haggling_starter/) | Drag and Space | Play Shopkeeper Haggling |
 | [07 · Fishing tension reel](07_fishing_tension_reel_starter/) | Click, then hold and release | Play Fishing Tension Reel |
 | [08 · Tactical grid knockback](08_tactical_grid_knockback_starter/) | Space twice and U | Play Tactical Grid Knockback |
+| [09 · Cozy Alchemy cauldron](09_cozy_alchemy_cauldron_starter/) | Hold Crush, toggle Heat & stir circle | Play Cozy Alchemy Cauldron |
+| [10 · Cozy Cooking bistro](10_cozy_cooking_kitchen_starter/) | Chop, hit green Sizzle & Serve | Play Cozy Cooking Bistro |
 
 [Main README](../README.md) · [MIT license](LICENSE) · [Discord](https://discord.gg/qF94qQgMEW)
