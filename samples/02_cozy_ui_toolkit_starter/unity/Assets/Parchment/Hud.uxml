@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Hud.uss" />
+    <ui:VisualElement class="stage">
+        <ui:VisualElement name="festival">
+            <ui:VisualElement class="hud">
+                <ui:VisualElement class="heart" />
+                <ui:VisualElement class="heart" />
+                <ui:VisualElement class="heart" />
+                <ui:Label text="125 G" class="gold" />
+            </ui:VisualElement>
+            <ui:VisualElement class="paper">
+                <ui:VisualElement name="portrait" />
+                <ui:VisualElement class="dialogue">
+                    <ui:Label text="PIP   /   LANTERN KEEPER" class="speaker" />
+                    <ui:Label name="speech" />
+                    <ui:Label name="prompt" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

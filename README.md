@@ -1,6 +1,35 @@
-# Small Hours SDK · [v2.4.1](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v2.4.1)
+# Small Hours SDK · [v3.0.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.0.0)
 
-**Clone → Press F5 → See Live Dual-Mood 3D & Modular Grid Snap in 10 Seconds**
+**Clone → Open Any Sample → Run 5 Playable Unity 6 URP & Godot 4.7 Demos in 30 Seconds (MIT)**
+
+![Retro lighthouse at sunset. Small Hours RPG Starter Kit for Unity 6 URP and Godot 4.7](docs/assets/v3_showcase_banner.png)
+
+## New in v3.0.0 · Five Playable Dual-Engine MIT Samples (Unity 6 URP + Godot 4.7)
+
+Watch the lighthouse rotate, switch off the dither and compare the edges of the roof with vertex snap on and off. The [five independent samples](samples/) include editable source, original pixel art and ready-to-play scenes for **both Unity 6 URP (`6000.3.30f1`) and Godot 4.7.1**. No third-party plug-ins, paid assets or setup scripts are required.
+
+```sh
+# Godot 4.7.1 — run immediately (no editor import wait)
+godot --path samples/01_retro_1996_shader_starter/godot
+
+# Unity 6 URP — open standalone project & choose Tools -> Small Hours -> Play Retro 1996
+```
+
+![The retro lighthouse, Pip’s dialogue, a foil moon card, a lakeside weather clock and painted roads](docs/assets/v3_5samples_grid.png)
+
+| Scene | Free MIT GitHub Sample | Full Commercial Pro Suite |
+| --- | --- | --- |
+| [01 · Retro 1996](samples/01_retro_1996_shader_starter/) | Screen-space vertex snap and 4×4 Bayer dither on a rotating lighthouse | [Retro 1996 & Cozy Shader Pro Suite](https://yaotao3000.itch.io/retro-1996-cozy-shader-pro-suite) · 25 shader presets in two interactive galleries. |
+| [02 · Cozy HUD & parchment dialogue](samples/02_cozy_ui_toolkit_starter/) | Three hearts, a gold counter and a three-page conversation with Pip | [Cozy RPG & Shop UI System](https://yaotao3000.itch.io/cozy-rpg-shop-ui-system) · 6 connected screens × 4 live themes (Unity 6 UI Toolkit + Godot 4). |
+| [03 · Holographic card foil](samples/03_card_foil_tilt_shader_starter/) | A 3D card, a damped spring and an angle-sensitive rainbow sheen | [Roguelike Deckbuilder Framework](https://yaotao3000.itch.io/) · 24 cards, 10 relics, branching spire map & merchant shop. |
+| [04 · Day, night & weather](samples/04_day_night_weather_clock_starter/) | A 24-hour valley lighting cycle, window lights, rain and petals | [Cozy Farming & Weather Core](https://yaotao3000.itch.io/) · 12 crops, 4 seasons, crafting & morning profit ledger. |
+| [05 · Bitmask road autotiler](samples/05_bitmask_road_autotiler_starter/) | A paintable road map with all 16 cardinal connections | [Isometric Cozy Town Builder](https://yaotao3000.itch.io/) · 16 buildings, canals, bridges, adjacency bonuses & undo/redo. |
+
+[itch.io](https://yaotao3000.itch.io/) · [Superhive (Blender 4.5 GeoNodes)](https://superhivemarket.com/creators/small-hours) · [CGTrader (3D Environments & Free Hero Props)](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord Community](https://discord.gg/qF94qQgMEW)
+
+---
+
+## Live Dual-Mood 3D & Modular Grid Snap (`v2.4.x` Showcase)
 
 [![Godot 4.7.2 Metal capture of the Fjordhold longship changing from autumn to winter as two 4 m pier bays snap into place](previews/sdk-3d-mood-swap-live.gif)](examples/godot4/07_3d_dual_season_modular_showcase/)
 
