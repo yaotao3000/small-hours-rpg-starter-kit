@@ -1,20 +1,22 @@
-# Small Hours SDK · [v3.2.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.2.0)
+# Small Hours SDK · [v3.3.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.3.0)
 
-**Clone → Open Any Sample → Run 10 Playable Unity 6 URP & Godot 4.7 Demos in 30 Seconds (MIT)**
+**Clone → Open Any Sample → Run 12 Playable Unity 6 URP & Godot 4.7 Demos in 30 Seconds (MIT)**
 
 ![Retro lighthouse at sunset. Small Hours RPG Starter Kit for Unity 6 URP and Godot 4.7](docs/assets/v3_showcase_banner.png)
 
-## New in v3.2.0 · Ten Playable Dual-Engine MIT Samples (Unity 6 URP + Godot 4.7)
+## New in v3.3.0 · Twelve Playable Dual-Engine MIT Samples (Unity 6 URP + Godot 4.7)
 
-Brew a Meadow Heart Masterwork, flip Honey Toast on the green sizzle beat, sell a loaf to Pip, land a Sakura Trout, knock an Ember Imp across the courtyard, or toggle PSX 1996 vertex snap on the rotating lighthouse. All [ten independent samples](samples/) include editable source, original pixel art and ready-to-play scenes for **both Unity 6 URP (`6000.3.30f1`) and Godot 4.7.1** (**20 standalone projects**, zero third-party plug-ins or setup scripts).
+Feed and brush Mochi to unlock her straw sun hat, hit a 4-lane 108 BPM rhythm chart with latency calibration, brew a Meadow Heart Masterwork, flip Honey Toast on the green sizzle beat, sell a loaf to Pip, land a Sakura Trout, knock an Ember Imp across the courtyard, or toggle PSX 1996 vertex snap. All [twelve independent samples](samples/) include editable source, original pixel art and ready-to-play scenes for **both Unity 6 URP (`6000.3.30f1`) and Godot 4.7.1** (**24 standalone projects**, zero third-party plug-ins or setup scripts).
 
 ```sh
 # Godot 4.7.1 — run immediately (no editor import wait)
-godot --path samples/09_cozy_alchemy_cauldron_starter/godot
-godot --path samples/10_cozy_cooking_kitchen_starter/godot
+godot --path samples/11_cozy_pet_companion_starter/godot
+godot --path samples/12_cozy_rhythm_beat_starter/godot
 
 # Unity 6 URP — open standalone project & choose Tools -> Small Hours -> Play ...
 ```
+
+![Mochi the calico cat and the fox bard rhythm beat-clock running live in Unity 6 URP and Godot 4.7](docs/assets/v33_2samples_grid.png)
 
 ![Cozy Alchemy Cauldron and Cozy Cooking Bistro running live in Unity 6 URP and Godot 4.7](docs/assets/v32_2samples_grid.png)
 
@@ -34,6 +36,8 @@ godot --path samples/10_cozy_cooking_kitchen_starter/godot
 | [08 · Tactical grid knockback](samples/08_tactical_grid_knockback_starter/) | A* 4-step range on a 5×5 courtyard, Shield Bash `-6 HP / BUMP +1` & 1-click Undo | [Cozy Tactics Grid RPG Suite](https://yaotao3000.itch.io/) · Squad initiative, elemental tiles, telegraphed enemy AI & undo stack. |
 | [09 · Cozy Alchemy cauldron](samples/09_cozy_alchemy_cauldron_starter/) | 3-ingredient crush bar, heat toggle, circular stir color blend & Meadow Heart Masterwork | [Cozy Alchemy & Potion Suite](https://yaotao3000.itch.io/) · 12 ingredients, 18 discoverable potions, Grimoire & customer orders. |
 | [10 · Cozy Cooking bistro](samples/10_cozy_cooking_kitchen_starter/) | Chop → Pan sizzle sweet-spot → Serve Honey Toast with combo tips & 1-click Reset | [Cozy Cooking & Kitchen Suite](https://yaotao3000.itch.io/) · 4 interactive stations, 16 recipes, ticket rail & Rush Hour mode. |
+| [11 · Cozy Pet companion](samples/11_cozy_pet_companion_starter/) | Feed, brush & toss ball with Mochi to hit 100 Heart Bond XP & unlock her sun hat | [Cozy Pet Companion Suite](https://yaotao3000.itch.io/) · 6 companions × 3 bond stages, room weather & pet photo album. |
+| [12 · Cozy Rhythm beat-clock](samples/12_cozy_rhythm_beat_starter/) | 4-lane 108 BPM chart with `±150 ms` latency calibration, ×4 Fever & Rank screen | [Cozy Rhythm Mini-Game Suite](https://yaotao3000.itch.io/) · 6 song charts, Easy/Cozy/Encore modes & beatmap JSON importer. |
 
 [itch.io](https://yaotao3000.itch.io/) · [Superhive (Blender 4.5 GeoNodes)](https://superhivemarket.com/creators/small-hours) · [CGTrader (3D Environments & Free Hero Props)](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord Community](https://discord.gg/qF94qQgMEW)
 
