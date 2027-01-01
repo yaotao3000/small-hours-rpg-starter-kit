@@ -1,13 +1,14 @@
 # Small Hours SDK · [v3.4.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.4.0)
 
-## Play All 11 Live Demos in Your Browser (Zero Download, Godot 4.7 WebGL)
+## Play All 13 Live Demos in Your Browser (Zero Download, Godot 4.7 WebGL)
 
-| Encounters | Crafting & gathering | Shaders, UI & rhythm |
+| Encounters | Life sims & crafting | Shaders, UI & rhythm |
 | --- | --- | --- |
 | [**Roguelike Deckbuilder v2.0**](https://small-hours-assets.vercel.app/play/deckbuilder/) | [Cozy Alchemy](https://small-hours-assets.vercel.app/play/cozy-alchemy/) | [Retro 1996](https://small-hours-assets.vercel.app/play/retro-1996/) |
-| [Cozy Shopkeeper](https://small-hours-assets.vercel.app/play/cozy-shopkeeper/) | [Cozy Cooking](https://small-hours-assets.vercel.app/play/cozy-cooking/) | [Cozy Shop UI](https://small-hours-assets.vercel.app/play/cozy-shop-ui/) |
-| [Cozy Dialogue](https://small-hours-assets.vercel.app/play/cozy-dialogue/) | [Cozy Farming](https://small-hours-assets.vercel.app/play/cozy-farming/) | [Cozy Rhythm · Beat Kitchen](https://small-hours-assets.vercel.app/play/cozy-rhythm/) |
-| [Cozy Pet Companion](https://small-hours-assets.vercel.app/play/cozy-pet/) | [Cozy Fishing](https://small-hours-assets.vercel.app/play/cozy-fishing/) | [Browse the arcade →](https://small-hours-assets.vercel.app/play/) |
+| [Cozy Tactics](https://small-hours-assets.vercel.app/play/cozy-tactics/) | [Cozy Cooking](https://small-hours-assets.vercel.app/play/cozy-cooking/) | [Cozy Shop UI](https://small-hours-assets.vercel.app/play/cozy-shop-ui/) |
+| [Cozy Survivors](https://small-hours-assets.vercel.app/play/cozy-survivors/) | [Cozy Farming](https://small-hours-assets.vercel.app/play/cozy-farming/) | [Cozy Rhythm · Beat Kitchen](https://small-hours-assets.vercel.app/play/cozy-rhythm/) |
+| [Cozy Shopkeeper](https://small-hours-assets.vercel.app/play/cozy-shopkeeper/) | [Cozy Fishing](https://small-hours-assets.vercel.app/play/cozy-fishing/) | |
+| [Cozy Dialogue](https://small-hours-assets.vercel.app/play/cozy-dialogue/) | [Cozy Pet Companion](https://small-hours-assets.vercel.app/play/cozy-pet/) | [Browse the arcade →](https://small-hours-assets.vercel.app/play/) |
 
 The browser loads each game on demand over the network. For editable code, [download 12 MIT starters](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/download/v3.4.0/SmallHours_SDK_v3.4.0_12InstantDemos_MIT.zip) or [browse the Unity and Godot projects](samples/).
 
@@ -43,7 +44,7 @@ godot --path samples/03_card_foil_tilt_shader_starter/godot
 | [05 · Bitmask road autotiler](samples/05_bitmask_road_autotiler_starter/) | A paintable road map with all 16 cardinal connections | Local starter only |
 | [06 · Shopkeeper haggling](samples/06_shopkeeper_haggling_starter/) | Live −10% to +25% bakery counter slider, 3 reactive cat expressions & Gold payout | [Cozy Shopkeeper](https://small-hours-assets.vercel.app/play/cozy-shopkeeper/) · Ask Pip for 25% more on a berry tart. |
 | [07 · Fishing tension reel](samples/07_fishing_tension_reel_starter/) | Timed `!` strike, damped spring tension bar & Sakura Trout catch card | [Cozy Fishing](https://small-hours-assets.vercel.app/play/cozy-fishing/) · Hold and release to reel in a trout. |
-| [08 · Tactical grid knockback](samples/08_tactical_grid_knockback_starter/) | A* 4-step range on a 5×5 courtyard, Shield Bash `-6 HP / BUMP +1` & 1-click Undo | Local starter only |
+| [08 · Tactical grid knockback](samples/08_tactical_grid_knockback_starter/) | A* 4-step range on a 5×5 courtyard, Shield Bash `-6 HP / BUMP +1` & 1-click Undo | [Cozy Tactics](https://small-hours-assets.vercel.app/play/cozy-tactics/) · Bash a slime into a powder keg, then undo the chain. |
 | [09 · Cozy Alchemy cauldron](samples/09_cozy_alchemy_cauldron_starter/) | 3-ingredient crush bar, heat toggle, circular stir color blend & Meadow Heart Masterwork | [Cozy Alchemy](https://small-hours-assets.vercel.app/play/cozy-alchemy/) · Bottle Meadow Heart near 45 degrees. |
 | [10 · Cozy Cooking bistro](samples/10_cozy_cooking_kitchen_starter/) | Chop → Pan sizzle sweet-spot → Serve Honey Toast with combo tips & 1-click Reset | [Cozy Cooking](https://small-hours-assets.vercel.app/play/cozy-cooking/) · Keep the pan in the green to make Honey Toast. |
 | [11 · Cozy Pet companion](samples/11_cozy_pet_companion_starter/) | Feed, brush & toss ball with Mochi to hit 100 Heart Bond XP & unlock her sun hat | [Cozy Pet Companion](https://small-hours-assets.vercel.app/play/cozy-pet/) · Feed, brush and play fetch to earn Mochi’s sun hat. |
