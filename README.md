@@ -1,13 +1,13 @@
 # Small Hours SDK · [v3.4.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.4.0)
 
-## Play All 13 Live Demos in Your Browser (Zero Download, Godot 4.7 WebGL)
+## Play All 14 Live Demos in Your Browser (Zero Download, Godot 4.7 WebGL)
 
-| Encounters | Life sims & crafting | Shaders, UI & rhythm |
+| Combat & quests | Life sims & crafting | Shaders, UI, rhythm & AI |
 | --- | --- | --- |
 | [**Roguelike Deckbuilder v2.0**](https://small-hours-assets.vercel.app/play/deckbuilder/) | [Cozy Alchemy](https://small-hours-assets.vercel.app/play/cozy-alchemy/) | [Retro 1996](https://small-hours-assets.vercel.app/play/retro-1996/) |
 | [Cozy Tactics](https://small-hours-assets.vercel.app/play/cozy-tactics/) | [Cozy Cooking](https://small-hours-assets.vercel.app/play/cozy-cooking/) | [Cozy Shop UI](https://small-hours-assets.vercel.app/play/cozy-shop-ui/) |
 | [Cozy Survivors](https://small-hours-assets.vercel.app/play/cozy-survivors/) | [Cozy Farming](https://small-hours-assets.vercel.app/play/cozy-farming/) | [Cozy Rhythm · Beat Kitchen](https://small-hours-assets.vercel.app/play/cozy-rhythm/) |
-| [Cozy Shopkeeper](https://small-hours-assets.vercel.app/play/cozy-shopkeeper/) | [Cozy Fishing](https://small-hours-assets.vercel.app/play/cozy-fishing/) | |
+| [Cozy Tower Defense](https://small-hours-assets.vercel.app/play/cozy-tower-defense/) | [Cozy Fishing](https://small-hours-assets.vercel.app/play/cozy-fishing/) | [Cozy Shopkeeper](https://small-hours-assets.vercel.app/play/cozy-shopkeeper/) |
 | [Cozy Dialogue](https://small-hours-assets.vercel.app/play/cozy-dialogue/) | [Cozy Pet Companion](https://small-hours-assets.vercel.app/play/cozy-pet/) | [Browse the arcade →](https://small-hours-assets.vercel.app/play/) |
 
 The browser loads each game on demand over the network. For editable code, [download 12 MIT starters](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/download/v3.4.0/SmallHours_SDK_v3.4.0_12InstantDemos_MIT.zip) or [browse the Unity and Godot projects](samples/).
