@@ -22,6 +22,6 @@ Change the force coefficient 110 or damping coefficient 14 in the fixed-step upd
 
 ## Go further
 
-[**Roguelike Deckbuilder Framework**](https://yaotao3000.itch.io/) · Ask about the full deckbuilding system. The link opens the itch.io catalog. Check availability on Discord. The commercial Pro Suites span **$19.99–$79.99**. The MIT sample works on its own.
+In the online game, lower Kingsbane’s cost twice in **Compendium** and replay seed `741`. The MIT project here isolates the card tilt and foil shader. The full game source is separate.
 
-[All five samples](../) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
+[All 12 starters](../) · [Play Roguelike Deckbuilder v2.0](https://small-hours-assets.vercel.app/play/deckbuilder/) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)

@@ -31,4 +31,4 @@ For a longer stir, change `Turns` or `TURNS` to 2. A full circle now gives 50%. 
 
 For another Unity 6 URP project, copy [Assets/Cauldron/](unity/Assets/Cauldron/) and [Cauldron.meta](unity/Assets/Cauldron.meta) together. Keep nested metadata so the menu can locate the scene. Godot uses its own `res://` root. No add-ons, external artwork, audio or saved state are required. Keep the MIT notice with the source and art. Larger commercial suites have separate terms.
 
-[Sample index](../) · [itch.io](https://yaotao3000.itch.io/) · [Superhive](https://superhivemarket.com/creators/small-hours) · [CGTrader 85% Direct](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
+[Sample index](../) · [itch.io](https://yaotao3000.itch.io/) · [Play Cozy Alchemy](https://small-hours-assets.vercel.app/play/cozy-alchemy/) · [CGTrader 85% Direct](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)

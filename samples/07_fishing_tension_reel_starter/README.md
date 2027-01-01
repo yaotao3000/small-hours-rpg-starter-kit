@@ -28,4 +28,4 @@ See [Ripple.gd](godot/Ripple.gd) and [Ripple.cs](unity/Assets/Ripple/Ripple.cs).
 
 Browse the [Small Hours catalog](https://yaotao3000.itch.io/) or [ask about fishing and gathering systems](https://discord.gg/qF94qQgMEW). Commercial products have separate terms.
 
-[Sample index](../) · [itch.io catalog](https://yaotao3000.itch.io/) · [Superhive](https://superhivemarket.com/creators/small-hours) · [CGTrader 85% Direct](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
+[Sample index](../) · [itch.io catalog](https://yaotao3000.itch.io/) · [Play Cozy Fishing](https://small-hours-assets.vercel.app/play/cozy-fishing/) · [CGTrader 85% Direct](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)

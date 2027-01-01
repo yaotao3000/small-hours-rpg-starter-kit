@@ -22,6 +22,6 @@ Inspect `mask` in [Trail.gd](godot/Trail.gd) or `Mask` in [Trail.cs](unity/Asset
 
 ## Go further
 
-[**Isometric Cozy Town Builder**](https://yaotao3000.itch.io/) · Ask about the isometric town construction system. The link opens the itch.io catalog. Check availability on Discord. The commercial Pro Suites span **$19.99–$79.99**. The MIT sample works on its own.
+The road editor runs locally. Try the other mechanics in the browser arcade below.
 
-[All five samples](../) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
+[All 12 starters](../) · [Browser arcade](https://small-hours-assets.vercel.app/play/) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)

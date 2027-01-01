@@ -20,4 +20,4 @@ In C#, set `FeverStep` to 3 for ×2 on the third hit. In GDScript, set `PERFECT_
 
 [Read BeatClock.cs](unity/Assets/BeatClock/BeatClock.cs) · [Read BeatClock.gd](godot/BeatClock.gd) · [MIT code and original art](LICENSE)
 
-[itch.io](https://yaotao3000.itch.io/) · [Superhive](https://superhivemarket.com/creators/small-hours) · [CGTrader 85% Direct](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
+[itch.io](https://yaotao3000.itch.io/) · [Play Beat Kitchen](https://small-hours-assets.vercel.app/play/cozy-rhythm/) · [CGTrader 85% Direct](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)

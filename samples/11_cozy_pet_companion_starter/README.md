@@ -18,4 +18,4 @@ The scene uses a 1280 × 720 coordinate system. The same scale applies to drawin
 
 [Read Companion.cs](unity/Assets/Companion/Companion.cs) · [Read Companion.gd](godot/Companion.gd) · [MIT code and original art](LICENSE)
 
-[itch.io](https://yaotao3000.itch.io/) · [Superhive](https://superhivemarket.com/creators/small-hours) · [CGTrader 85% Direct](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
+[itch.io](https://yaotao3000.itch.io/) · [Play Cozy Pet Companion](https://small-hours-assets.vercel.app/play/cozy-pet/) · [CGTrader 85% Direct](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)

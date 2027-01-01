@@ -1,6 +1,8 @@
 # Small Hours · Play a sample
 
-Open any sample’s `godot/project.godot` or its `unity/` folder. Each project stands alone (**12 samples · 24 dual-engine projects**). Keep `.gdignore` here so the repository’s main Godot project skips the nested projects.
+Open any sample’s `godot/project.godot` or its `unity/` folder. Each project stands alone (**12 MIT starters · 24 projects**). Keep `.gdignore` here so the repository’s main Godot project skips the nested projects.
+
+[Play 11 related demos in your browser](https://small-hours-assets.vercel.app/play/). The web demos use Godot 4.7 WebGL. Each folder below contains a smaller, editable example for both engines.
 
 | Sample | Try this first | Unity menu under Tools → Small Hours |
 | --- | --- | --- |

@@ -1,20 +1,56 @@
-# Small Hours SDK · [v3.3.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.3.0)
+# Small Hours SDK · [v3.4.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.4.0)
 
-**Clone → Open Any Sample → Run 12 Playable Unity 6 URP & Godot 4.7 Demos in 30 Seconds (MIT)**
+## Play All 11 Live Demos in Your Browser (Zero Download, Godot 4.7 WebGL)
 
-![Retro lighthouse at sunset. Small Hours RPG Starter Kit for Unity 6 URP and Godot 4.7](docs/assets/v3_showcase_banner.png)
+| Encounters | Crafting & gathering | Shaders, UI & rhythm |
+| --- | --- | --- |
+| [**Roguelike Deckbuilder v2.0**](https://small-hours-assets.vercel.app/play/deckbuilder/) | [Cozy Alchemy](https://small-hours-assets.vercel.app/play/cozy-alchemy/) | [Retro 1996](https://small-hours-assets.vercel.app/play/retro-1996/) |
+| [Cozy Shopkeeper](https://small-hours-assets.vercel.app/play/cozy-shopkeeper/) | [Cozy Cooking](https://small-hours-assets.vercel.app/play/cozy-cooking/) | [Cozy Shop UI](https://small-hours-assets.vercel.app/play/cozy-shop-ui/) |
+| [Cozy Dialogue](https://small-hours-assets.vercel.app/play/cozy-dialogue/) | [Cozy Farming](https://small-hours-assets.vercel.app/play/cozy-farming/) | [Cozy Rhythm · Beat Kitchen](https://small-hours-assets.vercel.app/play/cozy-rhythm/) |
+| [Cozy Pet Companion](https://small-hours-assets.vercel.app/play/cozy-pet/) | [Cozy Fishing](https://small-hours-assets.vercel.app/play/cozy-fishing/) | [Browse the arcade →](https://small-hours-assets.vercel.app/play/) |
 
-## New in v3.3.0 · Twelve Playable Dual-Engine MIT Samples (Unity 6 URP + Godot 4.7)
+The browser loads each game on demand over the network. For editable code, [download 12 MIT starters](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/download/v3.4.0/SmallHours_SDK_v3.4.0_12InstantDemos_MIT.zip) or [browse the Unity and Godot projects](samples/).
 
-Feed and brush Mochi to unlock her straw sun hat, hit a 4-lane 108 BPM rhythm chart with latency calibration, brew a Meadow Heart Masterwork, flip Honey Toast on the green sizzle beat, sell a loaf to Pip, land a Sakura Trout, knock an Ember Imp across the courtyard, or toggle PSX 1996 vertex snap. All [twelve independent samples](samples/) include editable source, original pixel art and ready-to-play scenes for **both Unity 6 URP (`6000.3.30f1`) and Godot 4.7.1** (**24 standalone projects**, zero third-party plug-ins or setup scripts).
+**Roguelike Deckbuilder v2.0** · **40 Cards · 14 Enemies · 20 Relics**<br>
+Try the **Live In-Game Cost Editor** and **Same-Seed Replay** together. In **Compendium**, lower Kingsbane’s cost twice. Replay seed `741`, then play Sunsteel and Kingsbane to defeat the Bell Moth in one turn.
+
+**Cozy Curve World Trilogy** · **Blender 4.5 N-Panel**<br>
+The **Street** and **Harbor** generators each offer eight presets. Bend a Bézier curve to turn a row of shops around a corner or wrap a boardwalk around a cove. Export static FBX and GLB meshes while keeping the curve editable in Blender.
+
+| [Play the opening hand](https://small-hours-assets.vercel.app/play/deckbuilder/) | Street generator | Harbor generator |
+| --- | --- | --- |
+| [![Seed 741 against the Bell Moth, with Sunsteel and Kingsbane in hand](docs/media/deckbuilder-v2.jpg)](https://small-hours-assets.vercel.app/play/deckbuilder/) | ![A curved cobblestone street lined with shops and cherry trees](docs/media/cozy-curve-street.png) | ![A curved fishing wharf with piers, striped stalls and a lighthouse](docs/media/cozy-curve-harbor.png) |
+
+The MIT bundle contains 12 standalone starters. For the card effect, open [sample 03](samples/03_card_foil_tilt_shader_starter/). The full Deckbuilder source and Blender add-ons are separate.
+
+## Run the 12 MIT starters locally
+
+Each starter has two independent projects, one for **Godot 4.7.1** and one for **Unity 6 URP (6000.3.30f1)**. Pick a folder in [`samples/`](samples/) and open just the engine you need.
+
+- **Godot** — Import `godot/project.godot` and press **F5**. To launch the foil card directly, run the command below from the repository or extracted bundle root.
+- **Unity** — Add the sample’s `unity/` folder to Unity Hub. After packages resolve, choose the [sample’s Play command](samples/README.md) under **Tools → Small Hours**.
 
 ```sh
-# Godot 4.7.1 — run immediately (no editor import wait)
-godot --path samples/11_cozy_pet_companion_starter/godot
-godot --path samples/12_cozy_rhythm_beat_starter/godot
-
-# Unity 6 URP — open standalone project & choose Tools -> Small Hours -> Play ...
+godot --path samples/03_card_foil_tilt_shader_starter/godot
 ```
+
+| [MIT starter](samples/LICENSE) | What you can edit | Related browser demo |
+| --- | --- | --- |
+| [01 · Retro 1996](samples/01_retro_1996_shader_starter/) | Screen-space vertex snap and 4×4 Bayer dither on a rotating lighthouse | [Retro 1996](https://small-hours-assets.vercel.app/play/retro-1996/) · Pause the camera and compare Snap 0 with 160. |
+| [02 · Cozy HUD & parchment dialogue](samples/02_cozy_ui_toolkit_starter/) | Three hearts, a gold counter and a three-page conversation with Pip | [Cozy Dialogue](https://small-hours-assets.vercel.app/play/cozy-dialogue/) · Give Pip mint or a pearl and compare endings. [Try the shop UI](https://small-hours-assets.vercel.app/play/cozy-shop-ui/) to test quest rewards. |
+| [03 · Holographic card foil](samples/03_card_foil_tilt_shader_starter/) | A 3D card, a damped spring and an angle-sensitive rainbow sheen | [Roguelike Deckbuilder v2.0](https://small-hours-assets.vercel.app/play/deckbuilder/) · Change a card cost and replay the same seed. |
+| [04 · Day, night & weather](samples/04_day_night_weather_clock_starter/) | A 24-hour valley lighting cycle, window lights, rain and petals | [Cozy Farming](https://small-hours-assets.vercel.app/play/cozy-farming/) · Water a strawberry, sleep and harvest it. |
+| [05 · Bitmask road autotiler](samples/05_bitmask_road_autotiler_starter/) | A paintable road map with all 16 cardinal connections | Local starter only |
+| [06 · Shopkeeper haggling](samples/06_shopkeeper_haggling_starter/) | Live −10% to +25% bakery counter slider, 3 reactive cat expressions & Gold payout | [Cozy Shopkeeper](https://small-hours-assets.vercel.app/play/cozy-shopkeeper/) · Ask Pip for 25% more on a berry tart. |
+| [07 · Fishing tension reel](samples/07_fishing_tension_reel_starter/) | Timed `!` strike, damped spring tension bar & Sakura Trout catch card | [Cozy Fishing](https://small-hours-assets.vercel.app/play/cozy-fishing/) · Hold and release to reel in a trout. |
+| [08 · Tactical grid knockback](samples/08_tactical_grid_knockback_starter/) | A* 4-step range on a 5×5 courtyard, Shield Bash `-6 HP / BUMP +1` & 1-click Undo | Local starter only |
+| [09 · Cozy Alchemy cauldron](samples/09_cozy_alchemy_cauldron_starter/) | 3-ingredient crush bar, heat toggle, circular stir color blend & Meadow Heart Masterwork | [Cozy Alchemy](https://small-hours-assets.vercel.app/play/cozy-alchemy/) · Bottle Meadow Heart near 45 degrees. |
+| [10 · Cozy Cooking bistro](samples/10_cozy_cooking_kitchen_starter/) | Chop → Pan sizzle sweet-spot → Serve Honey Toast with combo tips & 1-click Reset | [Cozy Cooking](https://small-hours-assets.vercel.app/play/cozy-cooking/) · Keep the pan in the green to make Honey Toast. |
+| [11 · Cozy Pet companion](samples/11_cozy_pet_companion_starter/) | Feed, brush & toss ball with Mochi to hit 100 Heart Bond XP & unlock her sun hat | [Cozy Pet Companion](https://small-hours-assets.vercel.app/play/cozy-pet/) · Feed, brush and play fetch to earn Mochi’s sun hat. |
+| [12 · Cozy Rhythm beat-clock](samples/12_cozy_rhythm_beat_starter/) | 4-lane 108 BPM chart with `±150 ms` latency calibration, ×4 Fever & Rank screen | [Beat Kitchen](https://small-hours-assets.vercel.app/play/cozy-rhythm/) · Start with Space, then hit D, F, J and K in time. |
+
+<details>
+<summary>Compare all 12 starters in Unity and Godot</summary>
 
 ![Mochi the calico cat and the fox bard rhythm beat-clock running live in Unity 6 URP and Godot 4.7](docs/assets/v33_2samples_grid.png)
 
@@ -24,22 +60,11 @@ godot --path samples/12_cozy_rhythm_beat_starter/godot
 
 ![The retro lighthouse, Pip’s dialogue, a foil moon card, a lakeside weather clock and painted roads](docs/assets/v3_5samples_grid.png)
 
-| Scene | Free MIT GitHub Sample | Full Commercial Pro Suite |
-| --- | --- | --- |
-| [01 · Retro 1996](samples/01_retro_1996_shader_starter/) | Screen-space vertex snap and 4×4 Bayer dither on a rotating lighthouse | [Retro 1996 & Cozy Shader Pro Suite](https://yaotao3000.itch.io/retro-1996-cozy-shader-pro-suite) · 25 shader presets in two interactive galleries. |
-| [02 · Cozy HUD & parchment dialogue](samples/02_cozy_ui_toolkit_starter/) | Three hearts, a gold counter and a three-page conversation with Pip | [Cozy RPG & Shop UI System](https://yaotao3000.itch.io/cozy-rpg-shop-ui-system) · 6 connected screens × 4 live themes (Unity 6 UI Toolkit + Godot 4). |
-| [03 · Holographic card foil](samples/03_card_foil_tilt_shader_starter/) | A 3D card, a damped spring and an angle-sensitive rainbow sheen | [Roguelike Deckbuilder Framework](https://yaotao3000.itch.io/roguelike-deckbuilder-framework) · 24 cards, 10 relics, branching spire map & merchant shop. |
-| [04 · Day, night & weather](samples/04_day_night_weather_clock_starter/) | A 24-hour valley lighting cycle, window lights, rain and petals | [Cozy Farming & Weather Core](https://yaotao3000.itch.io/) · 12 crops, 4 seasons, crafting & morning profit ledger. |
-| [05 · Bitmask road autotiler](samples/05_bitmask_road_autotiler_starter/) | A paintable road map with all 16 cardinal connections | [Isometric Cozy Town Builder](https://yaotao3000.itch.io/) · 16 buildings, canals, bridges, adjacency bonuses & undo/redo. |
-| [06 · Shopkeeper haggling](samples/06_shopkeeper_haggling_starter/) | Live −10% to +25% bakery counter slider, 3 reactive cat expressions & Gold payout | [Cozy Shopkeeper AI & Haggling Suite](https://yaotao3000.itch.io/) · Multi-customer queues, shelf restock, daily ledgers & full shop sim. |
-| [07 · Fishing tension reel](samples/07_fishing_tension_reel_starter/) | Timed `!` strike, damped spring tension bar & Sakura Trout catch card | [Cozy Fishing & Aquarium Suite](https://yaotao3000.itch.io/) · 20 species, lures, seasons, encyclopedia & live glass aquarium. |
-| [08 · Tactical grid knockback](samples/08_tactical_grid_knockback_starter/) | A* 4-step range on a 5×5 courtyard, Shield Bash `-6 HP / BUMP +1` & 1-click Undo | [Cozy Tactics Grid RPG Suite](https://yaotao3000.itch.io/) · Squad initiative, elemental tiles, telegraphed enemy AI & undo stack. |
-| [09 · Cozy Alchemy cauldron](samples/09_cozy_alchemy_cauldron_starter/) | 3-ingredient crush bar, heat toggle, circular stir color blend & Meadow Heart Masterwork | [Cozy Alchemy & Potion Suite](https://yaotao3000.itch.io/) · 12 ingredients, 18 discoverable potions, Grimoire & customer orders. |
-| [10 · Cozy Cooking bistro](samples/10_cozy_cooking_kitchen_starter/) | Chop → Pan sizzle sweet-spot → Serve Honey Toast with combo tips & 1-click Reset | [Cozy Cooking & Kitchen Suite](https://yaotao3000.itch.io/) · 4 interactive stations, 16 recipes, ticket rail & Rush Hour mode. |
-| [11 · Cozy Pet companion](samples/11_cozy_pet_companion_starter/) | Feed, brush & toss ball with Mochi to hit 100 Heart Bond XP & unlock her sun hat | [Cozy Pet Companion Suite](https://yaotao3000.itch.io/) · 6 companions × 3 bond stages, room weather & pet photo album. |
-| [12 · Cozy Rhythm beat-clock](samples/12_cozy_rhythm_beat_starter/) | 4-lane 108 BPM chart with `±150 ms` latency calibration, ×4 Fever & Rank screen | [Cozy Rhythm Mini-Game Suite](https://yaotao3000.itch.io/) · 6 song charts, Easy/Cozy/Encore modes & beatmap JSON importer. |
+</details>
 
-[itch.io](https://yaotao3000.itch.io/) · [Superhive (Blender 4.5 GeoNodes)](https://superhivemarket.com/creators/small-hours) · [CGTrader (3D Environments & Free Hero Props)](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord Community](https://discord.gg/qF94qQgMEW)
+![Retro lighthouse at sunset. Small Hours RPG Starter Kit for Unity 6 URP and Godot 4.7](docs/assets/v3_showcase_banner.png)
+
+[itch.io](https://yaotao3000.itch.io/) · [CGTrader (3D Environments & Free Hero Props)](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord Community](https://discord.gg/qF94qQgMEW)
 
 ---
 
@@ -72,7 +97,7 @@ Drop-in opaque 3D retro shader with three independent toggles (**`V`** Vertex Sn
 | [![Modern PBR lighthouse and perspective-correct pier](examples/psx1996/comparison/before.png)](examples/psx1996/README.md) | [![PSX 1996 snapped lighthouse with affine pier markings and Bayer dither](examples/psx1996/comparison/after.png)](examples/psx1996/README.md) |
 
 - [Read the full PSX 1996 guide & shader code](examples/psx1996/README.md) · [Godot 4 `.gdshader`](examples/psx1996/godot4/psx1996_retro.gdshader) · [Unity 6 URP `.shader`](examples/psx1996/unity6/SmallHours_PSX1996_URP.shader) · [Direct ZIP download](downloads/SmallHours_PSX1996_MIT_Shader_v2.4.0.zip)
-- Pair with our free PSX & 2D starters on itch.io: [Lighthouse Point 1996 Free Starter](https://yaotao3000.itch.io/lighthouse-point-1996-free-starter) · [Hearth & Crypt 2D Free Starter](https://yaotao3000.itch.io/hearth-and-crypt-free-starter) · [ARCADE '89 Free Starter](https://yaotao3000.itch.io/)
+- Pair with our free PSX & 2D starters on itch.io: [Lighthouse Point 1996 Free Starter](https://yaotao3000.itch.io/lighthouse-point-1996-free-starter) · [Hearth & Crypt 2D Free Starter](https://yaotao3000.itch.io/hearth-and-crypt-free-starter)
 
 ## Instant 3D Showcase & Zero-GC Code Edition
 
@@ -103,30 +128,29 @@ The harbor includes five designs from the Fjordhold starter. Each Fab environmen
 | [Blender mood swap](tools/3d-pipeline/blender_dual_mood_swapper.py) · [Aegean viewer](https://small-hours-assets.vercel.app/aegean) | [Aegean · 12 designs](https://www.fab.com/listings/d206a08d-8864-47ee-b35a-248da798faff) | [Cliffside Villa & Harbor · 132](https://www.fab.com/listings/33502365-75a7-4f1f-8b3a-1e7fad064286) |
 | [Distance LOD](addons/small_hours_sdk/) · [Xibalba viewer](https://small-hours-assets.vercel.app/xibalba) | [Xibalba · 12 designs](https://www.fab.com/listings/762a1053-b755-4a40-a031-fe8e23b0150b) | [Overgrown Jungle Temple · 132](https://www.fab.com/listings/c7e5e674-4763-48a1-a288-e5e5eee78a2b) |
 
-[Brand Hub](https://small-hours-assets.vercel.app/) · [Discord Community](https://discord.gg/qF94qQgMEW) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [CGTrader tabletop sets](https://www.cgtrader.com/jamesyao64) · [DEV.to engineering notes](https://dev.to/yaotao3000/how-we-built-dual-season-modular-3d-environments-autumn-winter-with-2k-orm-textures-3-lods--280a) · [ArtStation longship breakdown](https://www.artstation.com/artwork/EYbgE2)
+[Brand Hub](https://small-hours-assets.vercel.app/) · [Discord Community](https://discord.gg/qF94qQgMEW) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [CGTrader tabletop sets](https://www.cgtrader.com/jamesyao64) · [DEV.to engineering notes](https://dev.to/yaotao3000/how-we-built-dual-season-modular-3d-environments-autumn-winter-with-2k-orm-textures-3-lods--280a)
 
 <p align="center">
-<a href="https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a"><img src="docs/media/fab-viking-fjordhold.jpg" width="25%" alt="Fjordhold longship at the timber village quay"></a><a href="https://www.fab.com/listings/33502365-75a7-4f1f-8b3a-1e7fad064286"><img src="docs/media/fab-aegean-santorini.jpg" width="25%" alt="Whitewashed Aegean villas above a blue harbor"></a><a href="https://www.fab.com/listings/c7e5e674-4763-48a1-a288-e5e5eee78a2b"><img src="docs/media/fab-xibalba-temple.jpg" width="25%" alt="Xibalba step pyramid in the jungle"></a><a href="https://www.cgtrader.com/3d-print-models/miniatures/architectural/shoguns-pagoda-and-torii-shrine-24-samurai-oni-32mm-stls"><img src="docs/media/cgtrader-tabletop-stl.jpg" width="25%" alt="Samurai and oni tabletop miniature render"></a>
+<a href="https://www.fab.com/listings/f0c04ff1-e26b-4dea-91df-ff860915a70a"><img src="docs/media/fab-viking-fjordhold.jpg" width="25%" alt="Fjordhold longship at the timber village quay"></a><a href="https://www.fab.com/listings/33502365-75a7-4f1f-8b3a-1e7fad064286"><img src="docs/media/fab-aegean-santorini.jpg" width="25%" alt="Whitewashed Aegean villas above a blue harbor"></a><a href="https://www.fab.com/listings/c7e5e674-4763-48a1-a288-e5e5eee78a2b"><img src="docs/media/fab-xibalba-temple.jpg" width="25%" alt="Xibalba step pyramid in the jungle"></a><a href="https://small-hours-assets.vercel.app/shoguns-pagoda-stl"><img src="docs/media/cgtrader-tabletop-stl.jpg" width="25%" alt="Samurai and oni tabletop miniature render"></a>
 </p>
 
 [Start in five minutes](docs/00-HANDBOOK-INDEX.md) · [Drop in a pack](docs/01-ARCHITECTURE-AND-DROP-IN-PACKS.md) · [API reference](docs/06-API-REFERENCE.md) · [中文速查](docs/00-HANDBOOK-INDEX.md) · [Live 360° Catalog](https://small-hours-assets.vercel.app/) · [itch.io Store](https://yaotao3000.itch.io/) · [Fab Store](https://www.fab.com/sellers/Small%20Hours)
 
-| Storefront | Explore the collection | Try it free |
+| Storefront | Explore the collection | Featured projects |
 | --- | --- | --- |
-| [Small Hours on CGTrader](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) | 89 live listings · 6 Digital 3D Cozy Shop Interiors (2K PBR + LOD0–2) + 26 tabletop worlds | [Free Hero 3D Props & Starters](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) |
-| [Small Hours on itch.io](https://yaotao3000.itch.io/) | 85 public releases · Dual-engine Unity 6 & Godot 4 frameworks, 2D RPG kits & PSX 3D packs | [Retro 1996 Shaders](https://yaotao3000.itch.io/retro-1996-cozy-shader-pro-suite) · [Cozy RPG UI](https://yaotao3000.itch.io/cozy-rpg-shop-ui-system) · [Deckbuilder Kit](https://yaotao3000.itch.io/roguelike-deckbuilder-framework) |
-| [Small Hours on Superhive](https://superhivemarket.com/creators/small-hours) | Blender 4.5 Geometry Nodes procedural building & environment generators | [Blender 4.5 Creator Storefront](https://superhivemarket.com/creators/small-hours) |
+| [Small Hours on CGTrader](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) | Cozy shop interiors (2K PBR + LOD0–2) and printable tabletop worlds | [Free Hero 3D Props & Starters](https://www.cgtrader.com/designers/jamesyao64?referral_id=15112658) |
+| [Small Hours on itch.io](https://yaotao3000.itch.io/) | Dual-engine Unity 6 & Godot 4 frameworks, 2D RPG kits & PSX 3D packs | [Retro 1996 Shaders](https://yaotao3000.itch.io/retro-1996-cozy-shader-pro-suite) · [Cozy RPG UI](https://yaotao3000.itch.io/cozy-rpg-shop-ui-system) · [Deckbuilder · store edition](https://yaotao3000.itch.io/roguelike-deckbuilder-framework) |
 | [Small Hours Brand Hub](https://small-hours-assets.vercel.app/) | Rotate 3D models and compare finishes in the browser | [Free library](https://small-hours-assets.vercel.app/free) |
 
 ## Engineering Guides & Live 3D Showcases
 
 Rotate a starter model in your browser and switch between two finishes.
 
-| Live 3D showcase | Model and finishes | ArtStation breakdown |
-| --- | --- | --- |
-| [Fjordhold Viking Village](https://small-hours-assets.vercel.app/fjordhold) | Drakkar longship in autumn and winter | [Longship LODs and colliders](https://www.artstation.com/artwork/EYbgE2) |
-| [Aegean Cliffside Villa](https://small-hours-assets.vercel.app/aegean) | Shuttered window in whitewash and weathered ochre | [Villa modules and wireframes](https://www.artstation.com/artwork/kwZozn) |
-| [Xibalba Jungle Temple](https://small-hours-assets.vercel.app/xibalba) | Jade altar in daylight and torchlight | [Temple lighting and colliders](https://www.artstation.com/artwork/V8G4D4) |
+| Live 3D showcase | Model and finishes |
+| --- | --- |
+| [Fjordhold Viking Village](https://small-hours-assets.vercel.app/fjordhold) | Drakkar longship in autumn and winter |
+| [Aegean Cliffside Villa](https://small-hours-assets.vercel.app/aegean) | Shuttered window in whitewash and weathered ochre |
+| [Xibalba Jungle Temple](https://small-hours-assets.vercel.app/xibalba) | Jade altar in daylight and torchlight |
 
 **Engineering guides on DEV.to**
 
@@ -134,7 +158,7 @@ Rotate a starter model in your browser and switch between two finishes.
 - [Unity 6 URP · How we measured 0 B of managed allocations over 1,302 shop simulation steps](https://dev.to/yaotao3000/zero-gc-gameplay-loops-in-unity-6-urp-how-we-measured-0-b-over-1302-cozy-shop-simulation-steps-3n03)
 - [Blender · Check 240 tabletop STLs for watertight meshes and plan a 28 mm test print](https://dev.to/yaotao3000/engineering-240-watertight-tabletop-stls-in-blender-manifold-checks-support-free-limits-and-a-28-2mid)
 
-See the [Sands of the Pharaoh breakdown on ArtStation](https://www.artstation.com/artwork/Aov5EW) for one of the [10 tabletop sets on CGTrader](https://www.cgtrader.com/designers/jamesyao64).
+Explore [The Pharaoh’s Sunken Tomb & Obelisk](https://small-hours-assets.vercel.app/pharaohs-sunken-tomb-stl) or [browse the tabletop collection on CGTrader](https://www.cgtrader.com/designers/jamesyao64).
 
 **Godot Asset Library** · [v2.2.0 submission record](docs/GODOT_ASSET_LIBRARY_SUBMISSION.md) · `#25666` was submitted for review separately. [Download the v2.3.0 add-on from GitHub](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/download/v2.3.0/small-hours-godot-addon-v2.3.0.zip).
 
@@ -143,7 +167,7 @@ See the [Sands of the Pharaoh breakdown on ArtStation](https://www.artstation.co
 | Editor | First task |
 | --- | --- |
 | [Unreal Engine 5](tools/3d-pipeline/ue5_orm_material_validator.py) | Select textures and meshes. Check linear ORM masks, normal settings and reference dimensions before applying any fixes. |
-| [Blender 4.x](tools/3d-pipeline/blender_stl_watertight_checker.py) | Check an active mesh or a folder of STL files. Try the [free Sunken Crypt terrain](https://www.cgtrader.com/free-3d-print-models/miniatures/architectural/free-sample-4-modular-dungeon-terrain-pieces-28mm-stl) from the [32-piece set](https://www.cgtrader.com/3d-print-models/miniatures/architectural/the-sunken-crypt-32-modular-dungeon-terrain-and-prop-stls-28mm). |
+| [Blender 4.x](tools/3d-pipeline/blender_stl_watertight_checker.py) | Check an active mesh or a folder of STL files. See [The Sunken Crypt](https://small-hours-assets.vercel.app/sunken-crypt-stl) for the four free terrain pieces and the 32-piece set. |
 | [Blender 4.x / 5.x](tools/3d-pipeline/blender_dual_mood_swapper.py) | Select objects and run the script to switch Dry/Wet or Day/Night map pairs. Run again to reverse. |
 | [Godot 4.7+](tools/3d-pipeline/godot4_lod_and_mood_switcher.gd) | Switch two PBR materials and configure native distance LOD and far culling. |
 
@@ -211,7 +235,7 @@ For a free-to-paid UI upgrade, extract the Complete JSON, ui_themes and optional
 | Adaptive RPG Music | [Cozy Fantasy & RPG Game Music Vol. 1](https://yaotao3000.itch.io/cozy-fantasy-rpg-music-vol-1) | Assign exploration and encounter cues to the audio director. |
 | Complete RPG Bundle | [Fantasy RPG v3.0 Complete Studio Bundle](https://itch.io/s/249201/small-hours-fantasy-rpg-v30-complete-studio-bundle) | [Preview the catalog](https://small-hours-assets.vercel.app/) and install each pack in its own folder. |
 
-## Release v2.3.0 · Downloads and source
+## SDK downloads and standalone v2.3.0 adapters
 
 | Distribution | Get it | Contents |
 | --- | --- | --- |

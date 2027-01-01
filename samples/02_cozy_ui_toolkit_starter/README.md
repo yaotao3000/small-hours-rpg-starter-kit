@@ -22,6 +22,6 @@ Change the three lines in [Parchment.gd](godot/Parchment.gd) or [Parchment.cs](u
 
 ## Go further
 
-[**Cozy RPG & Shop UI System**](https://yaotao3000.itch.io/cozy-rpg-shop-ui-system) · Build a shop with six connected screens and four themes. See the product page for pricing. The commercial Pro Suites span **$19.99–$79.99**. The MIT sample works on its own.
+[**Cozy RPG & Shop UI System**](https://yaotao3000.itch.io/cozy-rpg-shop-ui-system) · Build a shop with six connected screens and four themes. See the product page for pricing. The MIT sample works on its own.
 
-[All five samples](../) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
+[All 12 starters](../) · [Play Cozy Dialogue](https://small-hours-assets.vercel.app/play/cozy-dialogue/) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)

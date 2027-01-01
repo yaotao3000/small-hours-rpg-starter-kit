@@ -22,6 +22,6 @@ Try a smaller virtual screen. Change `rows` in [Retro.gdshader](godot/Retro.gdsh
 
 ## Go further
 
-[**Retro 1996 & Cozy Shader Pro Suite**](https://yaotao3000.itch.io/retro-1996-cozy-shader-pro-suite) · Explore 25 looks in two shader galleries. See the product page for pricing. The commercial Pro Suites span **$19.99–$79.99**. The MIT sample works on its own.
+[**Retro 1996 & Cozy Shader Pro Suite**](https://yaotao3000.itch.io/retro-1996-cozy-shader-pro-suite) · Explore 25 looks in two shader galleries. See the product page for pricing. The MIT sample works on its own.
 
-[All five samples](../) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
+[All 12 starters](../) · [Play Retro 1996](https://small-hours-assets.vercel.app/play/retro-1996/) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)

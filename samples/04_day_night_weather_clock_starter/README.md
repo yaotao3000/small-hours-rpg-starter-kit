@@ -22,6 +22,6 @@ A full day takes 48 seconds. Edit the eight color stops in [Seasons.gd](godot/Se
 
 ## Go further
 
-[**Cozy Farming & Weather Core**](https://yaotao3000.itch.io/) · Ask about the farming and weather simulation. The link opens the itch.io catalog. Check availability on Discord. The commercial Pro Suites span **$19.99–$79.99**. The MIT sample works on its own.
+Try one night in the farming demo below. Compare the day change after watering a strawberry with the continuous lighting cycle in this project.
 
-[All five samples](../) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
+[All 12 starters](../) · [Play Cozy Farming](https://small-hours-assets.vercel.app/play/cozy-farming/) · [itch.io](https://yaotao3000.itch.io/) · [Fab](https://www.fab.com/sellers/Small%20Hours) · [Discord](https://discord.gg/qF94qQgMEW)
