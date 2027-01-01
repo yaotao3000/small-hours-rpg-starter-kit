@@ -1,6 +1,13 @@
 # Small Hours SDK · [v3.4.0](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/tag/v3.4.0)
 
-## Play All 14 Live Demos in Your Browser (Zero Download, Godot 4.7 WebGL)
+## Play 16 browser demos in Godot 4.7 WebGL
+
+Start with either 3D scene in a WebGL 2 browser. Drag to orbit and scroll or pinch to zoom.
+
+| Interactive world | Try it in the browser | Files and sample terms |
+| --- | --- | --- |
+| [**Living Kingdom**](https://small-hours-assets.vercel.app/play/cozy-rpg-universe/) | Press `1`–`4` to swap the active 256 × 256 palette across four seasons. Press `L` to change the light. | [Cozy RPG Universe](https://small-hours-assets.vercel.app/cozy-rpg-universe) |
+| [**Night Shift**](https://small-hours-assets.vercel.app/play/psx-nightshift/) | Press `V` to compare smooth rendering with 1996 vertex snapping and 5-bit dithering. Press `R` to switch between rain and fog. | [Night Shift Universe](https://small-hours-assets.vercel.app/night-shift-universe) |
 
 | Combat & quests | Life sims & crafting | Shaders, UI, rhythm & AI |
 | --- | --- | --- |
@@ -10,7 +17,7 @@
 | [Cozy Tower Defense](https://small-hours-assets.vercel.app/play/cozy-tower-defense/) | [Cozy Fishing](https://small-hours-assets.vercel.app/play/cozy-fishing/) | [Cozy Shopkeeper](https://small-hours-assets.vercel.app/play/cozy-shopkeeper/) |
 | [Cozy Dialogue](https://small-hours-assets.vercel.app/play/cozy-dialogue/) | [Cozy Pet Companion](https://small-hours-assets.vercel.app/play/cozy-pet/) | [Browse the arcade →](https://small-hours-assets.vercel.app/play/) |
 
-The browser loads each game on demand over the network. For editable code, [download 12 MIT starters](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/download/v3.4.0/SmallHours_SDK_v3.4.0_12InstantDemos_MIT.zip) or [browse the Unity and Godot projects](samples/).
+The browser loads each demo on demand. The two 3D collections have separate licenses and evaluation samples. For editable SDK code, [download 12 MIT starters](https://github.com/yaotao3000/small-hours-rpg-starter-kit/releases/download/v3.4.0/SmallHours_SDK_v3.4.0_12InstantDemos_MIT.zip) or [browse the Unity and Godot projects](samples/).
 
 **Roguelike Deckbuilder v2.0** · **40 Cards · 14 Enemies · 20 Relics**<br>
 Try the **Live In-Game Cost Editor** and **Same-Seed Replay** together. In **Compendium**, lower Kingsbane’s cost twice. Replay seed `741`, then play Sunsteel and Kingsbane to defeat the Bell Moth in one turn.
